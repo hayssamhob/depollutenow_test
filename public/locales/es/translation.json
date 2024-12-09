@@ -1,0 +1,114 @@
+{
+  "hero": {
+    "title": "Descontaminemos",
+    "minds": "Nuestras Mentes.",
+    "bodies": "Nuestros Cuerpos.",
+    "planet": "Nuestro Planeta.",
+    "now": "¡AHORA!",
+    "joinMovement": "Únete al Movimiento",
+    "learnMore": "Más Información"
+  },
+  "nav": {
+    "about": "Acerca de",
+    "community": "Comunidad",
+    "resources": "Recursos",
+    "signIn": "Iniciar Sesión",
+    "signOut": "Cerrar Sesión",
+    "getStarted": "Comenzar"
+  },
+  "crisis": {
+    "title": "La Crisis Global del Plástico",
+    "is": "es",
+    "big": "ENORME",
+    "description": "Cada minuto, el equivalente a un camión de basura de plástico es vertido en nuestros océanos. El momento de actuar es AHORA.",
+    "numbersTitle": "Los Números que Importan",
+    "stats": {
+      "production": {
+        "value": "400M+",
+        "label": "Toneladas de plástico producidas anualmente"
+      },
+      "recycling": {
+        "value": "91%",
+        "label": "Plástico nunca reciclado"
+      },
+      "oceans": {
+        "value": "14M",
+        "label": "Toneladas que entran en los océanos anualmente"
+      },
+      "fish": {
+        "value": "2050",
+        "label": "Año en que el plástico superará a los peces"
+      },
+      "microplastics": {
+        "value": "500x",
+        "label": "Más microplásticos que estrellas en la galaxia"
+      },
+      "bags": {
+        "value": "5min",
+        "label": "Tiempo promedio de uso de bolsas plásticas"
+      },
+      "annual": {
+        "value": "500B",
+        "label": "Bolsas de plástico usadas anualmente"
+      },
+      "marine": {
+        "value": "100K+",
+        "label": "Mamíferos marinos afectados por plástico al año"
+      },
+      "temperature": {
+        "value": "1.5°C",
+        "label": "Aumento de temperatura por producción de plástico para 2050"
+      }
+    }
+  },
+  "treaty": {
+    "title": "Tratado Histórico de la ONU sobre Plásticos 2024",
+    "subtitle": "Un acuerdo histórico para acabar con la contaminación plástica en todo el mundo",
+    "description": "La Asamblea de las Naciones Unidas para el Medio Ambiente ha hecho historia con un acuerdo jurídicamente vinculante para abordar el ciclo de vida completo del plástico, desde la producción hasta la eliminación. Este tratado innovador marca un punto de inflexión crucial en nuestra lucha contra la contaminación plástica.",
+    "objectives": {
+      "title": "Objetivos Clave para 2025:",
+      "list": [
+        "Reducir la producción de plástico en un 40% a nivel mundial",
+        "Eliminar los plásticos de un solo uso en aplicaciones no esenciales",
+        "Establecer objetivos obligatorios de reciclaje para todos los estados miembros",
+        "Crear un fondo global para la mitigación de la contaminación plástica"
+      ]
+    },
+    "sources": {
+      "title": "Fuentes Autorizadas",
+      "unep": {
+        "title": "Programa de las Naciones Unidas para el Medio Ambiente",
+        "description": "Detalles oficiales de la resolución y marco de implementación"
+      },
+      "science": {
+        "title": "Revista Science",
+        "description": "Análisis científico de los impactos del tratado y desafíos de implementación"
+      },
+      "who": {
+        "title": "Organización Mundial de la Salud",
+        "description": "Implicaciones para la salud y recomendaciones de salud pública"
+      }
+    },
+    "quote": {
+      "text": "Este acuerdo es el acuerdo ambiental multilateral más significativo desde el acuerdo de París. Es una póliza de seguro para esta generación y las futuras, para que puedan vivir con el plástico y no estar condenadas por él.",
+      "author": "- Inger Andersen, Directora Ejecutiva, PNUMA"
+    }
+  },
+  "auth": {
+    "welcome": "Bienvenido de nuevo",
+    "createAccount": "Crear una cuenta",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "noAccount": "¿No tienes una cuenta?",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "rememberMe": "Recordarme durante 30 días",
+    "processing": "Procesando...",
+    "success": {
+      "login": "¡Inicio de sesión exitoso!",
+      "register": "¡Cuenta creada exitosamente!"
+    },
+    "error": "Ocurrió un error. Por favor, inténtalo de nuevo."
+  }
+}

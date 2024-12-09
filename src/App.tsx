@@ -1,0 +1,46 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { Navbar } from '@/components/layout/navbar';
+import { Hero } from '@/components/home/hero';
+import { AuthForm } from '@/components/auth/auth-form';
+import { DashboardPage } from '@/pages/dashboard';
+import { ReferralPage } from '@/pages/with/[username]';
+import { VoiceFlowChat } from '@/components/voiceflow/chat-widget';
+import { AuthProvider } from '@/components/auth/auth-provider';
+import { TranslationProvider } from '@/components/i18n/translation-provider';
+import { OnboardingPage } from '@/pages/onboarding';
+import { PackagesPage } from '@/pages/investment/packages';
+import { CommunityPage } from '@/pages/community';
+import { ResourcesPage } from '@/pages/resources';
+
+export default function App() {
+  return (
+    <TranslationProvider>
+      <Router>
+        <AuthProvider>
+          <div className="min-h-screen bg-gray-50">
+            <Navbar />
+            <main className="pt-20">
+              <Routes>
+                <Route path="/" element={<Hero />} />
+                <Route path="/auth" element={
+                  <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-12 bg-white">
+                    <AuthForm />
+                  </div>
+                } />
+                <Route path="/onboarding" element={<OnboardingPage />} />
+                <Route path="/dashboard/*" element={<DashboardPage />} />
+                <Route path="/with/:username" element={<ReferralPage />} />
+                <Route path="/investment/packages" element={<PackagesPage />} />
+                <Route path="/community" element={<CommunityPage />} />
+                <Route path="/resources" element={<ResourcesPage />} />
+              </Routes>
+            </main>
+            <Toaster position="top-center" />
+            <VoiceFlowChat />
+          </div>
+        </AuthProvider>
+      </Router>
+    </TranslationProvider>
+  );
+}

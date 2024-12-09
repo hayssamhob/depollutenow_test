@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "add": "Agregar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "back": "Atrás",
+    "next": "Siguiente"
+  },
+  "errors": {
+    "generic": "Ocurrió un error",
+    "required": "Este campo es obligatorio",
+    "invalid": "Valor inválido",
+    "networkError": "Error de red",
+    "unauthorized": "Acceso no autorizado"
+  },
+  "loading": "Cargando...",
+  "success": "¡Éxito!",
+  "warning": "Advertencia",
+  "info": "Información"
+}

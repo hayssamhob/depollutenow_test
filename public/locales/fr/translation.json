@@ -1,0 +1,98 @@
+{
+  "hero": {
+    "title": "Dépolluons",
+    "minds": "Nos Esprits.",
+    "bodies": "Nos Corps.",
+    "planet": "Notre Planète.",
+    "now": "MAINTENANT !",
+    "joinMovement": "Rejoignez le Mouvement",
+    "learnMore": "En Savoir Plus"
+  },
+  "nav": {
+    "about": "À Propos",
+    "community": "Communauté",
+    "resources": "Ressources",
+    "signIn": "Se Connecter",
+    "signOut": "Se Déconnecter",
+    "getStarted": "Commencer"
+  },
+  "crisis": {
+    "title": "La Crise Mondiale du Plastique",
+    "is": "est",
+    "big": "ÉNORME",
+    "description": "Chaque minute, l'équivalent d'un camion poubelle de plastique est déversé dans nos océans. Le moment d'agir est MAINTENANT.",
+    "numbersTitle": "Les Chiffres qui Comptent",
+    "source": "Source",
+    "stats": {
+      "production": {
+        "value": "400M+",
+        "label": "Tonnes de plastique produites annuellement"
+      },
+      "recycling": {
+        "value": "91%",
+        "label": "Plastique jamais recyclé"
+      },
+      "oceans": {
+        "value": "14M",
+        "label": "Tonnes entrant dans les océans chaque année"
+      },
+      "fish": {
+        "value": "2050",
+        "label": "Année où le plastique dépassera les poissons"
+      },
+      "microplastics": {
+        "value": "500x",
+        "label": "Plus de microplastiques que d'étoiles dans la galaxie"
+      },
+      "bags": {
+        "value": "5min",
+        "label": "Durée moyenne d'utilisation des sacs plastiques"
+      },
+      "annual": {
+        "value": "500B",
+        "label": "Sacs plastiques utilisés annuellement"
+      },
+      "marine": {
+        "value": "100K+",
+        "label": "Mammifères marins affectés par le plastique par an"
+      },
+      "temperature": {
+        "value": "1.5°C",
+        "label": "Augmentation de température due à la production de plastique d'ici 2050"
+      }
+    }
+  },
+  "treaty": {
+    "title": "Traité Historique de l'ONU sur les Plastiques 2024",
+    "subtitle": "Un accord historique pour mettre fin à la pollution plastique dans le monde entier",
+    "description": "L'Assemblée des Nations Unies pour l'environnement a fait l'histoire avec un accord juridiquement contraignant pour traiter l'ensemble du cycle de vie du plastique, de la production à l'élimination. Ce traité novateur marque un tournant crucial dans notre lutte contre la pollution plastique.",
+    "objectives": {
+      "title": "Objectifs Clés pour 2025 :",
+      "list": [
+        "Réduire la production de plastique de 40% au niveau mondial",
+        "Éliminer les plastiques à usage unique dans les applications non essentielles",
+        "Établir des objectifs de recyclage obligatoires pour tous les États membres",
+        "Créer un fonds mondial pour l'atténuation de la pollution plastique"
+      ]
+    },
+    "sources": {
+      "title": "Sources Faisant Autorité",
+      "unep": {
+        "title": "Programme des Nations Unies pour l'Environnement",
+        "description": "Détails officiels de la résolution et cadre de mise en œuvre"
+      },
+      "science": {
+        "title": "Revue Science",
+        "description": "Analyse scientifique des impacts du traité et des défis de mise en œuvre"
+      },
+      "who": {
+        "title": "Organisation Mondiale de la Santé",
+        "description": "Implications pour la santé et recommandations de santé publique"
+      }
+    },
+    "quote": {
+      "text": "Cet accord est l'accord environnemental multilatéral le plus important depuis l'accord de Paris. C'est une police d'assurance pour cette génération et les suivantes, afin qu'elles puissent vivre avec le plastique et non en être condamnées.",
+      "author": "- Inger Andersen, Directrice Exécutive, PNUE"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RTL Support */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Base text effects */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.glow-green {
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+}
+
+.glow-blue {
+  text-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+}
+
+.glow-yellow {
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+}
+
+.glow-white {
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive text scaling */
+.now-text {
+  @apply font-black tracking-tighter text-white glow-white leading-none;
+  font-size: clamp(4rem, 15vw, 15rem);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    300deg,
+    #22c55e,
+    #3b82f6,
+    #eab308,
+    #22c55e
+  );
+  background-size: 240% 240%;
+  animation: gradient-wave 8s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 2em rgba(255, 255, 255, 0.4));
+}
+
+@keyframes gradient-wave {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}

@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "title": "Let's Depollute",
+    "minds": "Our Minds.",
+    "bodies": "Our Bodies.",
+    "planet": "Our Planet.",
+    "now": "NOW!",
+    "joinMovement": "Join the Movement",
+    "learnMore": "Learn More"
+  },
+  "nav": {
+    "about": "About",
+    "community": "Community",
+    "resources": "Resources",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "getStarted": "Get Started"
+  },
+  "treaty": {
+    "title": "Historic UN Plastic Treaty 2024",
+    "subtitle": "A landmark agreement to end plastic pollution worldwide",
+    "description": "The United Nations Environment Assembly has made history with a legally binding agreement to address the full lifecycle of plastic, from production to disposal. This groundbreaking treaty marks a crucial turning point in our fight against plastic pollution.",
+    "objectives": {
+      "title": "Key Objectives by 2025:",
+      "list": [
+        "Reduce plastic production by 40% globally",
+        "Eliminate single-use plastics in non-essential applications",
+        "Establish mandatory recycling targets for all member states",
+        "Create a global fund for plastic pollution mitigation"
+      ]
+    },
+    "sources": {
+      "title": "Authoritative Sources",
+      "unep": {
+        "title": "United Nations Environment Programme",
+        "description": "Official resolution details and implementation framework"
+      },
+      "science": {
+        "title": "Science Journal",
+        "description": "Scientific analysis of treaty impacts and implementation challenges"
+      },
+      "who": {
+        "title": "World Health Organization",
+        "description": "Health implications and public health recommendations"
+      }
+    },
+    "quote": {
+      "text": "This agreement is the most significant environmental multilateral deal since the Paris accord. It is an insurance policy for this generation and future ones, so they may live with plastic and not be doomed by it.",
+      "author": "- Inger Andersen, Executive Director, UNEP"
+    }
+  }
+}

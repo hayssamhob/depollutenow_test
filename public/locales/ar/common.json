@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "add": "إضافة",
+    "close": "إغلاق",
+    "confirm": "تأكيد",
+    "back": "رجوع",
+    "next": "التالي"
+  },
+  "errors": {
+    "generic": "حدث خطأ",
+    "required": "هذا الحقل مطلوب",
+    "invalid": "قيمة غير صالحة",
+    "networkError": "خطأ في الشبكة",
+    "unauthorized": "وصول غير مصرح به"
+  },
+  "loading": "جاري التحميل...",
+  "success": "تم بنجاح!",
+  "warning": "تحذير",
+  "info": "معلومات"
+}

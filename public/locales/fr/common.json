@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "next": "Suivant"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue",
+    "required": "Ce champ est obligatoire",
+    "invalid": "Valeur invalide",
+    "networkError": "Erreur réseau",
+    "unauthorized": "Accès non autorisé"
+  },
+  "loading": "Chargement...",
+  "success": "Succès !",
+  "warning": "Attention",
+  "info": "Information"
+}
