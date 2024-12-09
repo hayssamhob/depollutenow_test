@@ -3,7 +3,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
-import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signIn, signUp, handleRedirectResult } from "@/lib/firebase/auth";
 import { toast } from "sonner";
@@ -12,7 +11,9 @@ const authSchema = z.object({
   firstName: z.string().min(2, "First name is required").optional(),
   lastName: z.string().min(2, "Last name is required").optional(),
   username: z.string().min(3, "Username is required"),
-  dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format (YYYY-MM-DD)"),
+  dateOfBirth: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format (YYYY-MM-DD)"),
   gender: z.enum(["Male", "Female"], { message: "Gender is required" }),
   email: z.string().email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
@@ -43,14 +44,14 @@ export function AuthForm() {
       rememberMe: false,
       username: "",
       dateOfBirth: "",
-      gender: "",
+      gender: undefined, // Fix: Ensure default value matches the type "Male" | "Female" | undefined
     },
   });
 
   const onSubmit = async (data: AuthFormData) => {
     try {
       if (isRegister) {
-        const displayName = `${data.firstName} ${data.lastName}`.trim();
+        const displayName = `${data.firstName || ""} ${data.lastName || ""}`.trim();
         const additionalInfo = {
           username: data.username,
           dateOfBirth: data.dateOfBirth,
@@ -80,6 +81,7 @@ export function AuthForm() {
       navigate("/dashboard");
     } catch (error) {
       console.error("Error sending data to webhook:", error);
+      toast.error("An error occurred. Please try again.");
     }
   };
 
