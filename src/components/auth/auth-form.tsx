@@ -5,45 +5,21 @@ import { z } from "zod";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  signIn,
-  signUp,
-  signInWithGoogle,
-  handleRedirectResult,
-} from "@/lib/firebase/auth";
+import { signIn, signUp, handleRedirectResult } from "@/lib/firebase/auth";
 import { toast } from "sonner";
 
 const authSchema = z.object({
   firstName: z.string().min(2, "First name is required").optional(),
   lastName: z.string().min(2, "Last name is required").optional(),
+  username: z.string().min(3, "Username is required"),
+  dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format (YYYY-MM-DD)"),
+  gender: z.enum(["Male", "Female"], { message: "Gender is required" }),
   email: z.string().email("Invalid email address"),
-  password: z
-    .string()
-    .min(8, "Must be at least 8 characters")
-    .regex(/[A-Z]/, "Must contain at least one uppercase letter")
-    .regex(/[a-z]/, "Must contain at least one lowercase letter")
-    .regex(/[0-9]/, "Must contain at least one number")
-    .regex(/[^A-Za-z0-9]/, "Must contain at least one special character"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
   rememberMe: z.boolean().optional(),
 });
 
 type AuthFormData = z.infer<typeof authSchema>;
-
-function GoogleButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      onClick={onClick}
-      className="w-full flex items-center justify-center gap-3 px-4 py-2 border border-gray-300 rounded-md text-gray-900 hover:bg-gray-50 transition-colors"
-    >
-      <img
-        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-        alt="Google"
-        className="w-5 h-5"
-      />
-      <span>Continue with Google</span>
-    </button>
-  );
-}
 
 export function AuthForm() {
   const [searchParams] = useSearchParams();
@@ -65,21 +41,25 @@ export function AuthForm() {
     resolver: zodResolver(authSchema),
     defaultValues: {
       rememberMe: false,
+      username: "",
+      dateOfBirth: "",
+      gender: "",
     },
   });
-
-  const handleGoogleSignIn = async () => {
-    try {
-      await signInWithGoogle();
-      navigate("/dashboard");
-    } catch (error) {}
-  };
 
   const onSubmit = async (data: AuthFormData) => {
     try {
       if (isRegister) {
         const displayName = `${data.firstName} ${data.lastName}`.trim();
+        const additionalInfo = {
+          username: data.username,
+          dateOfBirth: data.dateOfBirth,
+          gender: data.gender,
+        };
+
         await signUp(data.email, data.password, displayName);
+
+        console.log("Additional Info:", additionalInfo);
       } else {
         await signIn(data.email, data.password, data.rememberMe);
       }
@@ -122,51 +102,85 @@ export function AuthForm() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {isRegister && (
-          <div className="grid grid-cols-2 gap-4">
+          <>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
+                  First Name
+                </label>
+                <input
+                  {...register("firstName")}
+                  type="text"
+                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                />
+                {errors.firstName && (
+                  <p className="mt-1 text-sm text-red-600">{errors.firstName.message}</p>
+                )}
+              </div>
+              <div>
+                <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
+                  Last Name
+                </label>
+                <input
+                  {...register("lastName")}
+                  type="text"
+                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                />
+                {errors.lastName && (
+                  <p className="mt-1 text-sm text-red-600">{errors.lastName.message}</p>
+                )}
+              </div>
+            </div>
+
             <div>
-              <label
-                htmlFor="firstName"
-                className="block text-sm font-medium text-gray-700"
-              >
-                First Name
+              <label htmlFor="username" className="block text-sm font-medium text-gray-700">
+                Username
               </label>
               <input
-                {...register("firstName")}
+                {...register("username")}
                 type="text"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
               />
-              {errors.firstName && (
-                <p className="mt-1 text-sm text-red-600">
-                  {errors.firstName.message}
-                </p>
+              {errors.username && (
+                <p className="mt-1 text-sm text-red-600">{errors.username.message}</p>
               )}
             </div>
+
             <div>
-              <label
-                htmlFor="lastName"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Last Name
+              <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700">
+                Date of Birth
               </label>
               <input
-                {...register("lastName")}
-                type="text"
+                {...register("dateOfBirth")}
+                type="date"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
               />
-              {errors.lastName && (
-                <p className="mt-1 text-sm text-red-600">
-                  {errors.lastName.message}
-                </p>
+              {errors.dateOfBirth && (
+                <p className="mt-1 text-sm text-red-600">{errors.dateOfBirth.message}</p>
               )}
             </div>
-          </div>
+
+            <div>
+              <label htmlFor="gender" className="block text-sm font-medium text-gray-700">
+                Gender
+              </label>
+              <select
+                {...register("gender")}
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+              >
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              {errors.gender && (
+                <p className="mt-1 text-sm text-red-600">{errors.gender.message}</p>
+              )}
+            </div>
+          </>
         )}
 
         <div>
-          <label
-            htmlFor="email"
-            className="block text-sm font-medium text-gray-700"
-          >
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
             Email
           </label>
           <input
@@ -180,92 +194,23 @@ export function AuthForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="password"
-            className="block text-sm font-medium text-gray-700"
-          >
+          <label htmlFor="password" className="block text-sm font-medium text-gray-700">
             Password
           </label>
-          <div className="relative">
-            <input
-              {...register("password")}
-              type={showPassword ? "text" : "password"}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500 pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 flex items-center pr-3 mt-1"
-            >
-              {showPassword ? (
-                <EyeOff className="h-5 w-5 text-gray-400" />
-              ) : (
-                <Eye className="h-5 w-5 text-gray-400" />
-              )}
-            </button>
-          </div>
+          <input
+            {...register("password")}
+            type="password"
+            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+          />
           {errors.password && (
-            <p className="mt-1 text-sm text-red-600">
-              {errors.password.message}
-            </p>
-          )}
-          {isRegister && (
-            <p className="mt-1 text-sm text-gray-500">
-              Must contain: 8+ chars, uppercase, lowercase, number, special char
-            </p>
+            <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
           )}
         </div>
 
-        {!isRegister && (
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <input
-                {...register("rememberMe")}
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-300 text-green-600 focus:ring-green-500"
-              />
-              <label
-                htmlFor="rememberMe"
-                className="ml-2 block text-sm text-gray-700"
-              >
-                Remember me for 30 days
-              </label>
-            </div>
-            <a
-              href="/auth/reset-password"
-              className="text-sm text-green-600 hover:text-green-500"
-            >
-              Forgot password?
-            </a>
-          </div>
-        )}
-
-        <Button
-          type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 text-white mt-6"
-          disabled={isSubmitting}
-        >
-          {isSubmitting
-            ? "Please wait..."
-            : isRegister
-            ? "Create account"
-            : "Sign in"}
+        <Button type="submit" className="w-full bg-green-600 hover:bg-green-700 text-white mt-6" disabled={isSubmitting}>
+          {isSubmitting ? "Please wait..." : isRegister ? "Create account" : "Sign in"}
         </Button>
       </form>
-
-      <div className="mt-6">
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white text-gray-500">OR</span>
-          </div>
-        </div>
-        <div className="mt-6">
-          <GoogleButton onClick={handleGoogleSignIn} />
-        </div>
-      </div>
     </div>
   );
 }
