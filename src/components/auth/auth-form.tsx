@@ -66,7 +66,7 @@ export function AuthForm() {
       }
 
       await fetch(
-        "https://webhook.latenode.com/368/dev/22a7848e-646d-4668-b96f-e3ddcdd5a200",
+        "https://webhook.latenode.com/17307/prod/sing_up_form",
         {
           method: "POST",
           headers: {
