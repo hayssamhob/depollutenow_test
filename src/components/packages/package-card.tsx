@@ -1,7 +1,7 @@
 import { Package } from '@/types/impact';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Recycle, Trees, Leaf } from 'lucide-react';
+import { Recycle, Trees, Users, Leaf } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 
@@ -24,34 +24,34 @@ export function PackageCard({ package: pkg }: PackageCardProps) {
     >
       <div className="flex justify-between items-start mb-4">
         <h3 className="text-xl font-semibold text-gray-900">{pkg.name}</h3>
-        <span className="text-2xl font-bold text-gray-900">{formatCurrency(pkg.price)}</span>
+        <span className="text-xl font-bold text-gray-900">{formatCurrency(pkg.price)}</span>
       </div>
 
-      <div className="space-y-3 mb-6">
-        <div className="flex items-center justify-between text-sm text-gray-700 border-b pb-2">
-          <span className="font-medium">Business Volume (BV):</span>
-          <span>{pkg.businessVolume} BV</span>
+      <div className="grid grid-cols-2 gap-3 mb-6">
+        <div className="bg-green-50/50 rounded p-2">
+          <div className="text-xs text-gray-500">Business Volume</div>
+          <div className="text-sm font-semibold text-green-700">{pkg.businessVolume} BV</div>
         </div>
-        <div className="flex items-center justify-between text-sm text-gray-700 border-b pb-2">
-          <span className="font-medium">CSR:</span>
-          <span>{pkg.csr}</span>
-        </div>
-        <div className="flex items-center justify-between text-sm text-gray-700 border-b pb-2">
-          <span className="font-medium">Equivalent to:</span>
-          <span>{pkg.peopleEquivalent} people's annual plastic footprint</span>
+        <div className="bg-blue-50/50 rounded p-2">
+          <div className="text-xs text-gray-500">CSR Score</div>
+          <div className="text-sm font-semibold text-blue-700">{pkg.csr}</div>
         </div>
       </div>
 
-      <div className="space-y-4 mb-6">
+      <div className="space-y-2.5 mb-6">
         {pkg.impact.plasticNeutralized && (
           <div className="flex items-center text-sm text-gray-600">
-            <Recycle className="h-5 w-5 text-green-500 mr-2" />
+            <Recycle className="h-4 w-4 text-green-500 mr-2" />
             <span>{pkg.impact.plasticNeutralized}kg plastic neutralized</span>
           </div>
         )}
+        <div className="flex items-center text-sm text-gray-600">
+          <Users className="h-4 w-4 text-purple-500 mr-2" />
+          <span>Equivalent to {pkg.peopleEquivalent} people's annual plastic footprint</span>
+        </div>
         {pkg.impact.treesPlanted && (
           <div className="flex items-center text-sm text-gray-600">
-            <Trees className="h-5 w-5 text-green-500 mr-2" />
+            <Trees className="h-4 w-4 text-green-500 mr-2" />
             <span>{pkg.impact.treesPlanted} trees planted</span>
           </div>
         )}

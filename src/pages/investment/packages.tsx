@@ -341,24 +341,6 @@ export function PackagesPage() {
             />
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-center mt-16"
-        >
-          <div className="inline-flex items-center space-x-8 bg-white rounded-lg shadow-sm p-6">
-            <div className="flex items-center space-x-3">
-              <Recycle className="h-6 w-6 text-green-500" />
-              <span className="text-gray-600">Plastic Neutral Program</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <Users className="h-6 w-6 text-blue-500" />
-              <span className="text-gray-600">Community Support</span>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </div>
   );
