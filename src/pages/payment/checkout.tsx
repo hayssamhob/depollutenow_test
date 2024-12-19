@@ -16,8 +16,8 @@ export function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [package_, setPackage] = useState<Package | null>(null);
 
-  // Calculate fees - default to higher fees if hasLowFees is not set
-  const baseFees = (user as ExtendedUser)?.userData?.hasLowFees === true ? 0.10 : 0.15;
+  // Calculate fees - 10% by default unless hasLowFees is explicitly set to false
+  const baseFees = (user as ExtendedUser)?.userData?.hasLowFees === false ? 0.15 : 0.10;
   const feesAmount = package_ ? package_.price * baseFees : 0;
   const total = package_ ? package_.price + feesAmount : 0;
 
@@ -67,12 +67,11 @@ export function CheckoutPage() {
             </div>
             <div>
               <h2 className="text-xl font-semibold text-gray-900 mb-2">
-                Your Gift Code is on its way!
+                Ready to Make an Impact? 🌱
               </h2>
               <p className="text-gray-600">
-                After completing your payment, you will automatically receive your Gift Code
-                via email within a few minutes. This code can be used to activate your
-                selected package and start making an impact right away.
+                Almost there! Your exclusive Gift Code will be emailed to you within minutes after payment. 
+                Get ready to join our community and start your environmental journey right away!
               </p>
             </div>
           </div>
