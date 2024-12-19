@@ -48,7 +48,7 @@ export function PaymentSuccessPage() {
 
         <div className="space-x-4">
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => navigate('/dashboard')}
           >
             Go to Dashboard
