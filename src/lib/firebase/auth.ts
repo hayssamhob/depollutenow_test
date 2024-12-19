@@ -18,6 +18,7 @@ import {
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from './config';
 import { toast } from 'sonner';
+import { useState, useEffect } from 'react';
 
 interface ProfileData {
   username?: string;
@@ -79,6 +80,7 @@ export async function signUp(email: string, password: string, displayName: strin
 }
 
 export async function signIn(email: string, password: string, rememberMe: boolean = false) {
+  console.log('signIn');
   try {
     await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
     
@@ -179,4 +181,20 @@ async function handleGoogleUser(user: User) {
 
 export function onAuthStateChange(callback: (user: User | null) => void) {
   return onAuthStateChanged(auth, callback);
+}
+
+export function useAuth() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setLoading(false);
+    });
+
+    return unsubscribe;
+  }, []);
+
+  return { user, loading };
 }

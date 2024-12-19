@@ -12,6 +12,8 @@ import { OnboardingPage } from '@/pages/onboarding';
 import { PackagesPage } from '@/pages/investment/packages';
 import { CommunityPage } from '@/pages/community';
 import { ResourcesPage } from '@/pages/resources';
+import { CheckoutPage } from '@/pages/payment/checkout';
+import { PaymentSuccessPage } from '@/pages/payment/success';
 
 export default function App() {
   return (
@@ -34,6 +36,8 @@ export default function App() {
                 <Route path="/investment/packages" element={<PackagesPage />} />
                 <Route path="/community" element={<CommunityPage />} />
                 <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/payment/checkout" element={<CheckoutPage />} />
+                <Route path="/payment/success" element={<PaymentSuccessPage />} />
               </Routes>
             </main>
             <Toaster position="top-center" />

@@ -1,79 +1,68 @@
 import { Package } from '@/types/impact';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Recycle, Trees, Leaf } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
+import { useNavigate } from 'react-router-dom';
 
 interface PackageCardProps {
   package: Package;
-  onSelect: (pkg: Package) => void;
-  isSelected?: boolean;
 }
 
-export function PackageCard({ package: pkg, onSelect, isSelected }: PackageCardProps) {
+export function PackageCard({ package: pkg }: PackageCardProps) {
+  const navigate = useNavigate();
+
+  const handleBuyPackage = () => {
+    navigate(`/payment/checkout?package=${pkg.id}`);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`relative bg-white rounded-lg shadow-sm p-6 border-2 ${
-        isSelected ? 'border-green-500' : 'border-transparent'
-      }`}
+      className="bg-white rounded-lg shadow-sm p-6 border border-gray-100 hover:border-green-100 transition-colors"
     >
-      {isSelected && (
-        <div className="absolute -top-3 -right-3 bg-green-500 text-white p-2 rounded-full">
-          <Check className="h-4 w-4" />
-        </div>
-      )}
-
-      <h3 className="text-xl font-bold text-gray-900 mb-2">{pkg.name}</h3>
-      <div className="mb-4">
-        <span className="text-3xl font-bold text-gray-900">
-          {formatCurrency(pkg.price)}
-        </span>
-        <span className="text-gray-500">/{pkg.duration} months</span>
+      <div className="flex justify-between items-start mb-4">
+        <h3 className="text-xl font-semibold text-gray-900">{pkg.name}</h3>
+        <span className="text-2xl font-bold text-gray-900">{formatCurrency(pkg.price)}</span>
       </div>
-
-      <p className="text-gray-600 mb-6">{pkg.description}</p>
 
       <div className="space-y-3 mb-6">
-        {pkg.features.map((feature, index) => (
-          <div key={index} className="flex items-start">
-            <Check className="h-5 w-5 text-green-500 mr-2 flex-shrink-0" />
-            <span className="text-gray-600">{feature}</span>
-          </div>
-        ))}
+        <div className="flex items-center justify-between text-sm text-gray-700 border-b pb-2">
+          <span className="font-medium">Business Volume (BV):</span>
+          <span>{pkg.businessVolume} BV</span>
+        </div>
+        <div className="flex items-center justify-between text-sm text-gray-700 border-b pb-2">
+          <span className="font-medium">CSR:</span>
+          <span>{pkg.csr}</span>
+        </div>
+        <div className="flex items-center justify-between text-sm text-gray-700 border-b pb-2">
+          <span className="font-medium">Equivalent to:</span>
+          <span>{pkg.peopleEquivalent} people's annual plastic footprint</span>
+        </div>
       </div>
 
-      <div className="space-y-4">
-        <div className="text-sm text-gray-500">
-          <div>Potential impact:</div>
-          <ul className="mt-2 space-y-1">
-            {pkg.impact.plasticNeutralized && (
-              <li>• {pkg.impact.plasticNeutralized}kg plastic neutralized</li>
-            )}
-            {pkg.impact.treesPlanted && (
-              <li>• {pkg.impact.treesPlanted} trees planted</li>
-            )}
-            {pkg.impact.co2Reduced && (
-              <li>• {pkg.impact.co2Reduced}kg CO₂ reduced</li>
-            )}
-          </ul>
-        </div>
-
-        <Button
-          onClick={() => onSelect(pkg)}
-          className="w-full"
-          variant={isSelected ? "outline" : "primary"}
-        >
-          {isSelected ? 'Selected' : 'Select Package'}
-        </Button>
-
-        {pkg.referralBonus > 0 && (
-          <p className="text-sm text-center text-gray-500">
-            {pkg.referralBonus}% referral bonus
-          </p>
+      <div className="space-y-4 mb-6">
+        {pkg.impact.plasticNeutralized && (
+          <div className="flex items-center text-sm text-gray-600">
+            <Recycle className="h-5 w-5 text-green-500 mr-2" />
+            <span>{pkg.impact.plasticNeutralized}kg plastic neutralized</span>
+          </div>
+        )}
+        {pkg.impact.treesPlanted && (
+          <div className="flex items-center text-sm text-gray-600">
+            <Trees className="h-5 w-5 text-green-500 mr-2" />
+            <span>{pkg.impact.treesPlanted} trees planted</span>
+          </div>
         )}
       </div>
+
+      <Button
+        onClick={handleBuyPackage}
+        className="w-full"
+      >
+        Buy Package
+      </Button>
     </motion.div>
   );
 }

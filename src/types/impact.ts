@@ -15,6 +15,10 @@ export interface Package {
   impact: Partial<ImpactMetrics>;
   duration: number; // in months
   referralBonus: number; // percentage
+  plasticAmount: number;
+  businessVolume: number;
+  csr: string;
+  peopleEquivalent: number;
 }
 
 export interface UserImpact extends ImpactMetrics {

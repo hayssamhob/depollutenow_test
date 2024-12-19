@@ -7,24 +7,29 @@ import { Button } from "@/components/ui/button";
 import { signIn, signUp, handleRedirectResult } from "@/lib/firebase/auth";
 import { toast } from "sonner";
 
-const authSchema = z.object({
-  firstName: z.string().min(2, "First name is required").optional(),
-  lastName: z.string().min(2, "Last name is required").optional(),
-  username: z.string().min(3, "Username is required"),
-  dateOfBirth: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format (YYYY-MM-DD)"),
-  gender: z.enum(["Male", "Female"], { message: "Gender is required" }),
+const createAuthSchema = (isRegister: boolean) => z.object({
+  firstName: isRegister ? z.string().min(2, "First name is required") : z.string().optional(),
+  lastName: isRegister ? z.string().min(2, "Last name is required") : z.string().optional(),
+  username: isRegister ? z.string().min(3, "Username is required") : z.string().optional(),
+  dateOfBirth: isRegister
+    ? z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format (YYYY-MM-DD)")
+    : z.string().optional(),
+  gender: isRegister
+    ? z.enum(["Male", "Female"], { message: "Gender is required" })
+    : z.enum(["Male", "Female"]).optional(),
   email: z.string().email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   rememberMe: z.boolean().optional(),
 });
 
-type AuthFormData = z.infer<typeof authSchema>;
+type AuthFormData = z.infer<ReturnType<typeof createAuthSchema>>;
 
 export function AuthForm() {
   const [searchParams] = useSearchParams();
   const isRegister = searchParams.get("mode") === "register";
+
+  const authSchema = createAuthSchema(isRegister);
+
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
@@ -44,11 +49,13 @@ export function AuthForm() {
       rememberMe: false,
       username: "",
       dateOfBirth: "",
-      gender: undefined, // Fix: Ensure default value matches the type "Male" | "Female" | undefined
+      gender: undefined,
     },
+    mode: "onSubmit",
   });
 
   const onSubmit = async (data: AuthFormData) => {
+    console.log('Form submitted', { data, isRegister });
     try {
       if (isRegister) {
         const displayName = `${data.firstName || ""} ${data.lastName || ""}`.trim();
@@ -57,32 +64,43 @@ export function AuthForm() {
           dateOfBirth: data.dateOfBirth,
           gender: data.gender,
         };
-
+        console.log('Registering with:', { displayName, additionalInfo });
         await signUp(data.email, data.password, displayName);
-
-        console.log("Additional Info:", additionalInfo);
+        console.log('Registration successful');
       } else {
+        console.log('Signing in with:', { email: data.email, rememberMe: data.rememberMe });
         await signIn(data.email, data.password, data.rememberMe);
+        console.log('Sign in successful');
       }
 
-      await fetch(
-        "https://webhook.latenode.com/17307/prod/sing_up_form",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
-
-      console.log("Data sent to webhook successfully");
-
+      // Déplacer la navigation avant la requête webhook
       navigate("/dashboard");
-    } catch (error) {
-      console.error("Error sending data to webhook:", error);
-      toast.error("An error occurred. Please try again.");
+
+      // Envoyer les données au webhook après la navigation
+      try {
+        await fetch(
+          "https://webhook.latenode.com/17307/prod/sing_up_form",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          }
+        );
+        console.log("Data sent to webhook successfully");
+      } catch (webhookError) {
+        console.error("Error sending data to webhook:", webhookError);
+        // Ne pas bloquer la navigation si le webhook échoue
+      }
+    } catch (error: any) {
+      console.error("Authentication error:", error);
+      toast.error(error.message || "An error occurred. Please try again.");
     }
+  };
+
+  const onError = (errors: any) => {
+    console.error('Form validation errors:', errors);
   };
 
   return (
@@ -102,7 +120,7 @@ export function AuthForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit, onError)} className="space-y-4" noValidate>
         {isRegister && (
           <>
             <div className="grid grid-cols-2 gap-4">
@@ -209,7 +227,12 @@ export function AuthForm() {
           )}
         </div>
 
-        <Button type="submit" className="w-full bg-green-600 hover:bg-green-700 text-white mt-6" disabled={isSubmitting}>
+        <Button 
+          type="submit" 
+          variant="primary"
+          className="w-full mt-6" 
+          disabled={isSubmitting}
+        >
           {isSubmitting ? "Please wait..." : isRegister ? "Create account" : "Sign in"}
         </Button>
       </form>

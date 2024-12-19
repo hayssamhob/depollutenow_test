@@ -3,25 +3,34 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Recycle, Users } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
-
-interface Package {
-  id: string;
-  name: string;
-  price: number;
-  plasticAmount: number;
-  businessVolume: number;
-  csr: string;
-  peopleEquivalent: number;
-}
+import { useNavigate } from 'react-router-dom';
+import { Package } from '@/types/impact';
+import { PackageCard } from '@/components/packages/package-card';
 
 // Average person generates ~50kg of plastic waste per year
 const KG_PER_PERSON_PER_YEAR = 50;
 
-const PACKAGES: Package[] = [
+export const PACKAGES: Package[] = [
   {
     id: 'pnp-10',
     name: 'PNP-10',
     price: 10,
+    description: 'Our entry-level package for individual impact',
+    features: [
+      'Neutralize 83kg of plastic',
+      'Business volume: 10',
+      'CSR rating: 833',
+      'Impact equivalent to 1.7 people'
+    ],
+    impact: {
+      plasticNeutralized: 83,
+      treesPlanted: 2,
+      co2Reduced: 166,
+      communityEngagement: 1,
+      financialGrowth: 10
+    },
+    duration: 12,
+    referralBonus: 5,
     plasticAmount: 83,
     businessVolume: 10,
     csr: '833',
@@ -31,6 +40,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-50',
     name: 'PNP-50',
     price: 50,
+    description: 'Our mid-tier package for growing businesses',
+    features: [
+      'Neutralize 417kg of plastic',
+      'Business volume: 50',
+      'CSR rating: 4167',
+      'Impact equivalent to 8.3 people'
+    ],
+    impact: {
+      plasticNeutralized: 417,
+      treesPlanted: 10,
+      co2Reduced: 833,
+      communityEngagement: 5,
+      financialGrowth: 50
+    },
+    duration: 12,
+    referralBonus: 10,
     plasticAmount: 417,
     businessVolume: 50,
     csr: '4167',
@@ -40,6 +65,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-100',
     name: 'PNP-100',
     price: 100,
+    description: 'Our premium package for established businesses',
+    features: [
+      'Neutralize 833kg of plastic',
+      'Business volume: 100',
+      'CSR rating: 8333',
+      'Impact equivalent to 16.7 people'
+    ],
+    impact: {
+      plasticNeutralized: 833,
+      treesPlanted: 20,
+      co2Reduced: 1667,
+      communityEngagement: 10,
+      financialGrowth: 100
+    },
+    duration: 12,
+    referralBonus: 20,
     plasticAmount: 833,
     businessVolume: 100,
     csr: '8333',
@@ -49,6 +90,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-200',
     name: 'PNP-200',
     price: 200,
+    description: 'Our elite package for large corporations',
+    features: [
+      'Neutralize 1667kg of plastic',
+      'Business volume: 200',
+      'CSR rating: 16667',
+      'Impact equivalent to 33.3 people'
+    ],
+    impact: {
+      plasticNeutralized: 1667,
+      treesPlanted: 40,
+      co2Reduced: 3333,
+      communityEngagement: 20,
+      financialGrowth: 200
+    },
+    duration: 12,
+    referralBonus: 40,
     plasticAmount: 1667,
     businessVolume: 200,
     csr: '16667',
@@ -58,6 +115,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-300',
     name: 'PNP-300',
     price: 300,
+    description: 'Our ultimate package for industry leaders',
+    features: [
+      'Neutralize 2500kg of plastic',
+      'Business volume: 300',
+      'CSR rating: 25000',
+      'Impact equivalent to 50 people'
+    ],
+    impact: {
+      plasticNeutralized: 2500,
+      treesPlanted: 60,
+      co2Reduced: 5000,
+      communityEngagement: 30,
+      financialGrowth: 300
+    },
+    duration: 12,
+    referralBonus: 60,
     plasticAmount: 2500,
     businessVolume: 300,
     csr: '25000',
@@ -67,6 +140,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-500',
     name: 'PNP-500',
     price: 500,
+    description: 'Our champion package for environmental champions',
+    features: [
+      'Neutralize 4167kg of plastic',
+      'Business volume: 500',
+      'CSR rating: 41667',
+      'Impact equivalent to 83.3 people'
+    ],
+    impact: {
+      plasticNeutralized: 4167,
+      treesPlanted: 100,
+      co2Reduced: 8333,
+      communityEngagement: 50,
+      financialGrowth: 500
+    },
+    duration: 12,
+    referralBonus: 100,
     plasticAmount: 4167,
     businessVolume: 500,
     csr: '41667',
@@ -76,6 +165,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-1000',
     name: 'PNP-1,000',
     price: 1000,
+    description: 'Our legend package for environmental legends',
+    features: [
+      'Neutralize 8333kg of plastic',
+      'Business volume: 1000',
+      'CSR rating: 83333',
+      'Impact equivalent to 166.7 people'
+    ],
+    impact: {
+      plasticNeutralized: 8333,
+      treesPlanted: 200,
+      co2Reduced: 16667,
+      communityEngagement: 100,
+      financialGrowth: 1000
+    },
+    duration: 12,
+    referralBonus: 200,
     plasticAmount: 8333,
     businessVolume: 1000,
     csr: '83333',
@@ -85,6 +190,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-2000',
     name: 'PNP-2,000',
     price: 2000,
+    description: 'Our hero package for environmental heroes',
+    features: [
+      'Neutralize 16667kg of plastic',
+      'Business volume: 2000',
+      'CSR rating: 166667',
+      'Impact equivalent to 333.3 people'
+    ],
+    impact: {
+      plasticNeutralized: 16667,
+      treesPlanted: 400,
+      co2Reduced: 33333,
+      communityEngagement: 200,
+      financialGrowth: 2000
+    },
+    duration: 12,
+    referralBonus: 400,
     plasticAmount: 16667,
     businessVolume: 2000,
     csr: '166667',
@@ -94,6 +215,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-5000',
     name: 'PNP-5,000',
     price: 5000,
+    description: 'Our icon package for environmental icons',
+    features: [
+      'Neutralize 41667kg of plastic',
+      'Business volume: 5000',
+      'CSR rating: 416667',
+      'Impact equivalent to 833.3 people'
+    ],
+    impact: {
+      plasticNeutralized: 41667,
+      treesPlanted: 1000,
+      co2Reduced: 83333,
+      communityEngagement: 500,
+      financialGrowth: 5000
+    },
+    duration: 12,
+    referralBonus: 1000,
     plasticAmount: 41667,
     businessVolume: 5000,
     csr: '416667',
@@ -103,6 +240,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-10000',
     name: 'PNP-10,000',
     price: 10000,
+    description: 'Our champion package for environmental champions',
+    features: [
+      'Neutralize 83333kg of plastic',
+      'Business volume: 10000',
+      'CSR rating: 833333',
+      'Impact equivalent to 1666.7 people'
+    ],
+    impact: {
+      plasticNeutralized: 83333,
+      treesPlanted: 2000,
+      co2Reduced: 166667,
+      communityEngagement: 1000,
+      financialGrowth: 10000
+    },
+    duration: 12,
+    referralBonus: 2000,
     plasticAmount: 83333,
     businessVolume: 10000,
     csr: '833333',
@@ -112,6 +265,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-50000',
     name: 'PNP-50,000',
     price: 50000,
+    description: 'Our legend package for environmental legends',
+    features: [
+      'Neutralize 416667kg of plastic',
+      'Business volume: 50000',
+      'CSR rating: 4166667',
+      'Impact equivalent to 8333.3 people'
+    ],
+    impact: {
+      plasticNeutralized: 416667,
+      treesPlanted: 10000,
+      co2Reduced: 833333,
+      communityEngagement: 5000,
+      financialGrowth: 50000
+    },
+    duration: 12,
+    referralBonus: 10000,
     plasticAmount: 416667,
     businessVolume: 50000,
     csr: '4166667',
@@ -121,6 +290,22 @@ const PACKAGES: Package[] = [
     id: 'pnp-100000',
     name: 'PNP-100,000',
     price: 100000,
+    description: 'Our hero package for environmental heroes',
+    features: [
+      'Neutralize 833333kg of plastic',
+      'Business volume: 100000',
+      'CSR rating: 8333330',
+      'Impact equivalent to 16666.7 people'
+    ],
+    impact: {
+      plasticNeutralized: 833333,
+      treesPlanted: 20000,
+      co2Reduced: 1666667,
+      communityEngagement: 10000,
+      financialGrowth: 100000
+    },
+    duration: 12,
+    referralBonus: 20000,
     plasticAmount: 833333,
     businessVolume: 100000,
     csr: '8333330',
@@ -129,99 +314,52 @@ const PACKAGES: Package[] = [
 ];
 
 export function PackagesPage() {
-  const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
-
-  const handlePackageSelect = (pkg: Package) => {
-    setSelectedPackage(pkg);
-  };
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-12"
-      >
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Plastic Neutrality Packages
-        </h1>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Choose your impact level and contribute to plastic waste removal
-        </p>
-        <p className="mt-2 text-sm text-gray-500">
-          Based on average plastic consumption of 50kg per person per year
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {PACKAGES.map((pkg) => (
-          <motion.div
-            key={pkg.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`bg-white rounded-lg shadow-lg overflow-hidden border-2 transition-colors ${
-              selectedPackage?.id === pkg.id ? 'border-green-500' : 'border-transparent'
-            }`}
-          >
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-bold text-gray-900">{pkg.name}</h3>
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <Recycle className="h-6 w-6 text-green-600" />
-                </div>
-              </div>
-
-              <div className="mb-6">
-                <div className="text-3xl font-bold text-gray-900 mb-2">
-                  {formatCurrency(pkg.price)}
-                </div>
-                <p className="text-sm text-gray-500">Business Volume (BV): {pkg.businessVolume}</p>
-                <p className="text-sm text-gray-500">CSR: {pkg.csr}</p>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex items-center">
-                  <Recycle className="h-5 w-5 text-green-500 mr-2" />
-                  <span className="text-gray-700">
-                    {pkg.plasticAmount.toLocaleString()} kg of plastic waste removal
-                  </span>
-                </div>
-                <div className="flex items-center">
-                  <Users className="h-5 w-5 text-blue-500 mr-2" />
-                  <span className="text-gray-700">
-                    Equivalent to {pkg.peopleEquivalent} {pkg.peopleEquivalent === 1 ? 'person\'s' : 'people\'s'} annual plastic footprint
-                  </span>
-                </div>
-              </div>
-
-              <Button
-                className="w-full mt-6"
-                onClick={() => handlePackageSelect(pkg)}
-                variant={selectedPackage?.id === pkg.id ? "outline" : "primary"}
-              >
-                {selectedPackage?.id === pkg.id ? 'Selected' : 'Select Package'}
-              </Button>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {selectedPackage && (
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-12 text-center"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <Button
-            size="lg"
-            onClick={() => window.location.href = '/auth?mode=register'}
-            className="bg-green-600 hover:bg-green-700"
-          >
-            Continue with {selectedPackage.name}
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+          <h1 className="text-4xl font-bold text-gray-900 mb-6">
+          Plastic Neutrality Packages
+          </h1>
+          <p className="text-xl text-gray-600 mb-2">
+          Choose your impact level and contribute to plastic waste removal
+          </p>
+          <p className="text-gray-600">
+          Based on average plastic consumption of 50kg per person per year
+          </p>
         </motion.div>
-      )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {PACKAGES.map((pkg) => (
+            <PackageCard
+              key={pkg.id}
+              package={pkg}
+            />
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-center mt-16"
+        >
+          <div className="inline-flex items-center space-x-8 bg-white rounded-lg shadow-sm p-6">
+            <div className="flex items-center space-x-3">
+              <Recycle className="h-6 w-6 text-green-500" />
+              <span className="text-gray-600">Plastic Neutral Program</span>
+            </div>
+            <div className="flex items-center space-x-3">
+              <Users className="h-6 w-6 text-blue-500" />
+              <span className="text-gray-600">Community Support</span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </div>
   );
 }
