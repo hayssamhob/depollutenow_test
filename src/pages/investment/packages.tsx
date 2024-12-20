@@ -15,6 +15,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-10',
     name: 'PNP-10',
     price: 10,
+    stripePriceId: 'price_1QXu2tIuMYhxCTHKPcXL9t6Z',
     description: 'Our entry-level package for individual impact',
     features: [
       'Neutralize 83kg of plastic',
@@ -40,6 +41,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-50',
     name: 'PNP-50',
     price: 50,
+    stripePriceId: 'price_1QXu2tIuMYhxCTHK6EBM0djT',
     description: 'Our mid-tier package for growing businesses',
     features: [
       'Neutralize 417kg of plastic',
@@ -65,6 +67,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-100',
     name: 'PNP-100',
     price: 100,
+    stripePriceId: 'price_1QXu2uIuMYhxCTHKPFvC9dpr',
     description: 'Our premium package for established businesses',
     features: [
       'Neutralize 833kg of plastic',
@@ -90,6 +93,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-200',
     name: 'PNP-200',
     price: 200,
+    stripePriceId: 'price_1QXu2uIuMYhxCTHKLnsjpN95',
     description: 'Our elite package for large corporations',
     features: [
       'Neutralize 1667kg of plastic',
@@ -115,6 +119,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-300',
     name: 'PNP-300',
     price: 300,
+    stripePriceId: 'price_1QXu2vIuMYhxCTHKXBGdMncn',
     description: 'Our ultimate package for industry leaders',
     features: [
       'Neutralize 2500kg of plastic',
@@ -140,6 +145,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-500',
     name: 'PNP-500',
     price: 500,
+    stripePriceId: 'price_1QXu2vIuMYhxCTHKUI8Ao6DF',
     description: 'Our champion package for environmental champions',
     features: [
       'Neutralize 4167kg of plastic',
@@ -165,6 +171,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-1000',
     name: 'PNP-1,000',
     price: 1000,
+    stripePriceId: 'price_1QXu2wIuMYhxCTHK3mRpDPm7',
     description: 'Our legend package for environmental legends',
     features: [
       'Neutralize 8333kg of plastic',
@@ -190,6 +197,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-2000',
     name: 'PNP-2,000',
     price: 2000,
+    stripePriceId: 'price_1QXu2wIuMYhxCTHKqvqBa19L',
     description: 'Our hero package for environmental heroes',
     features: [
       'Neutralize 16667kg of plastic',
@@ -215,6 +223,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-5000',
     name: 'PNP-5,000',
     price: 5000,
+    stripePriceId: 'price_1QXu2xIuMYhxCTHK0vYwvyUu',
     description: 'Our icon package for environmental icons',
     features: [
       'Neutralize 41667kg of plastic',
@@ -240,6 +249,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-10000',
     name: 'PNP-10,000',
     price: 10000,
+    stripePriceId: 'price_1QXu2yIuMYhxCTHKPHJbhhpB',
     description: 'Our champion package for environmental champions',
     features: [
       'Neutralize 83333kg of plastic',
@@ -265,6 +275,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-50000',
     name: 'PNP-50,000',
     price: 50000,
+    stripePriceId: 'price_1QXu2yIuMYhxCTHKGY5wzkH1',
     description: 'Our legend package for environmental legends',
     features: [
       'Neutralize 416667kg of plastic',
@@ -290,6 +301,7 @@ export const PACKAGES: Package[] = [
     id: 'pnp-100000',
     name: 'PNP-100,000',
     price: 100000,
+    stripePriceId: 'price_1QXu2zIuMYhxCTHKTLvZcsiP',
     description: 'Our hero package for environmental heroes',
     features: [
       'Neutralize 833333kg of plastic',

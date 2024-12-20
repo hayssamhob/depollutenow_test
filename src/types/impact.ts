@@ -11,6 +11,7 @@ export interface Package {
   name: string;
   price: number;
   description: string;
+  stripePriceId: string; // ID du prix dans Stripe
   features: string[];
   impact: Partial<ImpactMetrics>;
   duration: number; // in months

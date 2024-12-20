@@ -38,13 +38,30 @@ export function CheckoutPage() {
   }, [searchParams, navigate]);
 
   const handlePayment = async () => {
+    if (!package_ || !user?.email) return;
+    
     setLoading(true);
     try {
-      // TODO: Implement Stripe payment
-      // For now, just redirect to success page
-      navigate('/payment/success?orderId=123');
+      const response = await fetch(`${import.meta.env.VITE_WORKER_URL}/create-checkout-session`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          priceId: package_.stripePriceId,
+          customerEmail: user.email,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create checkout session');
+      }
+
+      const { url } = await response.json();
+      window.location.href = url;
     } catch (error) {
       console.error('Payment failed:', error);
+      // TODO: Afficher une notification d'erreur à l'utilisateur
     } finally {
       setLoading(false);
     }
