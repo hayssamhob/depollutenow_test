@@ -7,13 +7,18 @@ import { useNavigate } from 'react-router-dom';
 
 interface PackageCardProps {
   package: Package;
+  onSelect?: () => void;
 }
 
-export function PackageCard({ package: pkg }: PackageCardProps) {
+export function PackageCard({ package: pkg, onSelect }: PackageCardProps) {
   const navigate = useNavigate();
 
   const handleBuyPackage = () => {
-    navigate(`/payment/checkout?package=${pkg.id}`);
+    if (onSelect) {
+      onSelect();
+    } else {
+      navigate(`/payment/checkout?package=${pkg.id}`);
+    }
   };
 
   return (

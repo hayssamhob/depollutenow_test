@@ -42,13 +42,17 @@ export function CheckoutPage() {
     
     setLoading(true);
     try {
+      // Déterminer quel prix utiliser en fonction des frais de l'utilisateur
+      const hasLowFees = (user as ExtendedUser)?.userData?.hasLowFees !== false;
+      const priceId = hasLowFees ? package_.stripePriceIds.reduced : package_.stripePriceIds.standard;
+
       const response = await fetch(`${import.meta.env.VITE_WORKER_URL}/create-checkout-session`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          priceId: package_.stripePriceId,
+          priceId,
           customerEmail: user.email,
         }),
       });

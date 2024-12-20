@@ -11,11 +11,14 @@ export interface Package {
   name: string;
   price: number;
   description: string;
-  stripePriceId: string; // ID du prix dans Stripe
+  stripePriceIds: {
+    standard: string; // Prix avec frais standards (15%)
+    reduced: string;  // Prix avec frais réduits (10%)
+  };
   features: string[];
   impact: Partial<ImpactMetrics>;
   duration: number; // in months
-  referralBonus: number; // percentage
+  referralBonus: number;
   plasticAmount: number;
   businessVolume: number;
   csr: string;
