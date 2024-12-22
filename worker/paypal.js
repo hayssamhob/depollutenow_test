@@ -75,6 +75,12 @@ async function createPayPalOrder(request, env) {
       },
       body: JSON.stringify({
         intent: 'CAPTURE',
+        application_context: {
+          shipping_preference: 'NO_SHIPPING',
+          user_action: 'PAY_NOW',
+          brand_name: 'Depollute NOW',
+          landing_page: 'BILLING',
+        },
         purchase_units: [
           {
             amount: {

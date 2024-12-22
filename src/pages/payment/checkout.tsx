@@ -8,14 +8,13 @@ import { motion } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { PACKAGES } from '@/pages/investment/packages';
 import { ExtendedUser } from '@/types/user';
-import { PayPalButton } from '@/components/payment/paypal-button';
+import { PayPalCheckoutButton } from '@/components/payment/paypal-checkout-button';
 
 export function CheckoutPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [paypalLoading, setPaypalLoading] = useState(false);
   const [package_, setPackage] = useState<Package | null>(null);
 
   // Calculate fees - 10% by default unless hasLowFees is explicitly set to false
@@ -123,25 +122,21 @@ export function CheckoutPage() {
           </div>
         </div>
 
-        {/* Payment Buttons */}
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Button
-            size="lg"
-            onClick={handlePayment}
-            disabled={loading}
-            className="w-full sm:w-1/2 max-w-md"
-          >
-            {loading ? 'Processing...' : `Pay with Card ${formatCurrency(total)}`}
-          </Button>
+        {/* Payment Methods */}
+        <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200 space-y-8">
+          <h3 className="text-lg font-semibold text-gray-900">Payment Method</h3>
           
-          {/* PayPal Button */}
-          <div className="w-full sm:w-1/2 max-w-md">
-            <PayPalButton
+          {/* PayPal Checkout Button */}
+          <div className="w-full max-w-md mx-auto">
+            <PayPalCheckoutButton
               amount={total}
               productId={package_.id}
               feeType={feeType}
-              onSuccess={() => {
-                navigate('/payment/success');
+              onSuccess={(orderId) => {
+                // Forcer la navigation après un court délai
+                setTimeout(() => {
+                  window.location.href = `/payment/success?orderId=${orderId}`;
+                }, 500);
               }}
               onError={(error) => {
                 console.error('PayPal payment failed:', error);

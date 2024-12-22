@@ -4,32 +4,58 @@ declare global {
   interface Window {
     paypal: {
       Buttons: (config: {
-        createOrder: (data: any, actions: any) => Promise<string>;
-        onApprove: (data: any, actions: any) => Promise<void>;
+        style: {
+          layout: string;
+          color: string;
+          shape: string;
+          label: string;
+        };
+        createOrder: () => Promise<string>;
+        onApprove: (data: any) => Promise<void>;
         onError: (err: Error) => void;
       }) => {
         render: (element: HTMLElement) => Promise<void>;
+        close: () => void;
       };
     };
   }
 }
 
-interface PayPalButtonProps {
+interface PayPalCheckoutButtonProps {
   amount: number;
   productId: string;
   feeType: 'rdc' | 'std';
-  onSuccess?: () => void;
+  onSuccess?: (orderId: string) => void;
   onError?: (error: Error) => void;
 }
 
-export function PayPalButton({ amount, productId, feeType, onSuccess, onError }: PayPalButtonProps) {
+export function PayPalCheckoutButton({
+  amount,
+  productId,
+  feeType,
+  onSuccess,
+  onError,
+}: PayPalCheckoutButtonProps) {
   const paypalRef = useRef<HTMLDivElement>(null);
+  const buttonInstance = useRef<{ close: () => void } | null>(null);
 
   useEffect(() => {
     if (!paypalRef.current) return;
 
+    // Cleanup previous button instance if it exists
+    if (buttonInstance.current) {
+      buttonInstance.current.close();
+      buttonInstance.current = null;
+    }
+
     const button = window.paypal.Buttons({
-      createOrder: async (_, actions) => {
+      style: {
+        layout: 'vertical',
+        color: 'blue',
+        shape: 'rect',
+        label: 'paypal'
+      },
+      createOrder: async () => {
         try {
           const response = await fetch(`${import.meta.env.VITE_WORKER_URL}/create-paypal-order`, {
             method: 'POST',
@@ -53,7 +79,7 @@ export function PayPalButton({ amount, productId, feeType, onSuccess, onError }:
           throw error;
         }
       },
-      onApprove: async (data, actions) => {
+      onApprove: async (data) => {
         try {
           const response = await fetch(`${import.meta.env.VITE_WORKER_URL}/capture-paypal-order`, {
             method: 'POST',
@@ -69,12 +95,13 @@ export function PayPalButton({ amount, productId, feeType, onSuccess, onError }:
             throw new Error('Failed to capture PayPal order');
           }
 
-          const details = await response.json();
-          onSuccess?.();
-          return details;
+          // Attendre un court instant pour que PayPal finisse son traitement
+          setTimeout(() => {
+            onSuccess?.(data.orderID);
+          }, 1000);
         } catch (error) {
           console.error('PayPal capture failed:', error);
-          throw error;
+          onError?.(error as Error);
         }
       },
       onError: (err: Error) => {
@@ -83,15 +110,16 @@ export function PayPalButton({ amount, productId, feeType, onSuccess, onError }:
       },
     });
 
+    buttonInstance.current = button;
     button.render(paypalRef.current);
 
     return () => {
-      // PayPal doesn't provide a way to cleanup rendered buttons
-      if (paypalRef.current) {
-        paypalRef.current.innerHTML = '';
+      if (buttonInstance.current) {
+        buttonInstance.current.close();
+        buttonInstance.current = null;
       }
     };
   }, [amount, productId, feeType, onSuccess, onError]);
 
-  return <div ref={paypalRef} />;
+  return <div ref={paypalRef} className="w-full" />;
 }
