@@ -1,27 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 
-declare global {
-  interface Window {
-    paypal: {
-      HostedFields: {
-        isEligible: () => boolean;
-        render: (config: {
-          createOrder: () => Promise<string>;
-          styles: Record<string, any>;
-          fields: {
-            number: { selector: string; placeholder?: string };
-            cvv: { selector: string; placeholder?: string };
-            expirationDate: { selector: string; placeholder?: string };
-          };
-        }) => Promise<{
-          submit: () => Promise<void>;
-          getState: () => any;
-        }>;
-      };
-    };
-  }
-}
+// declare global {
+//   interface Window {
+//     paypal: Window['paypal'] & {
+//       HostedFields: {
+//         isEligible: () => boolean;
+//         render: (config: {
+//           createOrder: () => Promise<string>;
+//           styles: Record<string, any>;
+//           fields: {
+//             number: { selector: string; placeholder?: string };
+//             cvv: { selector: string; placeholder?: string };
+//             expirationDate: { selector: string; placeholder?: string };
+//           };
+//         }) => Promise<{
+//           submit: () => Promise<void>;
+//           getState: () => any;
+//         }>;
+//       };
+//     };
+//   }
+// }
 
 interface PayPalHostedFieldsProps {
   amount: number;
