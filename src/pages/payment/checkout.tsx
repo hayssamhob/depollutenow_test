@@ -8,18 +8,21 @@ import { motion } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { PACKAGES } from '@/pages/investment/packages';
 import { ExtendedUser } from '@/types/user';
+import { PayPalButton } from '@/components/payment/paypal-button';
 
 export function CheckoutPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [paypalLoading, setPaypalLoading] = useState(false);
   const [package_, setPackage] = useState<Package | null>(null);
 
   // Calculate fees - 10% by default unless hasLowFees is explicitly set to false
   const baseFees = (user as ExtendedUser)?.userData?.hasLowFees === false ? 0.15 : 0.10;
   const feesAmount = package_ ? package_.price * baseFees : 0;
   const total = package_ ? package_.price + feesAmount : 0;
+  const feeType = baseFees === 0.15 ? 'std' : 'rdc';
 
   useEffect(() => {
     const packageId = searchParams.get('package');
@@ -120,16 +123,32 @@ export function CheckoutPage() {
           </div>
         </div>
 
-        {/* Payment Button */}
-        <div className="flex justify-center">
+        {/* Payment Buttons */}
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Button
             size="lg"
             onClick={handlePayment}
             disabled={loading}
-            className="w-full max-w-md"
+            className="w-full sm:w-1/2 max-w-md"
           >
-            {loading ? 'Processing...' : `Pay ${formatCurrency(total)}`}
+            {loading ? 'Processing...' : `Pay with Card ${formatCurrency(total)}`}
           </Button>
+          
+          {/* PayPal Button */}
+          <div className="w-full sm:w-1/2 max-w-md">
+            <PayPalButton
+              amount={total}
+              productId={package_.id}
+              feeType={feeType}
+              onSuccess={() => {
+                navigate('/payment/success');
+              }}
+              onError={(error) => {
+                console.error('PayPal payment failed:', error);
+                // TODO: Afficher une notification d'erreur à l'utilisateur
+              }}
+            />
+          </div>
         </div>
       </motion.div>
     </div>
