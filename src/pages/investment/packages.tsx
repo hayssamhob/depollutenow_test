@@ -370,16 +370,131 @@ export function PackagesPage() {
     navigate(`/payment/checkout?package=${pkg.id}`);
   };
 
+  const formatPlasticAmount = (kg: number) => {
+    return kg >= 1000 ? `${(kg / 1000).toFixed(1)}T` : `${kg}kg`;
+  };
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PACKAGES.map((pkg) => (
-          <PackageCard
-            key={pkg.id}
-            package={pkg}
-            onSelect={() => handlePackageSelect(pkg)}
-          />
-        ))}
+    <div>
+      {/* Hero Section */}
+      <div className="bg-gradient-to-b from-white to-gray-50 border-b">
+        <div className="container mx-auto px-4 py-12">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">
+              Plastic Neutrality Packages
+            </h1>
+            <p className="text-lg text-gray-600 mb-2">
+              Take responsibility for your plastic footprint and make a real impact on the environment.
+              Each package helps you offset your plastic consumption while contributing to a cleaner future.
+            </p>
+            <p className="text-sm text-gray-500 mb-6">
+              Based on an average annual plastic consumption of 50kg per person
+            </p>
+
+            {/* Bonus Section */}
+            <div className="bg-white rounded-xl shadow-sm p-6 mt-8">
+              <div className="flex items-center justify-center mb-4">
+                <img 
+                  src="/Logo-CSR-Plastic-Credit.png" 
+                  alt="CSR Plastic Credit" 
+                  className="h-16 object-contain mr-3"
+                />
+                <h2 className="text-2xl font-bold text-blue-900">Special CSR Bonus Countdown</h2>
+              </div>
+              <p className="text-gray-600 mb-4">
+                Get up to 300% bonus CSR credits! Act fast - bonus decreases daily.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">Current Week Bonus</h3>
+                  <div className="bg-gradient-to-r from-red-500 to-purple-500 text-white rounded-lg p-3">
+                    <div className="text-xl font-bold">Today's Bonus: 230%</div>
+                    <div className="text-sm mt-1">Tomorrow: 225%</div>
+                    <p className="text-xs opacity-90 mt-2">Week 4 Range: 235-210%</p>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">How it Works</h3>
+                  <ul className="text-sm text-gray-600 space-y-1">
+                    <li>• Standard rate: 1.3€ per CSR credit</li>
+                    <li>• Bonus decreases daily until Dec 31, 2024</li>
+                    <li>• Daily cutoff: 23:59 GMT</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t">
+                <div className="text-sm text-center text-gray-500">
+                  Next week's bonus: 205-200% (Dec 28-31, 2024)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Steps Section */}
+      <div className="bg-white py-8 border-b">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="flex items-start">
+                <div className="flex-shrink-0 bg-green-100 rounded-full w-10 h-10 flex items-center justify-center text-green-700 font-semibold mr-4">
+                  1
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">Measure Impact</h3>
+                  <p className="text-gray-600">
+                    Calculate your plastic footprint and choose a package that matches your consumption level
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="flex-shrink-0 bg-green-100 rounded-full w-10 h-10 flex items-center justify-center text-green-700 font-semibold mr-4">
+                  2
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">Offset & Neutralize</h3>
+                  <p className="text-gray-600">
+                    Your contribution funds plastic collection and recycling initiatives
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="flex-shrink-0 bg-green-100 rounded-full w-10 h-10 flex items-center justify-center text-green-700 font-semibold mr-4">
+                  3
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 mb-2">Track Progress</h3>
+                  <p className="text-gray-600">
+                    Monitor your impact and share your achievements with your community
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Packages Grid */}
+      <div className="bg-gray-50 py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {PACKAGES.map((pkg) => (
+              <PackageCard
+                key={pkg.id}
+                package={{
+                  ...pkg,
+                  impact: {
+                    ...pkg.impact,
+                    plasticNeutralized: pkg.impact.plasticNeutralized,
+                  },
+                  peopleEquivalent: Math.round(pkg.impact.plasticNeutralized / 50)
+                }}
+                onSelect={() => handlePackageSelect(pkg)}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

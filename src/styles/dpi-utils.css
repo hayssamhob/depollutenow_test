@@ -1,0 +1,47 @@
+/* DPI-aware scaling utilities */
+@media 
+(-webkit-min-device-pixel-ratio: 2), 
+(min-resolution: 192dpi) {
+  .dpi-scale {
+    transform: scale(0.75);
+  }
+}
+
+@media 
+(-webkit-min-device-pixel-ratio: 3), 
+(min-resolution: 288dpi) {
+  .dpi-scale {
+    transform: scale(0.5);
+  }
+}
+
+/* Base sizes for different screen densities */
+:root {
+  --base-size: 1;
+}
+
+@media 
+(-webkit-min-device-pixel-ratio: 2), 
+(min-resolution: 192dpi) {
+  :root {
+    --base-size: 0.75;
+  }
+}
+
+@media 
+(-webkit-min-device-pixel-ratio: 3), 
+(min-resolution: 288dpi) {
+  :root {
+    --base-size: 0.5;
+  }
+}
+
+/* DPI-aware size classes */
+.dpi-text {
+  font-size: calc(var(--base-size) * 1rem);
+}
+
+.dpi-spacing {
+  margin: calc(var(--base-size) * 1rem);
+  padding: calc(var(--base-size) * 1rem);
+}

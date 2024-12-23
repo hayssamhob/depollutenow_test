@@ -5,14 +5,20 @@ import path from 'path';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: [
-      { find: '@', replacement: path.resolve(__dirname, './src') }
-    ]
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
   },
   server: {
     watch: {
       usePolling: true,
     },
+    proxy: {
+      '/api/validate-amplivo': {
+        target: 'http://localhost:3001',
+        changeOrigin: true
+      }
+    }
   },
   assetsInclude: ['**/*.json'],
   // Add environment variable configuration

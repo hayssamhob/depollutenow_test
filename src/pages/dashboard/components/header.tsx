@@ -30,9 +30,9 @@ export function DashboardHeader() {
           <div className="flex items-center">
             <Link to="/dashboard">
               <img 
-                src="https://www.hayssamhoballah.com/depollute/depollute-logo.png"
+                className="h-16 w-auto"
+                src="/images/depollute-logo-512.png"
                 alt="Depollute Now Logo"
-                className="h-8 w-auto"
               />
             </Link>
           </div>

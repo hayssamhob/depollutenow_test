@@ -7,6 +7,14 @@
   to = "/index.html"
   status = 200
 
+[functions]
+  directory = "netlify/edge-functions"
+  node_bundler = "esbuild"
+
+[[edge_functions]]
+  function = "user-management"
+  path = "/api/user-management"
+
 [build.environment]
   VITE_FIREBASE_API_KEY = "AIzaSyDLPuSxXJgq2dc4XoUFlHgHnUO_2_I85vc"
   VITE_FIREBASE_AUTH_DOMAIN = "depollute-now.firebaseapp.com"
@@ -15,3 +23,6 @@
   VITE_FIREBASE_MESSAGING_SENDER_ID = "821613191290"
   VITE_FIREBASE_APP_ID = "1:821613191290:web:874d70280b1726cbe71bc3"
   VITE_FIREBASE_MEASUREMENT_ID = "G-SPV57BGLTR"
+  FIREBASE_PROJECT_ID = "depollute-now"
+  FIREBASE_CLIENT_EMAIL = "firebase-adminsdk-xxxxxx@depollute-now.iam.gserviceaccount.com"
+  FIREBASE_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\nVotre clé privée ici\n-----END PRIVATE KEY-----"

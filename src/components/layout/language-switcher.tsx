@@ -2,6 +2,9 @@ import { useTranslations } from '@/hooks/use-translations';
 import { Button } from '@/components/ui/button';
 import { Globe } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
+import { cn } from '@/lib/utils';
+import toast from 'react-hot-toast';
+import { loadTranslations } from '@/lib/load-translations';
 
 const languages = [
   { code: 'en', name: 'English', dir: 'ltr' },
@@ -13,6 +16,7 @@ const languages = [
 export function LanguageSwitcher() {
   const { currentLanguage, changeLanguage } = useTranslations();
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,6 +30,21 @@ export function LanguageSwitcher() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const handleLanguageChange = async (langCode: string) => {
+    setIsLoading(true);
+    try {
+      await loadTranslations(langCode);
+      changeLanguage(langCode);
+      localStorage.setItem('preferredLanguage', langCode);
+    } catch (error) {
+      console.error('Failed to change language:', error);
+      toast.error('Failed to change language. Please try again.');
+    } finally {
+      setIsLoading(false);
+      setIsOpen(false);
+    }
+  };
+
   const currentLang = languages.find(lang => lang.code === currentLanguage) || languages[0];
 
   return (
@@ -35,9 +54,11 @@ export function LanguageSwitcher() {
         size="sm"
         className="gap-2"
         onClick={() => setIsOpen(!isOpen)}
+        disabled={isLoading}
       >
         <Globe className="h-4 w-4" />
         <span className="hidden sm:inline">{currentLang.name}</span>
+        {isLoading && <span className="animate-spin">⟳</span>}
       </Button>
 
       {isOpen && (
@@ -46,15 +67,15 @@ export function LanguageSwitcher() {
             {languages.map((language) => (
               <button
                 key={language.code}
-                onClick={() => {
-                  changeLanguage(language.code);
-                  setIsOpen(false);
-                }}
-                className={`w-full text-left px-4 py-2 text-sm ${
+                onClick={() => handleLanguageChange(language.code)}
+                className={cn(
+                  'w-full text-left px-4 py-2 text-sm',
                   currentLanguage === language.code
                     ? 'bg-gray-100 text-gray-900'
-                    : 'text-gray-700 hover:bg-gray-50'
-                }`}
+                    : 'text-gray-700 hover:bg-gray-50',
+                  isLoading && 'opacity-50 cursor-not-allowed'
+                )}
+                disabled={isLoading}
                 role="menuitem"
               >
                 {language.name}
