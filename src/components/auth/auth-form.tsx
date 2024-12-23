@@ -216,12 +216,13 @@ export function AuthForm() {
     try {
       if (isRegister) {
         // Validate username first
-        const usernameValid = await handleUsernameValidation(data.username);
+        const username = data.username || "";
+        const usernameValid = await handleUsernameValidation(username);
         if (!usernameValid) {
           return;
         }
 
-        const displayName = `${data.firstName || ""} ${data.lastName || ""}`.trim();
+        const displayName = `${data.firstName ?? ""} ${data.lastName ?? ""}`.trim();
         let hasLowFees = false;
 
         // Check if user is a team member if they have an Amplivo account

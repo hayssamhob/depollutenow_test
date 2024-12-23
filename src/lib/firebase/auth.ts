@@ -23,7 +23,8 @@ import {
   collection, 
   where, 
   getDocs,
-  runTransaction 
+  runTransaction, 
+  limit
 } from 'firebase/firestore';
 import { auth, db } from './config';
 import { toast } from 'sonner';
@@ -147,7 +148,19 @@ export async function updateProfile(user: User, data: ProfileData): Promise<void
   }
 }
 
-export async function signUp(email: string, password: string, displayName: string) {
+export async function signUp(
+  email: string,
+  password: string,
+  displayName: string,
+  additionalInfo?: {
+    username?: string;
+    dateOfBirth?: string;
+    gender?: string;
+    hasAmplivoAccount?: boolean;
+    amplivoUsername?: string;
+    hasLowFees?: boolean;
+  }
+) {
   try {
     // Valider l'email
     if (!email || !email.match(/^[^@]+@[^@]+\.[^@]+$/)) {
@@ -181,7 +194,9 @@ export async function signUp(email: string, password: string, displayName: strin
       updatedAt: timestamp,
       isOnboarded: false,
       lastLoginAt: timestamp,
-      loginAttempts: 0
+      loginAttempts: 0,
+      // Ajouter les informations additionnelles si elles existent
+      ...(additionalInfo || {})
     });
 
     await sendEmailVerification(user);
