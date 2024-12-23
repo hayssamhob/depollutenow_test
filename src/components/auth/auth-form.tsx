@@ -25,9 +25,9 @@ const createAuthSchema = (isRegister: boolean) => z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   hasAmplivoAccount: isRegister ? z.boolean() : z.boolean().optional(),
-  amplivoUsername: isRegister 
+  amplivoUsername: isRegister
     ? z.string().optional().refine(
-        (val) => !val || val.length >= 3, 
+        (val) => !val || val.length >= 3,
         "Amplivo username must be at least 3 characters"
       )
     : z.string().optional(),
@@ -155,7 +155,7 @@ export function AuthForm() {
 
     try {
       const { exists, error } = await validateAmplivoUsername(amplivoUsername.trim());
-      
+
       // Dismiss loading toast
       toast.dismiss(loadingToast);
 
@@ -179,7 +179,7 @@ export function AuthForm() {
     } catch (error) {
       // Dismiss loading toast
       toast.dismiss(loadingToast);
-      
+
       console.error('Submission error:', error);
       toast.error("Failed to verify Amplivo username. Please try again.");
       setAmplivoValidationStatus('idle');
@@ -195,7 +195,7 @@ export function AuthForm() {
 
     try {
       const exists = await checkUsernameExists(username.trim());
-      
+
       if (exists) {
         setUsernameValidationStatus('invalid');
         toast.error("This username is already taken. Please choose another one.");
@@ -239,7 +239,7 @@ export function AuthForm() {
         };
 
         await signUp(data.email, data.password, displayName, additionalInfo);
-        
+
         // Show appropriate welcome message based on team membership
         if (hasLowFees) {
           toast.success("Welcome to the team! You've been granted the special 10% rate.");
@@ -255,8 +255,23 @@ export function AuthForm() {
         await signIn(data.email, data.password, data.rememberMe);
         console.log('Sign in successful');
 
-        // Déplacer la navigation avant la requête webhook
-        navigate("/dashboard");
+        // Get redirect URL from query params or default to dashboard
+        const redirectParam = searchParams.get('redirect');
+      let redirect = '/dashboard';
+
+      if (redirectParam) {
+        // Decode the URL and extract the actual redirect path
+        const decodedUrl = decodeURIComponent(redirectParam);
+        // If the decoded URL is itself a redirect to auth, extract its redirect parameter
+        if (decodedUrl.startsWith('/auth?redirect=')) {
+          redirect = decodeURIComponent(new URLSearchParams(decodedUrl.split('?')[1]).get('redirect') || '');
+        } else {
+          redirect = decodedUrl;
+        }
+      }
+
+      console.log('Navigating to:', redirect);
+      navigate(redirect);
 
         // Envoyer les données au webhook après la navigation
         try {
@@ -464,7 +479,7 @@ export function AuthForm() {
                 {hasAmplivoAccount ? (
                   <div className="space-y-4">
                     <div className="text-center mb-6">
-                      <img 
+                      <img
                         src="https://amplivo.com/images/logo21/logo-am-21-white.svg"
                         alt="Amplivo Logo"
                         className="h-16 w-auto mx-auto mb-4"
@@ -615,11 +630,11 @@ export function AuthForm() {
                 zIndex: 9999,
                 objectFit: 'contain'
               }}
-              initial={{ 
+              initial={{
                 x: position.startX,
                 y: position.y
               }}
-              animate={{ 
+              animate={{
                 x: position.endX,
                 y: [
                   position.y,  // Position initiale

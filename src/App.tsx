@@ -19,6 +19,7 @@ import DataPolicy from '@/components/legal/DataPolicy';
 import TermsOfService from '@/components/legal/TermsOfService';
 import Contact from '@/components/legal/Contact';
 import OpportunityPage from './pages/opportunity';
+import { RequireAuth } from '@/components/auth/require-auth';
 
 export default function App() {
   return (
@@ -52,18 +53,22 @@ export default function App() {
                       <AuthForm />
                     </div>
                   } />
-                  
+
                   {/* Main Features */}
                   <Route path="/onboarding" element={<OnboardingPage />} />
                   <Route path="/with/:username" element={<ReferralPage />} />
                   <Route path="/PNP/packages" element={<div className="mt-0"><PackagesPage /></div>} />
                   <Route path="/about/csr-credits" element={<CSRCreditsPage />} />
                   <Route path="/investment/packages" element={<Navigate to="/PNP/packages" replace />} />
-                  
+
                   {/* Payment Routes */}
-                  <Route path="/payment/checkout" element={<CheckoutPage />} />
+                  <Route path="/payment/checkout" element={
+                  <RequireAuth>
+                    <CheckoutPage />
+                  </RequireAuth>
+                } />
                   <Route path="/payment/success" element={<PaymentSuccessPage />} />
-                  
+
                   {/* Legal Pages */}
                   <Route path="/terms" element={<TermsOfService />} />
                   <Route path="/data-policy" element={<DataPolicy />} />

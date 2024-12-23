@@ -5,9 +5,22 @@ import { Button } from '@/components/ui/button';
 import { Package } from '@/types/impact';
 import { formatCurrency } from '@/lib/utils';
 import { motion } from 'framer-motion';
-import { Mail } from 'lucide-react';
+import { Mail, Loader2 } from 'lucide-react';
 import { PACKAGES } from '@/pages/investment/packages';
 import { ExtendedUser } from '@/types/user';
+import { PayPalCheckoutButton } from '@/components/payment/paypal-checkout-button';
+
+// Composant Loader avec backdrop
+function LoaderOverlay() {
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+      <div className="bg-white p-4 rounded-lg flex items-center gap-3">
+        <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+        <span className="text-gray-900">Redirecting...</span>
+      </div>
+    </div>
+  );
+}
 
 export function CheckoutPage() {
   const [searchParams] = useSearchParams();
@@ -15,11 +28,13 @@ export function CheckoutPage() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [package_, setPackage] = useState<Package | null>(null);
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
   // Calculate fees - 10% by default unless hasLowFees is explicitly set to false
   const baseFees = (user as ExtendedUser)?.userData?.hasLowFees === false ? 0.15 : 0.10;
   const feesAmount = package_ ? package_.price * baseFees : 0;
   const total = package_ ? package_.price + feesAmount : 0;
+  const feeType = baseFees === 0.15 ? 'std' : 'rdc';
 
   useEffect(() => {
     const packageId = searchParams.get('package');
@@ -120,18 +135,33 @@ export function CheckoutPage() {
           </div>
         </div>
 
-        {/* Payment Button */}
-        <div className="flex justify-center">
-          <Button
-            size="lg"
-            onClick={handlePayment}
-            disabled={loading}
-            className="w-full max-w-md"
-          >
-            {loading ? 'Processing...' : `Pay ${formatCurrency(total)}`}
-          </Button>
+        {/* Payment Methods */}
+        <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200 space-y-8">
+          <h3 className="text-lg font-semibold text-gray-900">Payment Method</h3>
+          
+          {/* PayPal Checkout Button */}
+          <div className="w-full max-w-md mx-auto">
+            <PayPalCheckoutButton
+              amount={total}
+              productId={package_.id}
+              feeType={feeType}
+              accountEmail={user?.email || ''}
+              onSuccess={(orderId) => {
+                setIsRedirecting(true);
+                // Forcer la navigation après un court délai
+                setTimeout(() => {
+                  window.location.href = `/payment/success?orderId=${orderId}`;
+                }, 10);
+              }}
+              onError={(error) => {
+                console.error('PayPal payment failed:', error);
+                // TODO: Afficher une notification d'erreur à l'utilisateur
+              }}
+            />
+          </div>
         </div>
       </motion.div>
+      {isRedirecting && <LoaderOverlay />}
     </div>
   );
 }
