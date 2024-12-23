@@ -6,6 +6,7 @@ export function PayPalCheckoutButton({
   amount,
   productId,
   feeType,
+  accountEmail,
   onSuccess,
   onError,
 }: PayPalCheckoutButtonProps) {
@@ -38,6 +39,7 @@ export function PayPalCheckoutButton({
             body: JSON.stringify({
               productId,
               feeType,
+              accountEmail,
             }),
           });
 
@@ -92,7 +94,7 @@ export function PayPalCheckoutButton({
         buttonInstance.current = null;
       }
     };
-  }, [amount, productId, feeType, onSuccess, onError]);
+  }, [amount, productId, feeType, accountEmail, onSuccess, onError]);
 
   return <div ref={paypalRef} className="w-full" />;
 }

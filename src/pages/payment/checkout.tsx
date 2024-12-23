@@ -145,6 +145,7 @@ export function CheckoutPage() {
               amount={total}
               productId={package_.id}
               feeType={feeType}
+              accountEmail={user?.email || ''}
               onSuccess={(orderId) => {
                 setIsRedirecting(true);
                 // Forcer la navigation après un court délai

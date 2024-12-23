@@ -38,6 +38,7 @@ export interface PayPalCheckoutButtonProps {
   amount: number;
   productId: string;
   feeType: string;
+  accountEmail: string;
   onSuccess: (orderId: string) => void;
   onError: (error: Error) => void;
 }
