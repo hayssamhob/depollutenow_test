@@ -1,33 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-declare global {
-  interface Window {
-    paypal: {
-      Buttons: (config: {
-        style: {
-          layout: string;
-          color: string;
-          shape: string;
-          label: string;
-        };
-        createOrder: () => Promise<string>;
-        onApprove: (data: any) => Promise<void>;
-        onError: (err: Error) => void;
-      }) => {
-        render: (element: HTMLElement) => Promise<void>;
-        close: () => void;
-      };
-    };
-  }
-}
-
-interface PayPalCheckoutButtonProps {
-  amount: number;
-  productId: string;
-  feeType: 'rdc' | 'std';
-  onSuccess?: (orderId: string) => void;
-  onError?: (error: Error) => void;
-}
+import { PayPalCheckoutButtonProps } from '../../types/paypal';
 
 export function PayPalCheckoutButton({
   amount,
