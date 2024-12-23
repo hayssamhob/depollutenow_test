@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { Navbar } from '@/components/layout/navbar';
 import Footer from '@/components/layout/footer';
 import { Hero } from '@/components/home/hero';
@@ -7,9 +7,9 @@ import { AuthForm } from '@/components/auth/auth-form';
 import { TranslationProvider } from '@/components/i18n/translation-provider';
 import { AuthProvider } from '@/components/auth/auth-provider';
 import { Toaster } from 'sonner';
-import { DashboardPage } from '@/pages/dashboard';
 import { OnboardingPage } from '@/pages/onboarding';
 import { PackagesPage } from '@/pages/investment/packages';
+import { CSRCreditsPage } from '@/pages/about/csr-credits';
 import { CheckoutPage } from '@/pages/payment/checkout';
 import { PaymentSuccessPage } from '@/pages/payment/success';
 import { ReferralPage } from '@/pages/with/[username]';
@@ -55,9 +55,10 @@ export default function App() {
                   
                   {/* Main Features */}
                   <Route path="/onboarding" element={<OnboardingPage />} />
-                  <Route path="/dashboard/*" element={<DashboardPage />} />
                   <Route path="/with/:username" element={<ReferralPage />} />
                   <Route path="/PNP/packages" element={<div className="mt-0"><PackagesPage /></div>} />
+                  <Route path="/about/csr-credits" element={<CSRCreditsPage />} />
+                  <Route path="/investment/packages" element={<Navigate to="/PNP/packages" replace />} />
                   
                   {/* Payment Routes */}
                   <Route path="/payment/checkout" element={<CheckoutPage />} />

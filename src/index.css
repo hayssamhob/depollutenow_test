@@ -10,6 +10,7 @@
 @layer base {
   html {
     font-family: 'Montserrat', system-ui, sans-serif;
+    scroll-behavior: smooth;
   }
 }
 
@@ -62,6 +63,16 @@
 
 .glow-white {
   text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+}
+
+/* Parallax effect */
+.bg-fixed {
+  background-attachment: fixed;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
 }
 
 /* Responsive text scaling */

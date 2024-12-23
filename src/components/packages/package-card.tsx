@@ -1,9 +1,11 @@
 import { Package } from '@/types/impact';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Recycle, Trees, Users, Leaf } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
+import { Recycle, Trees, Users, Leaf, Info } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { getCurrentAndNextBonus, calculatePackageValue } from '@/lib/bonus';
+import { useState, useEffect } from 'react';
+import { BonusTooltip } from '@/components/shared/bonus-tooltip';
 
 interface PackageCardProps {
   package: Package;
@@ -12,74 +14,129 @@ interface PackageCardProps {
 
 export function PackageCard({ package: pkg, onSelect }: PackageCardProps) {
   const navigate = useNavigate();
+  const { currentBonus } = getCurrentAndNextBonus();
+  const [packageValue, setPackageValue] = useState<PackageValue>({
+    basePlasticAmount: 0,
+    totalPlasticAmount: 0,
+    csrCredits: 0,
+    marketValue: 0
+  });
+  const [csrPrice, setCsrPrice] = useState<number>(0);
 
-  const handleBuyPackage = () => {
-    if (onSelect) {
-      onSelect();
-    } else {
-      navigate(`/payment/checkout?package=${pkg.id}`);
+  useEffect(() => {
+    calculatePackageValue(pkg.price, currentBonus).then(value => {
+      setPackageValue(value);
+    });
+    
+    // Fetch CSR price for tooltip
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=csr&vs_currencies=usd')
+      .then(res => res.json())
+      .then(data => setCsrPrice(data.csr.usd))
+      .catch(console.error);
+  }, [pkg.price, currentBonus]);
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-EU', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(amount);
+  };
+
+  const formatAmount = (kg: number) => {
+    if (kg >= 1000000) {
+      return `${(kg / 1000000).toFixed(1)}MT`;
     }
+    if (kg >= 1000) {
+      return `${(kg / 1000).toFixed(1)}T`;
+    }
+    return `${kg.toLocaleString()}kg`;
+  };
+
+  const getUnitLabel = (kg: number) => {
+    return kg >= 1000 ? 'tonnes' : 'kg';
+  };
+
+  const calculatePeopleEquivalent = (kg: number) => {
+    const annualConsumptionPerPerson = 50; // kg
+    return Math.round(kg / annualConsumptionPerPerson);
   };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-lg shadow-sm p-6 border border-gray-100 hover:border-green-100 transition-colors"
+      className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 p-6"
     >
-      <div className="flex justify-between items-start mb-4">
-        <h3 className="text-xl font-semibold text-gray-900">{pkg.name}</h3>
-        <span className="text-xl font-bold text-gray-900">{formatCurrency(pkg.price)}</span>
+      {/* Package Name */}
+      <div className="text-center mb-6">
+        <h3 className="text-xl font-bold text-gray-900">
+          PNP-{pkg.price}
+        </h3>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <div className="bg-green-50/50 rounded p-2">
-          <div className="text-xs text-gray-500">Business Volume</div>
-          <div className="text-sm font-semibold text-green-700">{pkg.businessVolume} BV</div>
-        </div>
-        <div className="bg-blue-50/50 rounded p-2">
-          <div className="text-xs text-gray-500">CSR Score</div>
-          <div className="text-sm font-semibold text-blue-700">{pkg.csr}</div>
+      {/* Plastic Amount */}
+      <div className="space-y-1 text-center">
+        <div className="mb-4">
+          <div className="text-3xl font-bold mb-1 flex items-center gap-2">
+            {formatAmount(packageValue.totalPlasticAmount)}
+            <BonusTooltip className="mt-1" />
+          </div>
+          <div className="text-gray-600">Recycled</div>
         </div>
       </div>
 
-      {/* Promotional Banner */}
-      <div className="bg-gradient-to-r from-red-50 to-purple-50 rounded-lg p-3 mb-4">
-        <div className="flex items-center gap-2">
-          <img 
-            src="/Logo-CSR-Plastic-Credit.png" 
-            alt="CSR Plastic Credit" 
-            className="h-8 object-contain"
-          />
-          <div>
-            <div className="text-xs text-gray-600 mb-1">Limited Time Offer - Week 4</div>
-            <div className="text-sm font-semibold text-purple-900">
-              Today's CSR Bonus: 230%
-              <span className="text-xs ml-1 text-gray-600">Tomorrow: 225%</span>
-            </div>
+      {/* CSR Credits */}
+      <div className="bg-blue-50 rounded-lg p-4 mb-6">
+        <div className="text-center">
+          <div className="text-sm text-blue-900 mb-1">CSR Credits</div>
+          <div className="text-2xl font-bold text-blue-900 mb-1">
+            {packageValue.csrCredits.toLocaleString()}
+          </div>
+          <div className="text-sm text-blue-700 flex items-center justify-center gap-1 group relative">
+            = {calculatePeopleEquivalent(packageValue.totalPlasticAmount)} people
+            <button className="inline-flex items-center justify-center rounded-full w-4 h-4 bg-blue-100 hover:bg-blue-200 transition-colors">
+              <Info className="h-3 w-3 text-blue-600" />
+              <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-blue-900 text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                Based on 50kg annual plastic consumption per person
+              </span>
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="space-y-2.5 mb-6">
-        <div className="flex items-center text-sm text-gray-600">
-          <Recycle className="h-4 w-4 text-green-500 mr-2" />
-          <span>{pkg.impact.plasticNeutralized >= 1000 
-            ? `${(pkg.impact.plasticNeutralized / 1000).toFixed(1)}T` 
-            : `${pkg.impact.plasticNeutralized}kg`} plastic neutralized</span>
+      {/* Price */}
+      <div className="text-center mb-6">
+        <div className="text-2xl font-bold text-gray-900 mb-1">
+          {formatCurrency(pkg.price)}
         </div>
-        <div className="flex items-center text-sm text-gray-600">
-          <Users className="h-4 w-4 text-purple-500 mr-2" />
-          <span>Equivalent to {pkg.peopleEquivalent} people's annual plastic footprint</span>
+        <div className="text-sm font-medium text-green-600 flex items-center justify-center gap-1 group relative">
+          Already worth {formatCurrency(packageValue.marketValue)}
+          <button className="inline-flex items-center justify-center rounded-full w-4 h-4 bg-green-100 hover:bg-green-200 transition-colors">
+            <Info className="h-3 w-3 text-green-600" />
+            <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-green-900 text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10">
+              Based on current CSR market price of ${csrPrice.toFixed(4)} (Source: CoinGecko)
+            </span>
+          </button>
         </div>
       </div>
 
+      {/* Action Button */}
       <Button
         onClick={handleBuyPackage}
-        className="w-full"
+        className="w-full bg-green-600 hover:bg-green-700 text-white font-medium text-xl py-3"
       >
-        Buy Package
+        €{pkg.price}
       </Button>
     </motion.div>
   );
+
+  function handleBuyPackage() {
+    if (onSelect) {
+      onSelect();
+    } else {
+      navigate(`/payment/checkout?package=${pkg.id}`);
+    }
+  }
 }

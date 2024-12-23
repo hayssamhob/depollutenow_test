@@ -27,6 +27,13 @@ export function Navbar() {
     ? user.displayName.split(' ').map(n => n.charAt(0).toUpperCase() + n.slice(1)).join(' ')
     : '';
 
+  const navigation = [
+    { name: 'About', href: '/about' },
+    { name: 'PNP Packages', href: '/investment/packages' },
+    { name: 'CSR Credits', href: '/about/csr-credits' },
+    { name: 'The Opportunity', href: '/opportunity' },
+  ];
+
   return (
     <>
       {/* Urgent Banner */}
@@ -67,10 +74,16 @@ export function Navbar() {
                 About
               </Link>
               <Link
-                to="/PNP/packages"
+                to="/investment/packages"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
-                Plastic Neutrality
+                PNP Packages
+              </Link>
+              <Link
+                to="/about/csr-credits"
+                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
+              >
+                CSR Credits
               </Link>
               <Link
                 to="/opportunity"
@@ -181,10 +194,16 @@ export function Navbar() {
                 About
               </Link>
               <Link
-                to="/PNP/packages"
+                to="/investment/packages"
                 className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
               >
-                Plastic Neutrality
+                PNP Packages
+              </Link>
+              <Link
+                to="/about/csr-credits"
+                className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
+              >
+                CSR Credits
               </Link>
               <Link
                 to="/opportunity"
