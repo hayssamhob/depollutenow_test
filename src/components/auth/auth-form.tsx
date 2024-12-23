@@ -177,7 +177,6 @@ export function AuthForm() {
       setCurrentStep(3);
       toast.success("Amplivo username verified!");
     } catch (error) {
-      // Dismiss loading toast
       toast.dismiss(loadingToast);
 
       console.error('Submission error:', error);
