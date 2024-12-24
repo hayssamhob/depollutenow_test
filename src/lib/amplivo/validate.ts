@@ -5,6 +5,16 @@ export interface ValidationResponse {
   error?: string;
 }
 
+// Username format validation
+const isValidUsername = (username: string): boolean => {
+  // Amplivo username rules:
+  // - 3-30 characters
+  // - Only letters, numbers, dots, and underscores
+  // - Must start with a letter
+  const usernameRegex = /^[a-zA-Z][a-zA-Z0-9._]{2,29}$/;
+  return usernameRegex.test(username);
+};
+
 export async function validateAmplivoUsername(username: string): Promise<ValidationResponse> {
   try {
     // Input validation
@@ -15,8 +25,16 @@ export async function validateAmplivoUsername(username: string): Promise<Validat
       };
     }
 
+    // Format validation
+    if (!isValidUsername(username)) {
+      return {
+        exists: false,
+        error: 'Username must be 3-30 characters long and can only contain letters, numbers, dots, and underscores. It must start with a letter.'
+      };
+    }
+
     // Make the validation request through our proxy
-    const response = await fetch('/api/validate-amplivo', {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/validate-amplivo`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

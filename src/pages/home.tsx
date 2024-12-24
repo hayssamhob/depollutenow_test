@@ -1,102 +1,213 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, Recycle, Users, DollarSign } from 'lucide-react';
+import { 
+  ArrowRight, 
+  Leaf, 
+  Recycle, 
+  Users, 
+  DollarSign, 
+  ExternalLink, 
+  Factory, 
+  Fish, 
+  Scale, 
+  Timer, 
+  ShoppingBag, 
+  Droplets, 
+  Thermometer, 
+  Waves 
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
+import { YouTubeSection } from '@/components/youtube/youtube-section';
+import { Layout } from '@/components/layout/layout';
+
+interface StatProps {
+  value: string;
+  label: string;
+  delay: number;
+  icon: React.ReactNode;
+  source: string;
+}
+
+function Stat({ value, label, delay, icon, source }: StatProps) {
+  const { t } = useTranslation();
+  
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay }}
+      className="text-center"
+    >
+      <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-600/20 text-green-500 mb-4">
+        {icon}
+      </div>
+      <div className="text-3xl font-bold text-white mb-2">{value}</div>
+      <div className="text-sm text-gray-300 mb-2">{label}</div>
+      <a 
+        href={source}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors underline"
+      >
+        {t('crisis.source')}
+      </a>
+    </motion.div>
+  );
+}
 
 export function HomePage() {
   const { t } = useTranslation();
 
+  const stats = [
+    {
+      value: t('crisis.stats.production.value'),
+      label: t('crisis.stats.production.label'),
+      icon: <Factory className="h-6 w-6" />,
+      source: "https://www.unep.org/plastic-pollution"
+    },
+    {
+      value: t('crisis.stats.recycling.value'),
+      label: t('crisis.stats.recycling.label'),
+      icon: <Recycle className="h-6 w-6" />,
+      source: "https://www.science.org/doi/10.1126/science.1252114"
+    },
+    {
+      value: t('crisis.stats.oceans.value'),
+      label: t('crisis.stats.oceans.label'),
+      icon: <Waves className="h-6 w-6" />,
+      source: "https://www.iucn.org/resources/issues-brief/marine-plastic-pollution"
+    },
+    {
+      value: t('crisis.stats.fish.value'),
+      label: t('crisis.stats.fish.label'),
+      icon: <Fish className="h-6 w-6" />,
+      source: "https://www3.weforum.org/docs/WEF_The_New_Plastics_Economy.pdf"
+    },
+    {
+      value: t('crisis.stats.microplastics.value'),
+      label: t('crisis.stats.microplastics.label'),
+      icon: <Scale className="h-6 w-6" />,
+      source: "https://www.nature.com/articles/s41598-019-44117-2"
+    },
+    {
+      value: t('crisis.stats.bags.value'),
+      label: t('crisis.stats.bags.label'),
+      icon: <Timer className="h-6 w-6" />,
+      source: "https://www.un.org/sustainabledevelopment/blog/2019/06/plastic-bags"
+    },
+    {
+      value: t('crisis.stats.annual.value'),
+      label: t('crisis.stats.annual.label'),
+      icon: <ShoppingBag className="h-6 w-6" />,
+      source: "https://www.worldbank.org/en/news/feature/2019/03/06/convening-for-action-making-the-case-for-zero-plastic-waste"
+    },
+    {
+      value: t('crisis.stats.marine.value'),
+      label: t('crisis.stats.marine.label'),
+      icon: <Droplets className="h-6 w-6" />,
+      source: "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-pollution"
+    },
+    {
+      value: t('crisis.stats.temperature.value'),
+      label: t('crisis.stats.temperature.label'),
+      icon: <Thermometer className="h-6 w-6" />,
+      source: "https://www.ciel.org/plasticandclimate/"
+    }
+  ];
+
   return (
-    <div className="min-h-screen">
+    <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-screen overflow-hidden bg-black">
-        <div className="absolute inset-0 z-0">
+      <section className="relative h-[calc(100vh-120px)] bg-black">
+        <div className="absolute inset-0">
           <video
             autoPlay
             muted
             loop
             playsInline
-            className="w-full h-full object-cover opacity-50"
-            poster="https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&q=80"
+            className="h-full w-full object-cover opacity-50"
           >
             <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-1080.mp4" type="video/mp4" />
+            <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-720.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-black bg-opacity-60" />
+          <div className="absolute inset-0 bg-black/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-screen flex flex-col items-center justify-center text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold text-white mb-8"
-          >
-            <span className="block text-white text-shadow-lg glow-white">
-              {t('hero.title')}
-            </span>
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 }}
-              className="block text-3xl md:text-4xl mt-4 text-green-400 glow-green"
+        <div className="relative h-full flex items-center justify-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-4xl md:text-6xl font-bold text-white mb-8"
             >
-              {t('hero.minds')}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.6 }}
-              className="block text-4xl md:text-5xl mt-2 text-blue-400 glow-blue"
-            >
-              {t('hero.bodies')}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.9 }}
-              className="block text-5xl md:text-6xl mt-2 text-yellow-400 glow-yellow"
-            >
-              {t('hero.planet')}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.2, type: "spring" }}
-              className="block mt-4 now-text"
-            >
-              {t('hero.now')}
-            </motion.span>
-          </motion.h1>
+              <span className="block text-white text-shadow-lg glow-white">Let's Depollute</span>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3, duration: 0.5 }}
+                className="block text-3xl md:text-4xl mt-4 text-green-400 glow-green"
+              >
+                Our Minds.
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+                className="block text-4xl md:text-5xl mt-2 text-blue-400 glow-blue"
+              >
+                Our Bodies.
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.9, duration: 0.5 }}
+                className="block text-5xl md:text-6xl mt-2 text-yellow-400 glow-yellow"
+              >
+                Our Planet.
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.2, duration: 0.8, type: "spring" }}
+                className="block mt-4 now-text"
+              >
+                NOW!
+              </motion.span>
+            </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5 }}
-            className="flex flex-col sm:flex-row gap-4"
-          >
-            <Button 
-              size="lg" 
-              className="min-w-[200px] bg-green-600 hover:bg-green-700 text-white"
-              onClick={() => window.location.href = '/auth?mode=register'}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.5, duration: 0.5 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              {t('hero.joinMovement')}
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="min-w-[200px] border-2 border-white text-white bg-transparent hover:bg-white hover:text-gray-900"
-              onClick={() => document.getElementById('learn-more')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              {t('hero.learnMore')}
-            </Button>
-          </motion.div>
+              <Button 
+                size="lg" 
+                className="min-w-[200px] bg-green-600 hover:bg-green-700 text-white"
+                onClick={() => window.location.href = '/register'}
+              >
+                Join the Movement
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg"
+                className="min-w-[200px] border-2 border-white text-white bg-transparent hover:bg-white hover:text-gray-900 transition-all duration-200"
+                onClick={() => document.getElementById('learn-more')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Learn More
+              </Button>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section id="learn-more" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+      <section id="learn-more" className="py-24">
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="mb-16">
             <h2 className="text-3xl font-bold text-gray-900">
               Transform Your Impact
             </h2>
@@ -156,22 +267,248 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Statistics Section */}
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1483478550801-ceba5fe50e8e?auto=format&fit=crop&q=80"
+            alt="Ocean pollution"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto text-center">
+          <div className="mb-16">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="text-3xl md:text-4xl font-bold text-white mb-2"
+            >
+              The Global Plastic Crisis
+            </motion.h2>
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-2xl md:text-3xl text-white/60 -mb-4"
+            >
+              is
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.5 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.3, type: "spring", bounce: 0.4 }}
+              className="font-black text-[12rem] md:text-[16rem] leading-none tracking-tighter text-white opacity-25"
+            >
+              BIG
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-gray-300 max-w-2xl mx-auto mb-8"
+            >
+              Every minute, the equivalent of one garbage truck of plastic is dumped into our oceans. The time for action is NOW.
+            </motion.p>
+          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="bg-black/60 backdrop-blur-sm rounded-2xl p-8 md:p-12"
+          >
+            <h3 className="text-2xl font-bold text-white mb-12 text-center">
+              The Numbers that Matter
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+              {stats.map((stat, index) => (
+                <Stat
+                  key={index}
+                  value={stat.value}
+                  label={stat.label}
+                  delay={0.3 + index * 0.1}
+                  icon={stat.icon}
+                  source={stat.source}
+                />
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* UN Treaty Section */}
+      <section className="py-24 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="mb-16">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl font-bold text-gray-900 mb-4"
+            >
+              Historic UN Plastic Treaty 2024
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-xl text-gray-600 max-w-3xl mx-auto"
+            >
+              A landmark agreement to end plastic pollution worldwide
+            </motion.p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="prose max-w-none"
+            >
+              <p className="text-lg text-gray-700">
+                The United Nations Environment Assembly has made history with a legally binding agreement 
+                to address the full lifecycle of plastic, from production to disposal. This groundbreaking 
+                treaty marks a crucial turning point in our fight against plastic pollution.
+              </p>
+              <h3 className="text-2xl font-bold mt-8 mb-4">Key Objectives by 2025:</h3>
+              <ul className="space-y-4">
+                {[
+                  "Reduce plastic production by 40% globally",
+                  "Eliminate single-use plastics in non-essential applications",
+                  "Establish mandatory recycling targets for all member states",
+                  "Create a global fund for plastic pollution mitigation"
+                ].map((objective, index) => (
+                  <li key={index} className="flex items-start">
+                    <span className="flex-shrink-0 w-6 h-6 bg-green-500 rounded-full text-white text-center leading-6 mr-3">
+                      {index + 1}
+                    </span>
+                    {objective}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <div className="bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-bold mb-4">Authoritative Sources</h3>
+                <div className="space-y-4">
+                  <a
+                    href="https://www.unep.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-4 border rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-medium text-gray-900">
+                          United Nations Environment Programme
+                        </h4>
+                        <p className="text-sm text-gray-500">
+                          Official resolution details and implementation framework
+                        </p>
+                      </div>
+                      <ExternalLink className="h-5 w-5 text-gray-400" />
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.science.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-4 border rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-medium text-gray-900">Science Journal</h4>
+                        <p className="text-sm text-gray-500">
+                          Scientific analysis of treaty impacts and implementation challenges
+                        </p>
+                      </div>
+                      <ExternalLink className="h-5 w-5 text-gray-400" />
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.who.int"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-4 border rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-medium text-gray-900">
+                          World Health Organization
+                        </h4>
+                        <p className="text-sm text-gray-500">
+                          Health implications and public health recommendations
+                        </p>
+                      </div>
+                      <ExternalLink className="h-5 w-5 text-gray-400" />
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative max-w-3xl mx-auto"
+          >
+            <div className="flex flex-col md:flex-row items-center gap-8 bg-white p-8 rounded-lg shadow-sm">
+              <div className="w-48 h-48 relative flex-shrink-0 overflow-hidden rounded-full border-4 border-green-500">
+                <img
+                  src="/images/pollution/Inger-Andersen-Executive-Director-UNEP.png"
+                  alt="Inger Andersen, Executive Director, UNEP"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex-1 text-left">
+                <p className="text-xl italic text-gray-900 mb-4">
+                  "This agreement is the most significant environmental multilateral deal since the Paris accord. 
+                  It is an insurance policy for this generation and future ones, so they may live with plastic 
+                  and not be doomed by it."
+                </p>
+                <cite className="block text-gray-600 not-italic">
+                  - Inger Andersen, Executive Director, UNEP
+                </cite>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* YouTube Video Section */}
+      <YouTubeSection />
+
       {/* CTA Section */}
       <section className="bg-green-600 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-8">
             Ready to Make a Difference?
           </h2>
           <Button 
             size="lg"
             className="bg-white text-green-600 hover:bg-gray-100"
-            onClick={() => window.location.href = '/auth?mode=register'}
+            onClick={() => window.location.href = '/register'}
           >
             Join the Movement
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
       </section>
-    </div>
+    </Layout>
   );
 }

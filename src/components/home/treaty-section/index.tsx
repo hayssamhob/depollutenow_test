@@ -125,16 +125,27 @@ export function TreatySection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative max-w-3xl mx-auto text-center"
+          className="relative max-w-3xl mx-auto"
         >
-          <p className="text-xl italic text-gray-900 mb-4">
-            "This agreement is the most significant environmental multilateral deal since the Paris accord. 
-            It is an insurance policy for this generation and future ones, so they may live with plastic 
-            and not be doomed by it."
-          </p>
-          <cite className="block text-gray-600">
-            - Inger Andersen, Executive Director, UNEP
-          </cite>
+          <div className="flex flex-col md:flex-row items-center gap-8 bg-white p-8 rounded-lg shadow-sm">
+            <div className="w-48 h-48 relative flex-shrink-0 overflow-hidden rounded-full border-4 border-green-500">
+              <img
+                src="/images/pollution/Inger-Andersen-Executive-Director-UNEP.png"
+                alt="Inger Andersen, Executive Director, UNEP"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex-1 text-left">
+              <p className="text-xl italic text-gray-900 mb-4">
+                "This agreement is the most significant environmental multilateral deal since the Paris accord. 
+                It is an insurance policy for this generation and future ones, so they may live with plastic 
+                and not be doomed by it."
+              </p>
+              <cite className="block text-gray-600 not-italic">
+                - Inger Andersen, Executive Director, UNEP
+              </cite>
+            </div>
+          </div>
         </motion.blockquote>
       </div>
     </section>

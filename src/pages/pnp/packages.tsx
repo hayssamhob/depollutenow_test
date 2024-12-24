@@ -24,125 +24,445 @@ export const PACKAGES: Package[] = [
     id: 'pnp-10',
     name: 'PNP-10',
     price: 10,
-    description: 'Plastic Neutrality Package €10'
+    description: 'Plastic Neutrality Package €10',
+    stripePriceIds: {
+      standard: 'price_pnp10_standard',
+      reduced: 'price_pnp10_reduced'
+    },
+    features: ['Basic Plastic Neutrality', 'Impact Dashboard', 'Monthly Report'],
+    impact: {
+      plasticNeutralized: 76.92, // 10€ / 0.13€ per kg
+      treesPlanted: 1,
+      co2Reduced: 230.76 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.1,
+    plasticAmount: 76.92,
+    businessVolume: 10,
+    csr: '10',
+    peopleEquivalent: Math.round(76.92 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-50',
     name: 'PNP-50',
     price: 50,
-    description: 'Plastic Neutrality Package €50'
+    description: 'Plastic Neutrality Package €50',
+    stripePriceIds: {
+      standard: 'price_pnp50_standard',
+      reduced: 'price_pnp50_reduced'
+    },
+    features: ['Enhanced Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support'],
+    impact: {
+      plasticNeutralized: 384.62, // 50€ / 0.13€ per kg
+      treesPlanted: 5,
+      co2Reduced: 1153.86 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.15,
+    plasticAmount: 384.62,
+    businessVolume: 50,
+    csr: '50',
+    peopleEquivalent: Math.round(384.62 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-100',
     name: 'PNP-100',
     price: 100,
-    description: 'Plastic Neutrality Package €100'
+    description: 'Plastic Neutrality Package €100',
+    stripePriceIds: {
+      standard: 'price_pnp100_standard',
+      reduced: 'price_pnp100_reduced'
+    },
+    features: ['Premium Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report'],
+    impact: {
+      plasticNeutralized: 769.23, // 100€ / 0.13€ per kg
+      treesPlanted: 10,
+      co2Reduced: 2307.69 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.2,
+    plasticAmount: 769.23,
+    businessVolume: 100,
+    csr: '100',
+    peopleEquivalent: Math.round(769.23 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-200',
     name: 'PNP-200',
     price: 200,
-    description: 'Plastic Neutrality Package €200'
+    description: 'Plastic Neutrality Package €200',
+    stripePriceIds: {
+      standard: 'price_pnp200_standard',
+      reduced: 'price_pnp200_reduced'
+    },
+    features: ['Elite Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Quarterly Strategy Session'],
+    impact: {
+      plasticNeutralized: 1538.46, // 200€ / 0.13€ per kg
+      treesPlanted: 20,
+      co2Reduced: 4615.38 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.25,
+    plasticAmount: 1538.46,
+    businessVolume: 200,
+    csr: '200',
+    peopleEquivalent: Math.round(1538.46 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-300',
     name: 'PNP-300',
     price: 300,
-    description: 'Plastic Neutrality Package €300'
+    description: 'Plastic Neutrality Package €300',
+    stripePriceIds: {
+      standard: 'price_pnp300_standard',
+      reduced: 'price_pnp300_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 2307.69, // 300€ / 0.13€ per kg
+      treesPlanted: 30,
+      co2Reduced: 6923.07 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.3,
+    plasticAmount: 2307.69,
+    businessVolume: 300,
+    csr: '300',
+    peopleEquivalent: Math.round(2307.69 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-400',
     name: 'PNP-400',
     price: 400,
-    description: 'Plastic Neutrality Package €400'
+    description: 'Plastic Neutrality Package €400',
+    stripePriceIds: {
+      standard: 'price_pnp400_standard',
+      reduced: 'price_pnp400_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 3076.92, // 400€ / 0.13€ per kg
+      treesPlanted: 40,
+      co2Reduced: 9230.76 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.35,
+    plasticAmount: 3076.92,
+    businessVolume: 400,
+    csr: '400',
+    peopleEquivalent: Math.round(3076.92 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-500',
     name: 'PNP-500',
     price: 500,
-    description: 'Plastic Neutrality Package €500'
+    description: 'Plastic Neutrality Package €500',
+    stripePriceIds: {
+      standard: 'price_pnp500_standard',
+      reduced: 'price_pnp500_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 3846.15, // 500€ / 0.13€ per kg
+      treesPlanted: 50,
+      co2Reduced: 11538.45 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.4,
+    plasticAmount: 3846.15,
+    businessVolume: 500,
+    csr: '500',
+    peopleEquivalent: Math.round(3846.15 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-600',
     name: 'PNP-600',
     price: 600,
-    description: 'Plastic Neutrality Package €600'
+    description: 'Plastic Neutrality Package €600',
+    stripePriceIds: {
+      standard: 'price_pnp600_standard',
+      reduced: 'price_pnp600_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 4615.38, // 600€ / 0.13€ per kg
+      treesPlanted: 60,
+      co2Reduced: 13846.14 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.45,
+    plasticAmount: 4615.38,
+    businessVolume: 600,
+    csr: '600',
+    peopleEquivalent: Math.round(4615.38 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-700',
     name: 'PNP-700',
     price: 700,
-    description: 'Plastic Neutrality Package €700'
+    description: 'Plastic Neutrality Package €700',
+    stripePriceIds: {
+      standard: 'price_pnp700_standard',
+      reduced: 'price_pnp700_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 5384.62, // 700€ / 0.13€ per kg
+      treesPlanted: 70,
+      co2Reduced: 16153.86 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.5,
+    plasticAmount: 5384.62,
+    businessVolume: 700,
+    csr: '700',
+    peopleEquivalent: Math.round(5384.62 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-800',
     name: 'PNP-800',
     price: 800,
-    description: 'Plastic Neutrality Package €800'
+    description: 'Plastic Neutrality Package €800',
+    stripePriceIds: {
+      standard: 'price_pnp800_standard',
+      reduced: 'price_pnp800_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 6153.85, // 800€ / 0.13€ per kg
+      treesPlanted: 80,
+      co2Reduced: 18461.55 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.55,
+    plasticAmount: 6153.85,
+    businessVolume: 800,
+    csr: '800',
+    peopleEquivalent: Math.round(6153.85 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-900',
     name: 'PNP-900',
     price: 900,
-    description: 'Plastic Neutrality Package €900'
+    description: 'Plastic Neutrality Package €900',
+    stripePriceIds: {
+      standard: 'price_pnp900_standard',
+      reduced: 'price_pnp900_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 6923.08, // 900€ / 0.13€ per kg
+      treesPlanted: 90,
+      co2Reduced: 20769.24 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.6,
+    plasticAmount: 6923.08,
+    businessVolume: 900,
+    csr: '900',
+    peopleEquivalent: Math.round(6923.08 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-1000',
     name: 'PNP-1000',
     price: 1000,
-    description: 'Plastic Neutrality Package €1,000'
+    description: 'Plastic Neutrality Package €1,000',
+    stripePriceIds: {
+      standard: 'price_pnp1000_standard',
+      reduced: 'price_pnp1000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 7692.31, // 1000€ / 0.13€ per kg
+      treesPlanted: 100,
+      co2Reduced: 23076.93 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.65,
+    plasticAmount: 7692.31,
+    businessVolume: 1000,
+    csr: '1000',
+    peopleEquivalent: Math.round(7692.31 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-2000',
     name: 'PNP-2000',
     price: 2000,
-    description: 'Plastic Neutrality Package €2,000'
+    description: 'Plastic Neutrality Package €2,000',
+    stripePriceIds: {
+      standard: 'price_pnp2000_standard',
+      reduced: 'price_pnp2000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 15384.62, // 2000€ / 0.13€ per kg
+      treesPlanted: 200,
+      co2Reduced: 46153.86 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.7,
+    plasticAmount: 15384.62,
+    businessVolume: 2000,
+    csr: '2000',
+    peopleEquivalent: Math.round(15384.62 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-3000',
     name: 'PNP-3000',
     price: 3000,
-    description: 'Plastic Neutrality Package €3,000'
+    description: 'Plastic Neutrality Package €3,000',
+    stripePriceIds: {
+      standard: 'price_pnp3000_standard',
+      reduced: 'price_pnp3000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 23076.92, // 3000€ / 0.13€ per kg
+      treesPlanted: 300,
+      co2Reduced: 69230.76 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.75,
+    plasticAmount: 23076.92,
+    businessVolume: 3000,
+    csr: '3000',
+    peopleEquivalent: Math.round(23076.92 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-4000',
     name: 'PNP-4000',
     price: 4000,
-    description: 'Plastic Neutrality Package €4,000'
+    description: 'Plastic Neutrality Package €4,000',
+    stripePriceIds: {
+      standard: 'price_pnp4000_standard',
+      reduced: 'price_pnp4000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 30769.23, // 4000€ / 0.13€ per kg
+      treesPlanted: 400,
+      co2Reduced: 92307.69 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.8,
+    plasticAmount: 30769.23,
+    businessVolume: 4000,
+    csr: '4000',
+    peopleEquivalent: Math.round(30769.23 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-5000',
     name: 'PNP-5000',
     price: 5000,
-    description: 'Plastic Neutrality Package €5,000'
+    description: 'Plastic Neutrality Package €5,000',
+    stripePriceIds: {
+      standard: 'price_pnp5000_standard',
+      reduced: 'price_pnp5000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 38461.54, // 5000€ / 0.13€ per kg
+      treesPlanted: 500,
+      co2Reduced: 115384.62 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.85,
+    plasticAmount: 38461.54,
+    businessVolume: 5000,
+    csr: '5000',
+    peopleEquivalent: Math.round(38461.54 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-10000',
     name: 'PNP-10000',
     price: 10000,
-    description: 'Plastic Neutrality Package €10,000'
+    description: 'Plastic Neutrality Package €10,000',
+    stripePriceIds: {
+      standard: 'price_pnp10000_standard',
+      reduced: 'price_pnp10000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 76923.08, // 10000€ / 0.13€ per kg
+      treesPlanted: 1000,
+      co2Reduced: 230769.24 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.9,
+    plasticAmount: 76923.08,
+    businessVolume: 10000,
+    csr: '10000',
+    peopleEquivalent: Math.round(76923.08 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-20000',
     name: 'PNP-20000',
     price: 20000,
-    description: 'Plastic Neutrality Package €20,000'
+    description: 'Plastic Neutrality Package €20,000',
+    stripePriceIds: {
+      standard: 'price_pnp20000_standard',
+      reduced: 'price_pnp20000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 153846.15, // 20000€ / 0.13€ per kg
+      treesPlanted: 2000,
+      co2Reduced: 461538.46 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.95,
+    plasticAmount: 153846.15,
+    businessVolume: 20000,
+    csr: '20000',
+    peopleEquivalent: Math.round(153846.15 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-50000',
     name: 'PNP-50000',
     price: 50000,
-    description: 'Plastic Neutrality Package €50,000'
+    description: 'Plastic Neutrality Package €50,000',
+    stripePriceIds: {
+      standard: 'price_pnp50000_standard',
+      reduced: 'price_pnp50000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 384615.38, // 50000€ / 0.13€ per kg
+      treesPlanted: 5000,
+      co2Reduced: 1153846.15 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 0.99,
+    plasticAmount: 384615.38,
+    businessVolume: 50000,
+    csr: '50000',
+    peopleEquivalent: Math.round(384615.38 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-100000',
     name: 'PNP-100000',
     price: 100000,
-    description: 'Plastic Neutrality Package €100,000'
+    description: 'Plastic Neutrality Package €100,000',
+    stripePriceIds: {
+      standard: 'price_pnp100000_standard',
+      reduced: 'price_pnp100000_reduced'
+    },
+    features: ['Ultimate Plastic Neutrality', 'Impact Dashboard', 'Monthly Report', 'Priority Support', 'Custom Impact Report', 'Monthly Strategy Session', 'PR Support'],
+    impact: {
+      plasticNeutralized: 769230.77, // 100000€ / 0.13€ per kg
+      treesPlanted: 10000,
+      co2Reduced: 2307692.31 // 3kg CO2 per kg of plastic
+    },
+    duration: 12,
+    referralBonus: 1,
+    plasticAmount: 769230.77,
+    businessVolume: 100000,
+    csr: '100000',
+    peopleEquivalent: Math.round(769230.77 / KG_PER_PERSON_PER_YEAR)
   }
 ];
 
-export function PackagesPage() {
+export const PackagesPage = () => {
   const { currentBonus } = getCurrentAndNextBonus();
 
   return (
@@ -157,12 +477,12 @@ export function PackagesPage() {
                 alt="CSR Plastic Credit" 
                 className="h-24 object-contain mb-6"
               />
-              <h2 className="text-3xl font-bold text-gray-900">
+              <h2 className="text-3xl large-low-res:text-large-low-res-3xl font-bold text-gray-900">
                 CSR Plastic Credits <span className="text-blue-600">are revolutionizing the way we are depolluting the world</span>
               </h2>
             </div>
             
-            <h1 className="text-4xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl large-low-res:text-large-low-res-4xl font-bold text-gray-900 mb-6">
               Choose your Plastic Neutrality Package today and start making a difference by becoming Plastic Neutral.
             </h1>
 
@@ -198,7 +518,7 @@ export function PackagesPage() {
                 }}
               />
               <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                <p className="text-white text-xl font-medium max-w-2xl text-center px-4">
+                <p className="text-white text-xl large-low-res:text-large-low-res-xl font-medium max-w-2xl text-center px-4">
                   Every minute, a truckload of plastic enters our oceans. Together, we can make a difference.
                 </p>
               </div>
@@ -282,7 +602,7 @@ export function PackagesPage() {
                   alt="CSR Plastic Credit" 
                   className="h-16 object-contain mr-3"
                 />
-                <h2 className="text-2xl font-bold text-blue-900">Special CSR Bonus Countdown</h2>
+                <h2 className="text-2xl large-low-res:text-large-low-res-2xl font-bold text-blue-900">Special CSR Bonus Countdown</h2>
               </Link>
             </div>
             <p className="text-gray-600 mb-4">
@@ -341,7 +661,7 @@ export function PackagesPage() {
       <div className="sticky top-[72px] z-40 py-2 bg-gradient-to-r from-purple-100 via-red-100 to-orange-100">
         <div className="container mx-auto">
           <div className="flex items-center justify-center px-4">
-            <div className="text-2xl font-bold text-purple-900 animate-pulse">
+            <div className="text-2xl large-low-res:text-large-low-res-2xl font-bold text-purple-900 animate-pulse">
               Today's CSR Bonus: {currentBonus}%
             </div>
           </div>
@@ -501,4 +821,6 @@ export function PackagesPage() {
       </div>
     </div>
   );
-}
+};
+
+export default PackagesPage;

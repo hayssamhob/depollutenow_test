@@ -1,10 +1,29 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  plugins: [
+    require('@tailwindcss/aspect-ratio'),
+    require('@tailwindcss/typography'),
+  ],
   theme: {
     extend: {
+      screens: {
+        '2xl': '2048px',
+        'low-res': {
+          raw: '(-webkit-min-device-pixel-ratio: 1) and (-webkit-max-device-pixel-ratio: 1.25), (min-resolution: 96dpi) and (max-resolution: 120dpi)'
+        }
+      },
       fontFamily: {
         sans: ['Inter var', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'low-res-sm': '0.625rem',    // 10px
+        'low-res-base': '0.75rem',   // 12px
+        'low-res-lg': '0.875rem',    // 14px
+        'low-res-xl': '1rem',        // 16px
+        'low-res-2xl': '1.125rem',   // 18px
+        'low-res-3xl': '1.25rem',    // 20px
+        'low-res-4xl': '1.5rem',     // 24px
       },
       keyframes: {
         'ping-slow': {
@@ -112,5 +131,4 @@ export default {
       },
     },
   },
-  plugins: [require('@tailwindcss/typography')],
 };

@@ -13,21 +13,21 @@ export function DashboardSidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-white shadow-sm min-h-screen pt-16">
-      <nav className="mt-8 px-4">
-        <ul className="space-y-2">
+    <aside className="w-48 low-res:w-36 bg-white shadow-sm h-[calc(100vh-4rem)] low-res:h-auto pt-4 low-res:pt-1">
+      <nav className="px-1 low-res:px-0">
+        <ul className="space-y-0.5 low-res:space-y-0">
           {menuItems.map(({ id, label, icon: Icon, path }) => (
             <li key={id}>
               <Link
                 to={path}
                 className={cn(
-                  'w-full flex items-center space-x-3 px-4 py-2 text-sm rounded-md',
+                  'w-full flex items-center space-x-1.5 low-res:space-x-1 px-2 low-res:px-1.5 py-1 low-res:py-0.5 text-xs low-res:text-[0.5rem] rounded',
                   currentPath === path
                     ? 'bg-green-50 text-green-600'
                     : 'text-gray-600 hover:bg-gray-50'
                 )}
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-3 w-3 low-res:h-2 low-res:w-2" />
                 <span>{label}</span>
               </Link>
             </li>
