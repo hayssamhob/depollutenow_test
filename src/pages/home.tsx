@@ -56,7 +56,7 @@ function Stat({ value, label, delay, icon, source }: StatProps) {
   );
 }
 
-export function HomePage() {
+export default function HomePage() {
   const { t } = useTranslation();
 
   const stats = [
@@ -204,68 +204,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="learn-more" className="py-24">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900">
-              Transform Your Impact
-            </h2>
-            <p className="mt-4 text-xl text-gray-600">
-              Join a movement that combines environmental action with financial growth
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-white p-6 rounded-lg shadow-lg"
-            >
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <Leaf className="h-6 w-6 text-green-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Environmental Impact</h3>
-              <p className="text-gray-600">
-                Make a real difference in plastic pollution reduction and environmental conservation
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="bg-white p-6 rounded-lg shadow-lg"
-            >
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <DollarSign className="h-6 w-6 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Financial Growth</h3>
-              <p className="text-gray-600">
-                Benefit from the emerging plastic credit market while making a positive impact
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="bg-white p-6 rounded-lg shadow-lg"
-            >
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <Users className="h-6 w-6 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Community Power</h3>
-              <p className="text-gray-600">
-                Connect with like-minded individuals committed to positive change
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+     
 
       {/* Statistics Section */}
       <section className="relative py-24 overflow-hidden">
@@ -490,23 +429,198 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* YouTube Video Section */}
-      <YouTubeSection />
+      {/* Bottom Video Section */}
+      <section className="bg-gray-900 py-24">
+        <div className="max-w-full px-4 sm:px-6 lg:px-8">
+          {/* Video Title */}
+          <div className="text-center mb-12 max-w-7xl mx-auto">
+            <h2 className="text-4xl font-bold text-white mb-4">Don't Wait - Act Now!</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              We don't have to wait for the UN to agree on a global Plastic Treaty to start making a difference locally!
+              We are many individuals and organizations already profiting from the unique opportunity to depollute the Planet NOW and shape a sustainable Future.✨🌍
+            </p>
+          </div>
+
+          {/* Main Content */}
+          <div className="grid grid-cols-1 gap-12">
+            {/* Video Container */}
+            <div className="w-full mx-auto overflow-hidden shadow-2xl border-4 border-green-500/20">
+              <iframe 
+                width="100%" 
+                height="600px" 
+                src="https://www.youtube.com/embed/mPS8IqjXfaA"
+                title="Depollute NOW - Make a Difference Today" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowFullScreen
+                className="w-full"
+              />
+            </div>
+
+            {/* Content Sections */}
+            <div className="max-w-6xl mx-auto w-full space-y-8">
+              {/* Limited Time Opportunity */}
+              <div className="bg-gradient-to-br from-green-900/40 to-green-800/20 p-8 rounded-xl border border-green-500/20 transform hover:scale-[1.02] transition-transform">
+                <h3 className="text-2xl font-semibold text-green-400 mb-4">🎁 Limited Time Opportunity</h3>
+                <div className="space-y-4 text-lg text-gray-300">
+                  <p className="flex items-start gap-2">
+                    <span className="text-green-400 text-xl">🪙</span>
+                    Until December 31st 2024, you can still acquire original CSR credits and make a huge difference for yourself AND the planet. 
+                    This asset will no longer be available starting January 2025.
+                  </p>
+                  <p className="flex items-start gap-2">
+                    <span className="text-green-400 text-xl">💎</span>
+                    Current Bonus: Get up to 200% extra on your Plastic Neutrality Packages.
+                    The bonus is decreasing by 5% daily - act now for maximum impact!
+                  </p>
+                </div>
+              </div>
+
+              {/* Team Meetings */}
+              <div className="bg-gradient-to-br from-green-900/40 to-purple-800/20 p-8 rounded-xl border border-purple-500/20">
+                <h3 className="text-2xl font-semibold text-green-400 mb-4">🤝 Join one of our Weekly Team Meetings</h3>
+                <div className="grid sm:grid-cols-2 gap-6 text-lg mb-6">
+                  <a 
+                    href="https://scheduler.zoom.us/depollute-now/depolluons-nous-hebdo" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="bg-purple-900/30 p-6 rounded-lg hover:bg-purple-900/40 transition-colors group"
+                  >
+                    <div className="flex items-center text-gray-300 mb-2">
+                      <span className="text-purple-400 mr-3 text-xl group-hover:animate-pulse">🔸</span>
+                      Every Tuesday
+                      <span className="ml-2">🇫🇷</span>
+                    </div>
+                    <div className="text-purple-300 ml-8">
+                      <div className="font-medium">French Session</div>
+                      <div className="text-sm mt-1">
+                        <div className="text-yellow-400">Special NYE Schedule:</div>
+                        <div>December 31st: 12:00 CET</div>
+                        <div className="opacity-75">Regular Time: 20:00 CET / 14:00 EST</div>
+                      </div>
+                    </div>
+                  </a>
+                  <a 
+                    href="https://scheduler.zoom.us/depollute-now/depollute-now-weekly" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="bg-green-900/30 p-6 rounded-lg hover:bg-purple-900/40 transition-colors group"
+                  >
+                    <div className="flex items-center text-gray-300 mb-2">
+                      <span className="text-purple-400 mr-3 text-xl group-hover:animate-pulse">🔸</span>
+                      Every Thursday
+                      <span className="ml-2">🇬🇧</span>
+                    </div>
+                    <div className="text-purple-300 ml-8">
+                      <div className="font-medium">English Session</div>
+                      <div className="text-sm mt-1">20:00 CET / 14:00 EST</div>
+                    </div>
+                  </a>
+                </div>
+                <p className="text-gray-300 text-center">
+                  Join us to learn everything about CSR credits, PNPs, and how to take immediate action!
+                </p>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-6 justify-center pt-6">
+                <Button 
+                  size="lg"
+                  className="bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white text-lg py-6 px-8 transform hover:scale-105 transition-all duration-200"
+                  onClick={() => window.open('https://scheduler.zoom.us/depollute-now/depollute-now-weekly', '_blank')}
+                >
+                  Join Next Meeting
+                  <ArrowRight className="ml-2 h-6 w-6" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-2 border-white text-white hover:bg-white hover:text-gray-900 text-lg py-6 px-8 transform hover:scale-105 transition-all duration-200"
+                  onClick={() => window.location.href = '/register'}
+                >
+                  Register Now
+                  <ExternalLink className="ml-2 h-6 w-6" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
-      <section className="bg-green-600 py-16">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-8">
-            Ready to Make a Difference?
-          </h2>
-          <Button 
-            size="lg"
-            className="bg-white text-green-600 hover:bg-gray-100"
-            onClick={() => window.location.href = '/register'}
-          >
-            Join the Movement
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+      <section className="relative py-24 bg-gradient-to-br from-green-900 via-green-800 to-green-900">
+        <div className="absolute inset-0 bg-[url('/images/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+          {/* Features Grid */}
+          <div className="max-w-7xl mx-auto text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Transform Your Impact Today
+            </h2>
+            <p className="text-xl text-green-100 mb-12">
+              Join a movement that combines environmental action with financial growth
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+              >
+                <div className="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                  <Leaf className="h-8 w-8 text-green-400" />
+                </div>
+                <h3 className="text-2xl font-semibold mb-3 text-white">Environmental Impact</h3>
+                <p className="text-green-100">
+                  Make a real difference in plastic pollution reduction and environmental conservation without having to wait for the UN
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+              >
+                <div className="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                  <DollarSign className="h-8 w-8 text-green-400" />
+                </div>
+                <h3 className="text-2xl font-semibold mb-3 text-white">Financial Growth</h3>
+                <p className="text-green-100">
+                  Benefit from the emerging plastic credit market while making a positive impact on the Planet
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 }}
+                className="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+              >
+                <div className="w-16 h-16 bg-green-500/20 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                  <Users className="h-8 w-8 text-green-400" />
+                </div>
+                <h3 className="text-2xl font-semibold mb-3 text-white">Community Power</h3>
+                <p className="text-green-100">
+                  Connect with an incredible community of Change-Makers committed to positive change around the world
+                </p>
+              </motion.div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button 
+                size="xlg"
+                className="bg-white text-green-800 hover:bg-green-50 px-8 py-6 text-xl font-semibold shadow-xl hover:shadow-green-500/20 w-full sm:w-auto"
+                onClick={() => navigate('/register')}
+              >
+                Join the Movement
+              </Button>
+              
+            </div>
+          </div>
         </div>
       </section>
     </Layout>

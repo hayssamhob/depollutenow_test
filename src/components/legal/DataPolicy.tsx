@@ -9,7 +9,7 @@ const DataPolicy = () => {
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">1. Introduction</h2>
         <p className="mb-4 text-gray-700 leading-relaxed">
           At Depollute.now, we are committed to protecting your privacy and ensuring the security of your personal 
-          information. This Data Policy explains how Scaleness FZCO ("we", "our", or "us") collects, uses, and 
+          information. This Data Policy explains how Arkeo Futura LTD ("we", "our", or "us") collects, uses, and 
           protects your data in accordance with the laws of Dubai and the United Arab Emirates, including Federal 
           Decree Law No. 45 of 2021 regarding Personal Data Protection.
         </p>
@@ -135,9 +135,9 @@ const DataPolicy = () => {
       <footer className="mt-12 pt-8 border-t border-gray-200 text-sm text-gray-600">
         <p className="font-semibold mb-2">Last updated: December 22, 2024</p>
         <div className="space-y-1">
-          <p>Scaleness FZCO</p>
-          <p>Dubai Silicon Oasis, DDP, Building A1</p>
-          <p>Dubai, United Arab Emirates</p>
+          <p>Arkeo Futura LTD</p>
+          <p>124 City Road</p>
+          <p>London, EC1V 2NX</p>
         </div>
       </footer>
     </div>

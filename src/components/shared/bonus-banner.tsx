@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getCurrentAndNextBonus } from '@/lib/bonus';
+import { getCurrentAndNextBonus } from '../../lib/bonus';
 
 export const BonusBanner: React.FC = () => {
   const [currentBonus, setCurrentBonus] = useState(0);
@@ -36,15 +36,16 @@ export const BonusBanner: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-red-500 to-purple-500 text-white fixed w-full z-50">
-      <div className="container mx-auto px-4 py-2 max-w-[1920px] 2xl:px-8">
-        <Link to="/investment/packages" className="block hover:opacity-90 transition-opacity">
-          <div className="flex items-center justify-center gap-2">
+    <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-red-500 to-purple-500 text-white h-5
+    ">
+      <div className="container mx-auto px-4 h-full max-w-[1920px] 2xl:px-8">
+        <Link to="/investment/packages" className="h-full block hover:opacity-90 transition-opacity">
+          <div className="h-full flex items-center justify-center gap-2">
             <span className="animate-pulse inline-block h-2 w-2 rounded-full bg-white"></span>
-            <p className="text-sm font-medium md:text-base">
-              Limited Time Offer - Week 4: Get 235-210% CSR Bonus • TODAY'S BONUS: {currentBonus}% - TOMORROW: {nextBonus}% • Ends December 31st
+            <p className="text-sm font-medium md:text-base whitespace-nowrap">
+              Limited Time Offer - CSR Bonus • 📈 TODAY'S BONUS: {currentBonus}% - 📉 Tomorrow: {nextBonus}% • Ends December 31st
             </p>
-            <span className="text-xs bg-white/20 rounded px-2 py-0.5 ml-2">Click for details</span>
+            <span className="text-xs bg-white/20 rounded px-2 py-0.5 ml-2 hover:bg-white/30 whitespace-nowrap">Click for details</span>
           </div>
         </Link>
       </div>

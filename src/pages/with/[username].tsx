@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Leaf, Users, DollarSign } from 'lucide-react';
 import { toast } from 'sonner';
 
-export function ReferralPage() {
+function ReferralPage() {
   const { username } = useParams();
   const navigate = useNavigate();
   const [referralLink, setReferralLink] = useState<ReferralLink | null>(null);
@@ -146,3 +146,5 @@ export function ReferralPage() {
     </div>
   );
 }
+
+export default ReferralPage;

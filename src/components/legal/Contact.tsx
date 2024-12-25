@@ -176,12 +176,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-      <footer className="mt-12 pt-8 border-t border-gray-200 text-sm text-gray-600">
-        <p className="font-semibold mb-2">Last updated: December 22, 2024</p>
-        <div className="space-y-1">
-          <p>Scaleness FZCO</p>
-        </div>
-      </footer>
+      
     </div>
   );
 };

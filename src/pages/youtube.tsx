@@ -12,7 +12,7 @@ import {
   type ChannelDetails 
 } from '@/lib/youtube/youtube-service';
 
-export default function YouTubePage() {
+function YouTubePage() {
   const [videos, setVideos] = useState<YouTubeVideo[]>([]);
   const [channelDetails, setChannelDetails] = useState<ChannelDetails | null>(null);
   const [playlists, setPlaylists] = useState<YouTubePlaylist[]>([]);
@@ -231,3 +231,5 @@ export default function YouTubePage() {
     </div>
   );
 }
+
+export default YouTubePage;

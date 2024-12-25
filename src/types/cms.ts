@@ -1,5 +1,33 @@
 // Previous imports and interfaces remain the same...
 
+export interface CMSSection {
+  id: string;
+  type: string;
+  content: Record<string, any>;
+  order: number;
+  isVisible?: boolean;
+}
+
+export interface CMSPage {
+  id: string;
+  name: string;
+  sections: CMSSection[];
+  lastModified: string;
+}
+
+export interface CMSState {
+  pages: Record<string, CMSPage>;
+  currentPage: string | null;
+  isEditMode: boolean;
+}
+
+export type CMSAction = 
+  | { type: 'TOGGLE_EDIT_MODE' }
+  | { type: 'SET_CURRENT_PAGE'; payload: string }
+  | { type: 'UPDATE_SECTION_ORDER'; payload: { pageId: string; sections: CMSSection[] } }
+  | { type: 'TOGGLE_SECTION_VISIBILITY'; payload: { pageId: string; sectionId: string } }
+  | { type: 'UPDATE_SECTION_CONTENT'; payload: { pageId: string; sectionId: string; content: Record<string, any> } };
+
 export const defaultTemplates = [
   {
     id: 'holistic-transformation',

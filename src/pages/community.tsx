@@ -60,7 +60,7 @@ const PARTNERS = [
   }
 ];
 
-export function CommunityPage() {
+export default function CommunityPage() {
   const [activeTab, setActiveTab] = useState<'forum' | 'partners'>('forum');
 
   const handleLike = (postId: string) => {

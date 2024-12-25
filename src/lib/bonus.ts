@@ -41,44 +41,6 @@ export interface PackageValue {
   marketValue: number;         // (CSR credits * market price) / 10
 }
 
-// Function to get CSR price from CoinGecko
-async function getCSRPrice() {
-  try {
-    const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=csr&vs_currencies=usd');
-    const data = await response.json();
-    return data.csr.usd;
-  } catch (error) {
-    console.error('Error fetching CSR price:', error);
-    return 0.02; // Fallback price
-  }
-}
-
-export async function calculatePackageValue(price: number, bonus: number) {
-  // Base amount: 7.7kg per euro (77kg for €10)
-  const basePlasticAmount = price * 7.7;
-  
-  // Apply bonus multiplier
-  const bonusMultiplier = 1 + (bonus / 100);
-  const totalPlasticAmount = basePlasticAmount * bonusMultiplier;
-  
-  // CSR Credits = Total Kg of Plastic Cleaned up x 10
-  const csrCredits = totalPlasticAmount * 10;
-  
-  // Get current CSR price
-  const csrPrice = await getCSRPrice();
-  const usdToEur = 0.91;
-  
-  // Value = number of CSR credits x Current market price of the CSR
-  const marketValue = csrCredits * csrPrice * usdToEur;
-
-  return {
-    basePlasticAmount: Math.round(basePlasticAmount),
-    totalPlasticAmount: Math.round(totalPlasticAmount),
-    csrCredits: Math.round(csrCredits),
-    marketValue: Math.round(marketValue)
-  };
-}
-
 // Function to get current and next day bonus
 export const getCurrentAndNextBonus = (): BonusInfo => {
   const today = new Date();
@@ -112,8 +74,8 @@ export const getCurrentAndNextBonus = (): BonusInfo => {
 
   // Find next week range
   const nextWeekStart = new Date(currentWeekEnd);
-  nextWeekStart.setDate(nextWeekStart.getDate() + 1);
-  const nextWeekEnd = new Date(nextWeekStart);
+  nextWeekStart.setDate(currentWeekEnd.getDate() + 1);
+  const nextWeekEnd = new Date(currentWeekEnd);
   nextWeekEnd.setDate(nextWeekStart.getDate() + 6);
 
   const nextWeekBonuses = CSR_BONUS_SCHEDULE
@@ -133,5 +95,27 @@ export const getCurrentAndNextBonus = (): BonusInfo => {
     weekRange,
     nextWeekRange,
     nextWeekDates: `${nextWeekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}-${nextWeekEnd.toLocaleDateString('en-US', { day: 'numeric' })}, 2024`
+  };
+};
+
+// Function to calculate package value with bonus
+export const calculatePackageValue = async (price: number, bonus: number): Promise<PackageValue> => {
+  // Calculate base plastic amount (price / AMPLIVO_PRICE)
+  const basePlasticAmount = price / AMPLIVO_PRICE;
+  
+  // Calculate total plastic amount with bonus
+  const totalPlasticAmount = basePlasticAmount * (1 + bonus / 100);
+  
+  // Calculate CSR credits (total plastic * 10)
+  const csrCredits = totalPlasticAmount * 10;
+  
+  // Calculate market value (CSR credits * market price)
+  const marketValue = (csrCredits * MARKET_PRICE) / 10;
+  
+  return {
+    basePlasticAmount,
+    totalPlasticAmount,
+    csrCredits,
+    marketValue
   };
 };

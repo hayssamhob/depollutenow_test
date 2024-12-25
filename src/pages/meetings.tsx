@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { format, nextDay } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 
-export default function MeetingsPage() {
+function MeetingsPage() {
   const meetingDetails = {
     fr: {
       title: " Présentation sur l'Opportunité des Crédits Plastiques",
@@ -222,3 +222,5 @@ export default function MeetingsPage() {
     </div>
   );
 }
+
+export default MeetingsPage;

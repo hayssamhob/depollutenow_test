@@ -1,34 +1,45 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { User } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
-import { onAuthStateChange } from '@/lib/firebase/auth';
+import { onAuthStateChange } from '../../lib/firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { db } from '../../lib/firebase/config';
+import { AuthContextType, AuthUser } from '../../types/auth';
 
 interface AuthContextType {
-  user: User | null;
+  user: AuthUser | null;
   loading: boolean;
+  isAdmin: boolean;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
-  loading: true
+  loading: true,
+  isAdmin: false
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChange(async (user) => {
-      setUser(user);
-
       if (user) {
-        // Check user onboarding status
+        // Check user roles in Firestore
         const userRef = doc(db, 'users', user.uid);
         const userSnap = await getDoc(userRef);
-        const isOnboarded = userSnap.exists() ? userSnap.data()?.isOnboarded : false;
+        const userData = userSnap.exists() ? userSnap.data() : null;
+        
+        // Check if user is admin
+        const userIsAdmin = userData?.role === 'admin';
+        setIsAdmin(userIsAdmin);
+
+        // Set user with admin status
+        setUser({ ...user, isAdmin: userIsAdmin });
+
+        // Check onboarding status
+        const isOnboarded = userData?.isOnboarded ?? false;
 
         // Redirect based on onboarding status
         if (!isOnboarded && window.location.pathname !== '/onboarding') {
@@ -36,6 +47,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else if (window.location.pathname === '/auth') {
           navigate('/');
         }
+      } else {
+        setUser(null);
+        setIsAdmin(false);
       }
 
       setLoading(false);
@@ -45,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [navigate]);
 
   return (
-    <AuthContext.Provider value={{ user, loading }}>
+    <AuthContext.Provider value={{ user, loading, isAdmin }}>
       {!loading && children}
     </AuthContext.Provider>
   );
@@ -53,7 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
+  if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;

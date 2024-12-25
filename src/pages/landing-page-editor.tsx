@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Eye, Save } from 'lucide-react';
 import { toast } from 'sonner';
 
-export function LandingPageEditor() {
+export default function LandingPageEditor() {
   const { username } = useParams();
   const [page, setPage] = useState<any>({
     id: '1',

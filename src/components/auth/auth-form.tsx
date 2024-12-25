@@ -36,6 +36,10 @@ const createAuthSchema = (isRegister: boolean) => z.object({
 
 type AuthFormData = z.infer<ReturnType<typeof createAuthSchema>>;
 
+interface AuthFormProps {
+  mode?: 'login' | 'register';
+}
+
 const Butterfly = ({ className }: { className?: string }) => (
   <svg
     viewBox="0 0 24 24"
@@ -47,9 +51,9 @@ const Butterfly = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export function AuthForm() {
+export function AuthForm({ mode }: AuthFormProps) {
   const [searchParams] = useSearchParams();
-  const isRegister = searchParams.get("mode") === "register";
+  const isRegister = mode === 'register' || searchParams.get("mode") === "register";
   const [showPassword, setShowPassword] = useState(false);
   const [hasAmplivoAccount, setHasAmplivoAccount] = useState(false);
   const [amplivoUsername, setAmplivoUsername] = useState("");
@@ -289,376 +293,211 @@ export function AuthForm() {
   // If not registering, show normal login form
   if (!isRegister) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 relative w-full overflow-hidden">
-        <div className="w-full max-w-4xl relative">
-          <div className="w-full max-w-md p-8 bg-gray-800 rounded-2xl shadow-2xl border border-gray-700/50 backdrop-blur-xl relative z-20 bg-white bg-opacity-10 p-8 rounded-lg">
-            <h2 className="text-2xl font-bold text-white mb-6 text-center">Login to DepolluteNow</h2>
+      <div className="min-h-screen relative flex flex-col items-center justify-center p-4">
+        {/* Video Background with Overlay */}
+        <div className="fixed inset-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-1080.mp4" type="video/mp4" />
+            <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-720.mp4" type="video/mp4" />
+          </video>
+          <div 
+            className="absolute inset-0" 
+            style={{ backgroundColor: 'rgb(17 24 39 / 0.95)' }} 
+          />
+        </div>
+
+        {/* Content */}
+        <div className="w-full max-w-md space-y-8 relative z-10">
+          {/* Logo */}
+          <div className="flex flex-col items-center">
+            <Link to="/" className="mb-8">
+              <img 
+                src="/images/depollute-logo-512.png" 
+                alt="DepolluteNow Logo" 
+                className="h-48 w-auto mb-2" 
+              />
+            </Link>
+            <h2 className="text-2xl font-bold text-white mb-2">
+              Welcome Back
+            </h2>
+            <i className="text-gray-400 text-center max-w-sm">
+              Continue your Journey towards making our Oceans cleaner.
+            </i>
+          </div>
+
+          {/* Form Container */}
+          <div className="bg-gray-800/30 backdrop-blur-sm p-8 rounded-lg shadow-xl space-y-6">
             <form className="space-y-4">
               <input
                 type="email"
                 placeholder="Email Address"
-                className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
+                className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="Password"
-                className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
+                className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-              <Button className="w-full bg-green-500 hover:bg-green-600">
+              <button
+                type="submit"
+                className="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors"
+              >
                 Login
-              </Button>
+              </button>
             </form>
-            <p className="mt-4 text-center text-gray-400">
-              Don't have an account?{" "}
-              <Link to="/auth?mode=register" className="text-green-400 hover:text-green-300">
-                Register here
-              </Link>
-            </p>
+
+            <div className="text-center mt-6">
+              <p className="text-gray-400">
+                Don't have an account?{' '}
+                <Link
+                  to="/register"
+                  className="text-green-500 hover:text-green-400 font-medium"
+                >
+                  Register here
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
+  const steps = ['First Name & Last Name', 'Email Address & Password', 'Complete'];
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 relative w-full overflow-hidden">
-      {/* Container pour centrer le contenu */}
-      <div className="w-full max-w-4xl relative">
-        {/* Contenu du formulaire */}
-        <div className="relative bg-gray-800/90 p-8 rounded-lg backdrop-blur-sm shadow-xl z-10">
-          {/* Floating Butterfly */}
-          {/* <motion.div
-            className="absolute top-10 right-10"
-            variants={butterflyVariants}
-            animate="animate"
-          >
-            <Bug className="w-6 h-6 text-green-400" />
-          </motion.div> */}
+    <div className="min-h-screen relative flex flex-col items-center justify-center p-4">
+      {/* Video Background with Overlay */}
+      <div className="fixed inset-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-1080.mp4" type="video/mp4" />
+          <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-720.mp4" type="video/mp4" />
+        </video>
+        <div 
+          className="absolute inset-0" 
+          style={{ backgroundColor: 'rgb(17 24 39 / 0.95)' }} 
+        />
+      </div>
 
-          {/* DepolluteNow Logo and Taglines */}
-          <div className="flex flex-col items-center space-y-6 mb-12">
-            <motion.img
-              src="/images/depollute-logo-512.png"
-              alt="DepolluteNow Logo"
-              className="h-32 w-auto mb-4"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
+      {/* Content */}
+      <div className="w-full max-w-md space-y-8 relative z-10">
+        {/* Logo */}
+        <div className="flex flex-col items-center">
+          <Link to="/" className="mb-8">
+            <img 
+              src="/images/depollute-logo-512.png" 
+              alt="DepolluteNow Logo" 
+              className="h-48 w-auto mb-2" 
             />
-            <motion.div
-              className="text-center space-y-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              <h2 className="text-2xl font-bold text-white">
-                The <span className="text-green-400">TIME</span> to <span className="text-green-400">DEPOLLUTE</span> is <span className="text-green-400">NOW!</span>
-              </h2>
-              <p className="text-gray-400">
-                Let's get you started on your journey to a cleaner future
-              </p>
-            </motion.div>
-          </div>
+          </Link>
+          <h2 className="text-2xl font-bold text-white mb-2">
+            Join DepolluteNow
+          </h2>
+          <i className="text-gray-400 text-center max-w-sm">
+            Join our mission to reduce plastic pollution and earn rewards.
+          </i>
+        </div>
 
+        {/* Form Container */}
+        <div className="bg-gray-800/30 backdrop-blur-sm p-8 rounded-lg shadow-xl space-y-6">
           {/* Progress Steps */}
           <div className="mb-8">
             <div className="flex justify-between relative">
-              {[1, 2, 3].map((step) => (
+              {steps.map((step, index) => (
                 <div
                   key={step}
-                  className="flex flex-col items-center relative z-10"
+                  className={`flex flex-col items-center ${
+                    index <= currentStep ? 'text-green-500' : 'text-gray-500'
+                  }`}
                 >
-                  <motion.div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
-                      currentStep >= step
-                        ? "border-green-500 bg-green-500/20"
-                        : "border-gray-600 bg-gray-700"
-                    }`}
-                    initial={false}
-                    animate={{
-                      scale: currentStep === step ? [1, 1.1, 1] : 1,
-                      transition: { duration: 0.3 }
-                    }}
-                  >
-                    <span className="text-sm font-medium text-white">{step}</span>
-                  </motion.div>
-                  <span className="mt-2 text-xs text-gray-400">
-                    {step === 1 ? "Start" : step === 2 ? "Verify" : "Complete"}
-                  </span>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
+                    index <= currentStep ? 'border-green-500 bg-green-500/20' : 'border-gray-500'
+                  }`}>
+                    {index + 1}
+                  </div>
+                  <span className="text-sm mt-2">{step}</span>
                 </div>
               ))}
-              {/* Progress line */}
-              <div className="absolute top-5 left-0 w-full h-[2px] bg-gray-700">
-                <motion.div
-                  className="h-full bg-green-500"
-                  initial={{ width: "0%" }}
-                  animate={{
-                    width: currentStep === 1 ? "0%" : currentStep === 2 ? "50%" : "100%"
-                  }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                />
-              </div>
             </div>
           </div>
 
-          {/* Step Content */}
-          <AnimatePresence mode="wait">
+          {/* Form Fields */}
+          <form className="space-y-4">
+            {currentStep === 0 && (
+              <>
+                <input
+                  type="text"
+                  placeholder="First Name"
+                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+                <input
+                  type="text"
+                  placeholder="Last Name"
+                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+              </>
+            )}
+            
             {currentStep === 1 && (
-              <motion.div
-                key="step1"
-                variants={pageVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-6"
-              >
-                <div className="space-y-4">
-                  <motion.div
-                    className="p-4 rounded-xl bg-gradient-to-r from-green-500/10 to-green-600/10 border border-green-500/20 cursor-pointer hover:bg-green-500/20 transition-colors"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => {
-                      setHasAmplivoAccount(true);
-                      setCurrentStep(2);
-                    }}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <CheckCircle2 className="w-6 h-6 text-green-500" />
-                      <div>
-                        <h3 className="font-medium text-white">I ALREADY have an Amplivo Account</h3>
-                        <p className="text-sm text-gray-400">Connect with your existing Amplivo account</p>
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    className="p-4 rounded-xl bg-gradient-to-r from-blue-500/10 to-blue-600/10 border border-blue-500/20 cursor-pointer hover:bg-blue-500/20 transition-colors"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => {
-                      setHasAmplivoAccount(false);
-                      setCurrentStep(2);
-                    }}
-                  >
-                    <div className="flex items-center space-x-3">
-                      <ArrowRight className="w-6 h-6 text-blue-500" />
-                      <div>
-                        <h3 className="font-medium text-white">Create a new account</h3>
-                        <p className="text-sm text-gray-400">Start fresh with a new account</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-              </motion.div>
+              <>
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+              </>
             )}
 
-            {currentStep === 2 && (
-              <motion.div
-                key="step2"
-                variants={pageVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-6"
+            <div className="flex justify-between gap-4">
+              {currentStep > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setCurrentStep(prev => prev - 1)}
+                  className="flex-1 px-4 py-2 border border-gray-600 rounded-md text-white hover:bg-gray-700/50 transition-colors"
+                >
+                  Back
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setCurrentStep(prev => prev + 1)}
+                className="flex-1 bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors"
               >
-                {hasAmplivoAccount ? (
-                  <div className="space-y-4">
-                    <div className="text-center mb-6">
-                      <img 
-                        src="https://amplivo.com/images/logo21/logo-am-21-white.svg"
-                        alt="Amplivo Logo"
-                        className="h-16 w-auto mx-auto mb-4"
-                      />
-                      <h2 className="text-2xl font-bold text-white">Connect your Amplivo Account</h2>
-                      <p className="text-gray-400">Enter your Amplivo username to continue</p>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="relative">
-                        <input
-                          type="text"
-                          value={amplivoUsername}
-                          onChange={(e) => setAmplivoUsername(e.target.value)}
-                          placeholder="Amplivo Username"
-                          className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
-                        />
-                      </div>
-                      <div className="flex justify-between">
-                        <Button
-                          type="button"
-                          onClick={() => setCurrentStep(1)}
-                          className="flex items-center space-x-2 text-gray-400 hover:text-white"
-                        >
-                          <ArrowLeft className="w-4 h-4" />
-                          <span>Back</span>
-                        </Button>
-                        <Button
-                          type="button"
-                          onClick={() => setCurrentStep(3)}
-                          className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg flex items-center space-x-2"
-                        >
-                          <span>Continue</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="text-center mb-6">
-                      <h2 className="text-2xl font-bold text-white">Create Your Account</h2>
-                      <p className="text-gray-400">Fill in your details to get started</p>
-                    </div>
-                    <div className="space-y-4">
-                      <input
-                        type="text"
-                        placeholder="First Name"
-                        className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
-                      />
-                      <input
-                        type="text"
-                        placeholder="Last Name"
-                        className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
-                      />
-                      <input
-                        type="email"
-                        placeholder="Email Address"
-                        className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
-                      />
-                      <div className="flex justify-between">
-                        <Button
-                          type="button"
-                          onClick={() => setCurrentStep(1)}
-                          className="flex items-center space-x-2 text-gray-400 hover:text-white"
-                        >
-                          <ArrowLeft className="w-4 h-4" />
-                          <span>Back</span>
-                        </Button>
-                        <Button
-                          type="button"
-                          onClick={() => setCurrentStep(3)}
-                          className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg flex items-center space-x-2"
-                        >
-                          <span>Continue</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            )}
+                {currentStep === steps.length - 1 ? 'Complete' : 'Next'}
+              </button>
+            </div>
+          </form>
 
-            {currentStep === 3 && (
-              <motion.div
-                key="step3"
-                variants={pageVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-6"
+          {/* Login Link */}
+          <div className="text-center mt-6">
+            <p className="text-gray-400">
+              Already have an account?{' '}
+              <Link
+                to="/login"
+                className="text-green-500 hover:text-green-400 font-medium"
               >
-                <div className="text-center">
-                  <div className="inline-block p-3 rounded-full bg-green-500/20 mb-4">
-                    <CheckCircle2 className="w-12 h-12 text-green-500" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-white mb-2">Almost Done!</h2>
-                  <p className="text-gray-400">Just a few more steps to complete your registration</p>
-                </div>
-                <div className="space-y-4">
-                  <input
-                    type="password"
-                    placeholder="Create Password"
-                    className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
-                  />
-                  <input
-                    type="password"
-                    placeholder="Confirm Password"
-                    className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
-                  />
-                  <div className="flex justify-between">
-                    <Button
-                      type="button"
-                      onClick={() => setCurrentStep(2)}
-                      className="flex items-center space-x-2 text-gray-400 hover:text-white"
-                    >
-                      <ArrowLeft className="w-4 h-4" />
-                      <span>Back</span>
-                    </Button>
-                    <Button
-                      type="button"
-                      className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg flex items-center space-x-2"
-                    >
-                      <span>Complete</span>
-                      <CheckCircle2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                Login here
+              </Link>
+            </p>
+          </div>
         </div>
-
-        {/* Papillons */}
-        {butterflyPositions.map((position, index) => {
-          const imageUrl = butterflyGifs[position.gifIndex];
-          return (
-            <motion.img
-              key={index}
-              src={imageUrl}
-              alt="Butterfly animation"
-              style={{
-                position: 'absolute',
-                width: position.width,
-                height: position.height,
-                top: position.y,
-                rotate: `${position.rotate}deg`,
-                zIndex: 9999,
-                objectFit: 'contain'
-              }}
-              initial={{ 
-                x: position.startX,
-                y: position.y
-              }}
-              animate={{ 
-                x: position.endX,
-                y: [
-                  position.y,  // Position initiale
-                  `calc(${position.y} - ${position.floatY}px)`,  // Monte
-                  position.y,  // Revient
-                  `calc(${position.y} + ${position.floatY}px)`,  // Descend
-                  position.y   // Revient
-                ],
-                rotate: [
-                  position.rotate - 5,
-                  position.rotate + 5,
-                  position.rotate - 3,
-                  position.rotate + 3,
-                  position.rotate
-                ]
-              }}
-              transition={{
-                x: {
-                  duration: position.duration,
-                  delay: position.delay,
-                  repeat: Infinity,
-                  ease: "linear"
-                },
-                y: {
-                  duration: position.duration / 3,
-                  delay: position.delay,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                },
-                rotate: {
-                  duration: position.duration / 4,
-                  delay: position.delay,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }
-              }}
-            />
-          );
-        })}
       </div>
     </div>
   );

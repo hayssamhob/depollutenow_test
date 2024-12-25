@@ -1,11 +1,11 @@
-import { Package } from '@/types/impact';
-import { Button } from '@/components/ui/button';
+import { Package } from '../../types/impact';
+import { Button } from '../ui/button';
 import { motion } from 'framer-motion';
 import { Recycle, Trees, Users, Leaf, Info } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { getCurrentAndNextBonus, calculatePackageValue } from '@/lib/bonus';
+import { getCurrentAndNextBonus, calculatePackageValue } from '../../lib/bonus';
 import { useState, useEffect } from 'react';
-import { BonusTooltip } from '@/components/shared/bonus-tooltip';
+import { BonusTooltip } from '../shared/bonus-tooltip';
 
 interface PackageCardProps {
   package: Package;
@@ -21,18 +21,54 @@ export function PackageCard({ package: pkg, onSelect }: PackageCardProps) {
     csrCredits: 0,
     marketValue: 0
   });
-  const [csrPrice, setCsrPrice] = useState<number>(0);
+  const [csrPrice, setCsrPrice] = useState<number | null>(null);
+  const [csrPriceError, setCsrPriceError] = useState<boolean>(false);
 
   useEffect(() => {
     calculatePackageValue(pkg.price, currentBonus).then(value => {
       setPackageValue(value);
     });
     
-    // Fetch CSR price for tooltip
-    fetch('https://api.coingecko.com/api/v3/simple/price?ids=csr&vs_currencies=usd')
-      .then(res => res.json())
-      .then(data => setCsrPrice(data.csr.usd))
-      .catch(console.error);
+    const fetchCSRPrice = async () => {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+
+        const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=csr&vs_currencies=usd', {
+          mode: 'cors',
+          headers: {
+            'Accept': 'application/json',
+          },
+          signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch CSR price: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        if (data.csr?.usd) {
+          setCsrPrice(data.csr.usd);
+          setCsrPriceError(false);
+        } else {
+          throw new Error('Invalid response format');
+        }
+      } catch (error) {
+        console.error('Error fetching CSR price:', error);
+        setCsrPriceError(true);
+        setCsrPrice(null);
+      }
+    };
+
+    fetchCSRPrice();
+
+    // Cleanup function
+    return () => {
+      setCsrPrice(null);
+      setCsrPriceError(false);
+    };
   }, [pkg.price, currentBonus]);
 
   const formatCurrency = (amount: number) => {
@@ -106,17 +142,21 @@ export function PackageCard({ package: pkg, onSelect }: PackageCardProps) {
         </div>
       </div>
 
-      {/* Price */}
+      {/* Market Value */}
       <div className="text-center mb-6">
-        <div className="text-2xl font-bold text-gray-900 mb-1">
-          {formatCurrency(pkg.price)}
-        </div>
-        <div className="text-sm font-medium text-green-600 flex items-center justify-center gap-1 group relative">
-          Already worth {formatCurrency(packageValue.marketValue)}
+        <p className="text-sm text-gray-600 mb-1">Estimated Market Value</p>
+        <div className="relative group inline-flex items-center gap-2">
+          <span className="text-2xl font-bold text-green-600">
+            {formatCurrency(packageValue.marketValue)}
+          </span>
           <button className="inline-flex items-center justify-center rounded-full w-4 h-4 bg-green-100 hover:bg-green-200 transition-colors">
             <Info className="h-3 w-3 text-green-600" />
             <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-green-900 text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10">
-              Based on current CSR market price of ${csrPrice.toFixed(4)} (Source: CoinGecko)
+              {csrPriceError ? (
+                "Market price temporarily unavailable"
+              ) : (
+                `Based on current CSR market price of ${csrPrice !== null ? `$${csrPrice.toFixed(4)}` : 'loading...'} (Source: CoinGecko)`
+              )}
             </span>
           </button>
         </div>

@@ -75,7 +75,7 @@ const UPCOMING_WEBINARS = [
   },
 ];
 
-export function ResourcesPage() {
+export default function ResourcesPage() {
   const [activeTab, setActiveTab] = useState<"library" | "webinars">("library");
   const [resourceType, setResourceType] = useState<
     "all" | "article" | "video" | "infographic"

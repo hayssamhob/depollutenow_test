@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 
 const TOTAL_STEPS = 3;
 
-export function OnboardingPage() {
+export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [loading, setLoading] = useState(true);
   const [onboardingData, setOnboardingData] = useState<any>(null);

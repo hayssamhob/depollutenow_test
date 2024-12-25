@@ -8,8 +8,8 @@ const TermsOfService = () => {
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">1. Introduction</h2>
         <p className="mb-4 text-gray-700 leading-relaxed">
-          Welcome to Depollute.now. These Terms of Service ("Terms") govern your use of our website and services 
-          provided by Scaleness FZCO, located at Dubai Silicon Oasis, DDP, Building A1, Dubai, United Arab Emirates. 
+          Welcome to Depollute.now. These Terms of Service ("Terms") govern your access to and use of the DepolluteNow platform 
+          provided by Arkeo Futura LTD, located at 124 City Road, London, EC1V 2NX. 
           By accessing or using our services, you agree to be bound by these Terms.
         </p>
       </section>
@@ -64,7 +64,7 @@ const TermsOfService = () => {
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">5. Intellectual Property Rights</h2>
         <p className="mb-4 text-gray-700 leading-relaxed">
           All content, features, and functionality of our platform, including but not limited to text, graphics, 
-          logos, button icons, images, and software, are the exclusive property of Scaleness FZCO and are 
+          logos, button icons, images, and software, are the exclusive property of Arkeo Futura LTD and are 
           protected by international copyright, trademark, and other intellectual property laws.
         </p>
       </section>
@@ -72,7 +72,7 @@ const TermsOfService = () => {
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4 text-gray-800">6. Limitation of Liability</h2>
         <p className="mb-4 text-gray-700 leading-relaxed">
-          To the maximum extent permitted by law, Scaleness FZCO shall not be liable for any indirect, 
+          To the maximum extent permitted by law, Arkeo Futura LTD shall not be liable for any indirect, 
           incidental, special, consequential, or punitive damages arising from:
         </p>
         <ul className="list-disc pl-8 mb-4 text-gray-700 space-y-2">
@@ -103,9 +103,9 @@ const TermsOfService = () => {
       <footer className="mt-12 pt-8 border-t border-gray-200 text-sm text-gray-600">
         <p className="font-semibold mb-2">Last updated: December 22, 2024</p>
         <div className="space-y-1">
-          <p>Scaleness FZCO</p>
-          <p>Dubai Silicon Oasis, DDP, Building A1</p>
-          <p>Dubai, United Arab Emirates</p>
+          <p>Arkeo Futura LTD</p>
+          <p>124 City Road</p>
+          <p>London, EC1V 2NX</p>
           <p className="mt-4">For any questions regarding these Terms, please contact us at legal@depollute.now</p>
         </div>
       </footer>

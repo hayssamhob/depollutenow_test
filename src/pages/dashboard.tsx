@@ -2,7 +2,7 @@ import { useAuth } from '@/components/auth/auth-provider';
 import { Button } from '@/components/ui/button';
 import { Edit, Settings, Share2, Users } from 'lucide-react';
 
-export function DashboardPage() {
+export default function DashboardPage() {
   const { user } = useAuth();
 
   return (

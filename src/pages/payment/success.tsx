@@ -5,7 +5,7 @@ import { CheckCircle2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/firebase/auth';
 
-export function PaymentSuccessPage() {
+function PaymentSuccessPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -63,3 +63,5 @@ export function PaymentSuccessPage() {
     </div>
   );
 }
+
+export default PaymentSuccessPage;

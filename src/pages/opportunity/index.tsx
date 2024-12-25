@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layout } from '@/components/layout/layout';
+import { Layout } from '../../components/layout';
 import {
   ArrowRight,
   Globe2,
@@ -22,7 +22,7 @@ import {
   Sparkles,
   Heart
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '../../components/ui/button';
 import { useState } from 'react';
 import { CheckCircleIcon } from '@heroicons/react/24/solid';
 import { Link } from 'react-router-dom';
@@ -269,28 +269,11 @@ const marketComparisonData = [
   }
 ];
 
-const OpportunityPage = () => {
+export default function OpportunityPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    // Add CoinGecko scripts
-    const addScript = (src: string) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.async = true;
-      document.body.appendChild(script);
-      return () => {
-        document.body.removeChild(script);
-      };
-    };
-
-    const cleanup1 = addScript('https://widgets.coingecko.com/coingecko-coin-price-marquee-widget.js');
-    const cleanup2 = addScript('https://widgets.coingecko.com/coingecko-coin-price-chart-widget.js');
-
-    return () => {
-      cleanup1();
-      cleanup2();
-    };
+    window.scrollTo(0, 0);
   }, []);
 
   const tooltipFormatter = (props: any) => {
@@ -354,7 +337,7 @@ const OpportunityPage = () => {
     <Layout>
       <style>{keyframes}</style>
       {/* Hero Section */}
-      <section id="hero" className="relative isolate overflow-hidden bg-gradient-to-b from-green-900 to-green-800 py-24 sm:py-32">
+      <div id="hero" className="relative isolate overflow-hidden bg-gradient-to-b from-green-900 to-green-800 py-24 sm:py-32">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.green.100),theme(colors.green.900))] opacity-20" />
         <div className="absolute inset-y-0 right-1/2 -z-10 mr-16 w-[200%] origin-bottom-left skew-x-[-30deg] bg-white/10 shadow-xl shadow-green-600/10 ring-1 ring-white/10" />
         
@@ -489,9 +472,9 @@ const OpportunityPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
  {/* Revolution */}
- <section id="revolution" className="relative pt-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
+ <div id="revolution" className="relative pt-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-20">
             <motion.div
@@ -729,10 +712,10 @@ const OpportunityPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Corsair News Section */}
-      <section id="corsair-news" className="relative py-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
+      <div id="corsair-news" className="relative py-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-20">
             <motion.div
@@ -917,10 +900,10 @@ const OpportunityPage = () => {
             </motion.div>
           </div>
         </div>
-      </section>
+      </div>
 
           {/* Plastic Credit Market Section */}
-          <section id="plastic-credit-market" className="py-24 bg-white">
+          <div id="plastic-credit-market" className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-gray-900 mb-4">
@@ -1121,7 +1104,7 @@ const OpportunityPage = () => {
             </h3>
             <h4 className="text-l font-bold text-white mb-8 text-center">
               Similar Evolution Expected for Plastic Credits          
-              </h4>
+            </h4>
             <div className="relative h-[400px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
@@ -1239,10 +1222,10 @@ const OpportunityPage = () => {
         </div>
 
         
-      </section>
+      </div>
 
       {/* Market Potential Section */}
-      <section id="market-potential" className="py-24 bg-gray-50">
+      <div id="market-potential" className="py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
             <motion.div
@@ -1375,10 +1358,10 @@ const OpportunityPage = () => {
               </div>
             </div>
           </motion.div>
-      </section>
+      </div>
 
       {/* Video Section */}
-      <section className="py-16 bg-gray-50">
+      <div className="py-16 bg-gray-50">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12">
             <motion.div
@@ -1409,10 +1392,10 @@ const OpportunityPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Financial Targets */}
-      <section className="py-24 bg-white">
+      <div className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <motion.div
@@ -1608,10 +1591,10 @@ const OpportunityPage = () => {
             </motion.div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Carbon Credit Market Analysis */}
-      <section className="py-24 bg-white">
+      <div className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-gray-900 mb-4">
@@ -1748,10 +1731,10 @@ const OpportunityPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* FAQ Section */}
-      <section className="bg-white py-24 sm:py-32">
+      <div className="bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl divide-y divide-gray-900/10">
             <h2 className="text-2xl font-bold leading-10 tracking-tight text-gray-900">
@@ -1846,10 +1829,10 @@ const OpportunityPage = () => {
             </dl>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Sources Section */}
-      <section className="py-16 bg-gray-50">
+      <div className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Verified Sources</h2>
@@ -1873,10 +1856,10 @@ const OpportunityPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* CTA Section */}
-      <section className="py-24 bg-white">
+      <div className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="relative isolate overflow-hidden bg-green-600 px-6 py-24 text-center shadow-2xl rounded-3xl">
             <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -1903,10 +1886,10 @@ const OpportunityPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Market Comparison Section */}
-      <section className="py-24 bg-white">
+      <div className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-gray-900 mb-4">
@@ -1965,7 +1948,7 @@ const OpportunityPage = () => {
             </div>
           </div>
 
-          {/* Market Drivers */}
+          {/* Market Growth Drivers */}
           <div className="mt-12 bg-white rounded-xl p-8 shadow-lg border border-gray-100">
             <h4 className="text-xl font-bold text-gray-900 mb-6">Market Growth Drivers</h4>
             <div className="grid md:grid-cols-2 gap-8">
@@ -2015,9 +1998,312 @@ const OpportunityPage = () => {
             </div>
           </div>
         </div>
-      </section>
-    </Layout>
-  );
-};
+      </div>
+      <div id="market-comparison">
+        <div className="w-full bg-gradient-to-br from-green-900 via-green-800 to-green-900 py-12 mb-6">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <h3 className="text-xl font-bold text-white mb-8 text-center">
+              Comparison to the Historic Market Evolution of Carbon Credits
+            </h3>
+            <h4 className="text-l font-bold text-white mb-8 text-center">
+              Similar Evolution Expected for Plastic Credits          
+            </h4>
+            <div className="relative h-[400px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={marketComparisonData}
+                  margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+                >
+                  <defs>
+                    <linearGradient id="colorCarbon" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#22c55e" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#22c55e" stopOpacity={0}/>
+                    </linearGradient>
+                    <linearGradient id="colorPlastic" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+                  <XAxis 
+                    dataKey="year" 
+                    stroke="#fff"
+                  />
+                  <YAxis 
+                    yAxisId="carbon"
+                    stroke="#fff"
+                    label={{ 
+                      value: 'Carbon Credit Price (€/ton)', 
+                      angle: -90, 
+                      position: 'insideLeft',
+                      fill: '#fff'
+                    }}
+                  />
+                  <YAxis 
+                    yAxisId="plastic"
+                    orientation="right"
+                    stroke="#fff"
+                    label={{ 
+                      value: 'Plastic Credit Price ($/ton)', 
+                      angle: 90, 
+                      position: 'insideRight',
+                      fill: '#fff'
+                    }}
+                  />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: 'rgba(255,255,255,0.95)', 
+                      border: 'none',
+                      borderRadius: '4px',
+                      boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                    }}
+                    labelStyle={{
+                      fontWeight: 'bold',
+                      marginBottom: '4px'
+                    }}
+                    formatter={tooltipFormatter}
+                  />
+                  <Legend />
+                  <Area
+                    yAxisId="carbon"
+                    type="monotone"
+                    dataKey="carbonPrice"
+                    stroke="#22c55e"
+                    fillOpacity={1}
+                    fill="url(#colorCarbon)"
+                    name="Carbon Credits"
+                  />
+                  <Area
+                    yAxisId="plastic"
+                    type="monotone"
+                    dataKey="plasticPrice"
+                    stroke="#3b82f6"
+                    fillOpacity={1}
+                    fill="url(#colorPlastic)"
+                    name="Plastic Credits"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+              
+              {/* Value Increase Arrow Annotation */}
+              <div className="absolute top-1/4 right-1/4 transform rotate-45">
+                <div className="flex items-center">
+                  <div className="h-32 w-1 bg-green-400 relative">
+                    <div className="absolute -top-4 -left-[6px] w-0 h-0 
+                      border-l-[7px] border-l-transparent
+                      border-b-[15px] border-b-green-400
+                      border-r-[7px] border-r-transparent">
+                    </div>
+                  </div>
+                  <div className="ml-4 bg-green-400/90 text-white px-3 py-1 rounded-lg text-sm font-bold whitespace-nowrap">
+                    500% Growth in 5 years
+                  </div>
+                </div>
+              </div>
+            </div>
 
-export default OpportunityPage;
+            {/* Market Comparison Stats */}
+            <div className="grid md:grid-cols-2 gap-8 mt-8 text-white">
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <h5 className="text-lg font-semibold mb-2">Carbon Market Today</h5>
+                <div className="text-sm opacity-90">
+                  €881 billion market value (2023)<br/>
+                  18+ years of market development<br/>
+                  Strong regulatory framework
+                </div>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <h5 className="text-lg font-semibold mb-2">Plastic Credits: Early Stage</h5>
+                <div className="text-sm opacity-90">
+                  Current: $45M-75M (2024)<br/>
+                  Projected: $1.5B-$5B by 2030<br/>
+                  Following carbon market's path
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+
+      {/* Market Overview */}
+      <div id="market-overview">
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-green-50 rounded-xl p-8 shadow-lg">
+            <h4 className="text-xl font-bold text-green-900 mb-6">Market Drivers</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-green-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-gray-700">Increasing emphasis on sustainability and environmental responsibility</span>
+              </li>
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-green-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-gray-700">Rising awareness of plastic pollution</span>
+              </li>
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-green-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-gray-700">Implementation of corporate sustainability programs</span>
+              </li>
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-green-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-gray-700">Integration of blockchain and digital technology</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-blue-50 rounded-xl p-8 shadow-lg">
+            <h4 className="text-xl font-bold text-blue-900 mb-6">Market Characteristics</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-blue-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-gray-700">Growing dedication to achieving plastic neutrality</span>
+              </li>
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-blue-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-gray-700">Alignment with circular economy principles</span>
+              </li>
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-blue-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-gray-700">Enhanced traceability and transparency</span>
+              </li>
+              <li className="flex items-start">
+                <svg className="h-6 w-6 text-blue-600 mr-2 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-gray-700">Strong ecosystem member confidence</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Market Potential Section */}
+      <div id="market-potential">
+        <div className="py-12">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-4xl text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+              >
+                <h2 className="text-3xl font-bold tracking-tight text-gray-900">
+                  Beyond Bitcoin: The Future Value of CSR Credits
+                </h2>
+                <div className="text-xl text-gray-600">
+                  With increasing international regulations on plastic waste and a robust buyback program, 
+                  CSR Credits are positioned to potentially surpass Bitcoin's growth trajectory.
+                </div>
+                
+                {/* CoinGecko Widget */}
+                <div className="max-w-2xl mx-auto mt-8">
+                  <div className="bg-white shadow-lg rounded-lg p-4">
+                    <div className="space-y-2">
+                      <coingecko-coin-price-marquee-widget 
+                        coin-ids="csr" 
+                        currency="usd" 
+                        background-color="#ffffff" 
+                        locale="en">
+                      </coingecko-coin-price-marquee-widget>
+                      <coingecko-coin-price-chart-widget 
+                        coin-id="csr" 
+                        currency="usd" 
+                        height="200" 
+                        locale="en">
+                      </coingecko-coin-price-chart-widget>
+                    </div>
+                  </div>
+                  <div className="mt-4 text-lg font-semibold text-red-600 text-center">
+                    Current CSR price is undervalued by 20-50x its actual value - This opportunity won't last long
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="relative bg-white rounded-2xl shadow-xl p-8 text-center"
+              >
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Unlimited Growth Potential</h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start">
+                    <span className="flex-shrink-0 h-6 w-6 text-green-600">
+                      <CheckCircleIcon className="h-6 w-6" />
+                    </span>
+                    <span className="ml-3">
+                      <b>International Regulations:</b> Growing global pressure for plastic waste management
+                    </span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="flex-shrink-0 h-6 w-6 text-green-600">
+                      <CheckCircleIcon className="h-6 w-6" />
+                    </span>
+                    <span className="ml-3">
+                      <b>Industrial Backing:</b> Value tied to Corsair Group's industrial growth
+                    </span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="flex-shrink-0 h-6 w-6 text-green-600">
+                      <CheckCircleIcon className="h-6 w-6" />
+                    </span>
+                    <span className="ml-3">
+                      <b>Limited Supply:</b> Original CSR program ends December 2024
+                    </span>
+                  </li>
+                </ul>
+              </motion.div>
+
+              {/* Buyback Program Details */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="relative bg-white rounded-2xl shadow-xl p-8 text-center"
+              >
+                <div className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full bg-green-600 flex items-center justify-center transform rotate-12">
+                  <span className="text-white text-sm font-bold text-center px-2">
+                    Projected<br/>2025
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Corsair Buyback Program</h3>
+                <div className="space-y-4">
+                  <div className="font-medium text-lg text-green-700">
+                    Starting from January 2025, 10% of Corsair's pyrolysis oil sales will be funneled towards a CSR buyback program.
+                  </div>
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <div className="text-xl font-semibold text-green-800">
+                      $250,000 - $500,000
+                    </div>
+                    <div className="text-sm text-green-700">Monthly buyback projection by end of 2025</div>
+                  </div>
+                  <div className="italic">
+                    This will create a continuous buying pressure that will keep for increasing for decades to come,
+                    as Corsair's plastic waste recycling capabilities expand globally and plastic producing companies need to offset their plastic footprint, year after year.
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </Layout>
+  );
+}
