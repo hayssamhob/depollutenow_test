@@ -51,82 +51,14 @@ const Butterfly = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode = 'login' }: AuthFormProps) {
   const [searchParams] = useSearchParams();
-  const isRegister = mode === 'register' || searchParams.get("mode") === "register";
-  const [showPassword, setShowPassword] = useState(false);
-  const [hasAmplivoAccount, setHasAmplivoAccount] = useState(false);
-  const [amplivoUsername, setAmplivoUsername] = useState("");
-  const [amplivoValidationStatus, setAmplivoValidationStatus] = useState<'idle' | 'loading' | 'valid' | 'invalid'>('idle');
-  const [usernameValidationStatus, setUsernameValidationStatus] = useState<'idle' | 'loading' | 'valid' | 'invalid'>('idle');
-  const [currentStep, setCurrentStep] = useState(isRegister ? 1 : 0);
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const butterflyGifs = [
-    "/images/butterflies/butterfly1.gif",  // Premier papillon
-    "/images/butterflies/butterfly2.gif",  // Deuxième papillon
-    "/images/butterflies/butterfly3.gif",  // Troisième papillon
-    "/images/butterflies/butterfly4.gif"   // Quatrième papillon
-  ];
-
-  const butterflyPositions = [
-    {
-      startX: window.innerWidth + 100,  // Commence à droite
-      endX: -100,  // Termine à gauche
-      y: '20%',
-      width: 80,
-      height: 80,
-      rotate: -10,
-      duration: 25,
-      delay: 0,
-      gifIndex: 0,
-      floatY: 40  // Amplitude du mouvement vertical
-    },
-    {
-      startX: -100,  // Commence à gauche
-      endX: window.innerWidth + 100,  // Termine à droite
-      y: '40%',
-      width: 70,
-      height: 70,
-      rotate: 10,
-      duration: 28,
-      delay: 7,
-      gifIndex: 1,
-      floatY: 30
-    },
-    {
-      startX: window.innerWidth + 100,
-      endX: -100,
-      y: '65%',
-      width: 90,
-      height: 90,
-      rotate: -15,
-      duration: 30,
-      delay: 14,
-      gifIndex: 0,
-      floatY: 50
-    },
-    {
-      startX: -100,
-      endX: window.innerWidth + 100,
-      y: '85%',
-      width: 75,
-      height: 75,
-      rotate: 12,
-      duration: 27,
-      delay: 21,
-      gifIndex: 1,
-      floatY: 35
-    }
-  ];
-
-  const pageVariants = {
-    initial: { opacity: 0, x: -20 },
-    animate: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: 20 },
-  };
-
-  const authSchema = createAuthSchema(isRegister);
+  const authSchema = createAuthSchema(mode === 'register');
 
   const {
     register,
@@ -146,79 +78,9 @@ export function AuthForm({ mode }: AuthFormProps) {
     mode: "onSubmit",
   });
 
-  const watchHasAmplivoAccount = watch("hasAmplivoAccount");
-
-  const handleAmplivoSubmit = async () => {
-    if (!amplivoUsername.trim()) {
-      toast.error("Please enter your Amplivo username");
-      return;
-    }
-
-    setAmplivoValidationStatus('loading');
-    const loadingToast = toast.loading("Verifying Amplivo username...");
-
-    try {
-      const { exists, error } = await validateAmplivoUsername(amplivoUsername.trim());
-      
-      // Dismiss loading toast
-      toast.dismiss(loadingToast);
-
-      if (error) {
-        console.error('Validation error:', error);
-        toast.error(error);
-        setAmplivoValidationStatus('idle');
-        return;
-      }
-
-      if (!exists) {
-        setAmplivoValidationStatus('invalid');
-        toast.error("This Amplivo Username does not exist. Please double check your input and try again.");
-        return;
-      }
-
-      // Username exists, proceed to next step
-      setAmplivoValidationStatus('valid');
-      setCurrentStep(3);
-      toast.success("Amplivo username verified!");
-    } catch (error) {
-      // Dismiss loading toast
-      toast.dismiss(loadingToast);
-      
-      console.error('Submission error:', error);
-      toast.error("Failed to verify Amplivo username. Please try again.");
-      setAmplivoValidationStatus('idle');
-    }
-  };
-
-  const handleUsernameValidation = async (username: string) => {
-    if (!username.trim()) {
-      return;
-    }
-
-    setUsernameValidationStatus('loading');
-
-    try {
-      const exists = await checkUsernameExists(username.trim());
-      
-      if (exists) {
-        setUsernameValidationStatus('invalid');
-        toast.error("This username is already taken. Please choose another one.");
-        return false;
-      }
-
-      setUsernameValidationStatus('valid');
-      return true;
-    } catch (error) {
-      console.error('Username validation error:', error);
-      toast.error("Failed to validate username. Please try again.");
-      setUsernameValidationStatus('idle');
-      return false;
-    }
-  };
-
   const onSubmit = async (data: AuthFormData) => {
     try {
-      if (isRegister) {
+      if (mode === 'register') {
         // Validate username first
         const usernameValid = await handleUsernameValidation(data.username);
         if (!usernameValid) {
@@ -286,90 +148,26 @@ export function AuthForm({ mode }: AuthFormProps) {
     }
   };
 
-  const onError = (errors: any) => {
-    console.error('Form validation errors:', errors);
+  const handleUsernameValidation = async (username: string) => {
+    if (!username.trim()) {
+      return;
+    }
+
+    try {
+      const exists = await checkUsernameExists(username.trim());
+      
+      if (exists) {
+        toast.error("This username is already taken. Please choose another one.");
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Username validation error:', error);
+      toast.error("Failed to validate username. Please try again.");
+      return false;
+    }
   };
-
-  // If not registering, show normal login form
-  if (!isRegister) {
-    return (
-      <div className="min-h-screen relative flex flex-col items-center justify-center p-4">
-        {/* Video Background with Overlay */}
-        <div className="fixed inset-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-1080.mp4" type="video/mp4" />
-            <source src="https://www.hayssamhoballah.com/depollute/plastic-wave-720.mp4" type="video/mp4" />
-          </video>
-          <div 
-            className="absolute inset-0" 
-            style={{ backgroundColor: 'rgb(17 24 39 / 0.95)' }} 
-          />
-        </div>
-
-        {/* Content */}
-        <div className="w-full max-w-md space-y-8 relative z-10">
-          {/* Logo */}
-          <div className="flex flex-col items-center">
-            <Link to="/" className="mb-8">
-              <img 
-                src="/images/depollute-logo-512.png" 
-                alt="DepolluteNow Logo" 
-                className="h-48 w-auto mb-2" 
-              />
-            </Link>
-            <h2 className="text-2xl font-bold text-white mb-2">
-              Welcome Back
-            </h2>
-            <i className="text-gray-400 text-center max-w-sm">
-              Continue your Journey towards making our Oceans cleaner.
-            </i>
-          </div>
-
-          {/* Form Container */}
-          <div className="bg-gray-800/30 backdrop-blur-sm p-8 rounded-lg shadow-xl space-y-6">
-            <form className="space-y-4">
-              <input
-                type="email"
-                placeholder="Email Address"
-                className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Password"
-                className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-              <button
-                type="submit"
-                className="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors"
-              >
-                Login
-              </button>
-            </form>
-
-            <div className="text-center mt-6">
-              <p className="text-gray-400">
-                Don't have an account?{' '}
-                <Link
-                  to="/register"
-                  className="text-green-500 hover:text-green-400 font-medium"
-                >
-                  Register here
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const steps = ['First Name & Last Name', 'Email Address & Password', 'Complete'];
 
   return (
     <div className="min-h-screen relative flex flex-col items-center justify-center p-4">
@@ -391,110 +189,121 @@ export function AuthForm({ mode }: AuthFormProps) {
         />
       </div>
 
+      {/* Return Home Link */}
+      <Link 
+        to="/" 
+        className="absolute top-8 left-8 text-gray-300 hover:text-white transition-colors flex items-center gap-2 z-20"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Return Home
+      </Link>
+
       {/* Content */}
       <div className="w-full max-w-md space-y-8 relative z-10">
-        {/* Logo */}
+        {/* Logo and Welcome Text */}
         <div className="flex flex-col items-center">
-          <Link to="/" className="mb-8">
-            <img 
-              src="/images/depollute-logo-512.png" 
-              alt="DepolluteNow Logo" 
-              className="h-48 w-auto mb-2" 
-            />
-          </Link>
+          <img 
+            src="/images/depollute-logo-512.png" 
+            alt="DepolluteNow Logo" 
+            className="h-48 w-auto mb-6" 
+          />
           <h2 className="text-2xl font-bold text-white mb-2">
-            Join DepolluteNow
+            {mode === 'login' ? 'Welcome Back' : 'Create Account'}
           </h2>
-          <i className="text-gray-400 text-center max-w-sm">
-            Join our mission to reduce plastic pollution and earn rewards.
-          </i>
+          <p className="text-gray-400 text-center max-w-sm">
+            {mode === 'login' 
+              ? 'Continue your Journey towards making our Oceans cleaner'
+              : 'Join our mission to reduce plastic pollution and earn rewards'}
+          </p>
         </div>
 
         {/* Form Container */}
         <div className="bg-gray-800/30 backdrop-blur-sm p-8 rounded-lg shadow-xl space-y-6">
-          {/* Progress Steps */}
-          <div className="mb-8">
-            <div className="flex justify-between relative">
-              {steps.map((step, index) => (
-                <div
-                  key={step}
-                  className={`flex flex-col items-center ${
-                    index <= currentStep ? 'text-green-500' : 'text-gray-500'
-                  }`}
-                >
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
-                    index <= currentStep ? 'border-green-500 bg-green-500/20' : 'border-gray-500'
-                  }`}>
-                    {index + 1}
-                  </div>
-                  <span className="text-sm mt-2">{step}</span>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            {mode === 'register' ? (
+              <>
+                <div className="grid grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    placeholder="First Name"
+                    {...register("firstName")}
+                    className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Last Name"
+                    {...register("lastName")}
+                    className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  />
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Form Fields */}
-          <form className="space-y-4">
-            {currentStep === 0 && (
-              <>
                 <input
                   type="text"
-                  placeholder="First Name"
-                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-                <input
-                  type="text"
-                  placeholder="Last Name"
+                  placeholder="Username"
+                  {...register("username")}
                   className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
               </>
-            )}
+            ) : null}
             
-            {currentStep === 1 && (
-              <>
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-                <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Password"
-                  className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-              </>
-            )}
-
-            <div className="flex justify-between gap-4">
-              {currentStep > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setCurrentStep(prev => prev - 1)}
-                  className="flex-1 px-4 py-2 border border-gray-600 rounded-md text-white hover:bg-gray-700/50 transition-colors"
-                >
-                  Back
-                </button>
-              )}
+            <input
+              type="email"
+              placeholder="Email Address"
+              {...register("email")}
+              className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                {...register("password")}
+                className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
               <button
                 type="button"
-                onClick={() => setCurrentStep(prev => prev + 1)}
-                className="flex-1 bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-300"
               >
-                {currentStep === steps.length - 1 ? 'Complete' : 'Next'}
+                {showPassword ? "Hide" : "Show"}
               </button>
             </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors flex items-center justify-center"
+            >
+              {isLoading ? (
+                <span className="flex items-center gap-2">
+                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Processing...
+                </span>
+              ) : (
+                mode === 'login' ? 'Sign In' : 'Create Account'
+              )}
+            </button>
           </form>
 
-          {/* Login Link */}
+          {/* Auth Toggle Link */}
           <div className="text-center mt-6">
             <p className="text-gray-400">
-              Already have an account?{' '}
-              <Link
-                to="/login"
-                className="text-green-500 hover:text-green-400 font-medium"
-              >
-                Login here
-              </Link>
+              {mode === 'login' ? (
+                <>
+                  Don't have an account?{' '}
+                  <Link to="/register" className="text-green-500 hover:text-green-400 font-medium">
+                    Register here
+                  </Link>
+                </>
+              ) : (
+                <>
+                  Already have an account?{' '}
+                  <Link to="/login" className="text-green-500 hover:text-green-400 font-medium">
+                    Sign in
+                  </Link>
+                </>
+              )}
             </p>
           </div>
         </div>

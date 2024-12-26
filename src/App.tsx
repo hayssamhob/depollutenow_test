@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation, Outlet } from 'react-router-dom';
 import { Layout } from './components/layout/layout';
 import { BonusBanner } from './components/shared/bonus-banner';
 import { AdminToggle } from './components/cms/AdminToggle';
@@ -21,11 +21,12 @@ import ResourcesPage from './pages/resources';
 import CommunityPage from './pages/community';
 import DashboardPage from './pages/dashboard';
 import LandingPageEditor from './pages/landing-page-editor';
-import { Navbar } from './components/layout/navbar';
-import Footer from './components/layout/footer';
+import Newsletter from './components/newsletter/Newsletter';
 import { Toaster } from 'sonner';
 import { BonusSidebar } from './components/layout/bonus-sidebar';
 import { VoiceFlowChat } from './components/voiceflow/chat-widget';
+import { Navbar } from './components/layout/navbar';
+import Footer from './components/layout/footer';
 
 function NotFound() {
   return (
@@ -44,75 +45,53 @@ function NotFound() {
   );
 }
 
-export default function App() {
+// Auth Layout component to handle auth pages
+function AuthLayout() {
   return (
-    <div className="min-h-screen bg-background font-sans antialiased">
-      <BonusBanner />
-      <Navbar />
-      <AdminToggle />
-      <Layout>
-        <div className="min-h-screen">
-          <BonusBanner />
-          <Navbar />
-          {/* Adjust margin-top to account for banner (5px) + navbar (80px) height */}
-          <main className="mt-[85px]">
-            <div className="mx-auto">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/login" element={<AuthForm mode="login" />} />
-                <Route path="/register" element={<AuthForm mode="register" />} />
-                <Route path="/auth" element={<AuthForm />} />
-                <Route path="/onboarding" element={<OnboardingPage />} />
-                <Route path="/with/:username" element={<ReferralPage />} />
-                <Route path="/pnp/packages" element={<PNPPackagesPage />} />
-                <Route path="/csr-original" element={<CSROriginalPage />} />
-                <Route path="/investment/packages" element={<PNPPackagesPage />} />
-                <Route path="/youtube" element={<YouTubePage />} />
-                <Route path="/meetings" element={<MeetingsPage />} />
-                <Route path="/admin" element={<AdminDashboard />} />
-                <Route path="/admin/pages/:id/edit" element={<AdminDashboard />} />
-                <Route path="/payment/success" element={<PaymentSuccessPage />} />
-                <Route path="/terms" element={<TermsOfService />} />
-                <Route path="/data-policy" element={<DataPolicy />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/opportunity" element={<OpportunityPage />} />
-                <Route path="/resources" element={<ResourcesPage />} />
-                <Route path="/community" element={<CommunityPage />} />
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/landing-page-editor" element={<LandingPageEditor />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </div>
-          </main>
-        </div>
-      </Layout>
-      <BonusSidebar />
-      <Footer />
-      <Toaster position="top-center" />
-      <VoiceFlowChat />
+    <div className="min-h-screen bg-background">
+      <Outlet />
     </div>
   );
 }
 
-export function AppLayout() {
+export default function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <BonusBanner />
-        <Navbar />
-      </div>
-      <div className="mt-[74px]"> {/* Height of banner (40px) + navbar (34px) */}
-        <main>
-          <div className="mx-auto">
-            <Outlet />
-          </div>
-        </main>
-      </div>
-      <BonusSidebar />
-      <Footer />
-      <AdminToggle />
+    <div className="min-h-screen bg-background font-sans antialiased">
+      <Routes>
+        {/* Auth Routes */}
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<AuthForm mode="login" />} />
+          <Route path="/register" element={<AuthForm mode="register" />} />
+        </Route>
+
+        {/* Main Routes */}
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route path="/with/:username" element={<ReferralPage />} />
+          <Route path="/pnp/packages" element={<PNPPackagesPage />} />
+          <Route path="/csr-original" element={<CSROriginalPage />} />
+          <Route path="/youtube" element={<YouTubePage />} />
+          <Route path="/meetings" element={<MeetingsPage />} />
+          <Route path="/admin/*" element={<AdminDashboard />} />
+          <Route path="/payment/success" element={<PaymentSuccessPage />} />
+          <Route path="/terms" element={<TermsOfService />} />
+          <Route path="/data-policy" element={<DataPolicy />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/opportunity" element={<OpportunityPage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/dashboard/*" element={<DashboardPage />} />
+          <Route path="/landing-page-editor" element={<LandingPageEditor />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+
       <Toaster position="top-center" />
+      <BonusSidebar />
       <VoiceFlowChat />
+      <AdminToggle />
     </div>
   );
 }

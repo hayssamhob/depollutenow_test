@@ -1,13 +1,8 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, Recycle, Users } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
-import { useNavigate, Link } from 'react-router-dom';
-import { Package } from '@/types/impact';
 import { PackageCard } from '@/components/packages/package-card';
-import { getCurrentAndNextBonus } from '@/lib/bonus';
 import { BonusTooltip } from '@/components/shared/bonus-tooltip';
+import { getCurrentAndNextBonus } from '@/lib/bonus';
+import { Package } from '@/types/impact';
+import { Link } from 'react-router-dom';
 
 // Average person generates ~50kg of plastic waste per year
 const KG_PER_PERSON_PER_YEAR = 50;
@@ -468,15 +463,57 @@ export const PackagesPage = () => {
   return (
     <div>
       {/* Hero Section */}
-      <div className="bg-gradient-to-b from-blue-50 to-white">
-        <div className="container mx-auto px-4 py-16">
-          <div className="max-w-3xl mx-auto text-center">
+      <div className="bg-gradient-to-b from-blue-50 to-white relative overflow-hidden">
+        <div className="container mx-auto px-4 py-16 relative">
+          <div className="absolute bottom-0 left-0 right-0 w-full" style={{ transform: 'rotate(180deg)', opacity: 0.05 }}>
+            <img 
+              src="/images/Logo-CSR-Plastic-Credit.png" 
+              alt="CSR Plastic Credit" 
+              className="w-full object-contain"
+              style={{
+                filter: `
+                  brightness(1) 
+                  contrast(1.2)
+                  drop-shadow(0 0 10px rgba(202,78,162,0.3))
+                  drop-shadow(0 0 20px rgba(0,0,255,0.3))
+                  drop-shadow(0 0 30px rgba(202,78,162,0.2))
+                `,
+                animation: 'glowEdges 4s ease-in-out infinite'
+              }}
+            />
+            <style>
+              {`
+                @keyframes glowEdges {
+                  0% {
+                    filter: 
+                      brightness(1) 
+                      contrast(1.2)
+                      drop-shadow(0 0 10px rgba(202,78,162,0.3))
+                      drop-shadow(0 0 20px rgba(0,0,255,0.3))
+                      drop-shadow(0 0 30px rgba(202,78,162,0.2));
+                  }
+                  50% {
+                    filter: 
+                      brightness(1.1) 
+                      contrast(1.2)
+                      drop-shadow(0 0 15px rgba(202,78,162,0.4))
+                      drop-shadow(0 0 25px rgba(0,0,255,0.4))
+                      drop-shadow(0 0 35px rgba(202,78,162,0.3));
+                  }
+                  100% {
+                    filter: 
+                      brightness(1) 
+                      contrast(1.2)
+                      drop-shadow(0 0 10px rgba(202,78,162,0.3))
+                      drop-shadow(0 0 20px rgba(0,0,255,0.3))
+                      drop-shadow(0 0 30px rgba(202,78,162,0.2));
+                  }
+                }
+              `}
+            </style>
+          </div>
+          <div className="max-w-3xl mx-auto text-center relative z-10">
             <div className="flex flex-col items-center mb-12">
-              <img 
-                src="/images/Logo-CSR-Plastic-Credit.png" 
-                alt="CSR Plastic Credit" 
-                className="h-24 object-contain mb-6"
-              />
               <h2 className="text-3xl large-low-res:text-large-low-res-3xl font-bold text-gray-900">
                 CSR Plastic Credits <span className="text-blue-600">are revolutionizing the way we are depolluting the world</span>
               </h2>

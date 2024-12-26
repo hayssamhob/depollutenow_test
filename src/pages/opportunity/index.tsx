@@ -1,33 +1,24 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { Layout } from '../../components/layout';
+import { CheckCircleIcon } from '@heroicons/react/24/solid';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowDown,
   ArrowRight,
-  Globe2,
-  LineChart,
+  Building2,
   Clock,
   DollarSign,
   ExternalLink,
-  Lock,
-  Recycle,
+  Globe2,
+  Heart,
   Network,
-  Shield,
-  Timer,
-  TrendingUp,
-  Users,
   PlusCircle,
-  Building2,
-  ArrowDown,
-  FileText,
-  Megaphone,
-  Sparkles,
-  Heart
+  Recycle,
+  Shield,
+  Users
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Layout } from '../../components/layout';
 import { Button } from '../../components/ui/button';
-import { useState } from 'react';
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
-import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
 
 const sources = {
   unep: "https://www.unep.org/plastic-pollution",
@@ -474,7 +465,7 @@ export default function OpportunityPage() {
         </div>
       </div>
  {/* Revolution */}
- <div id="revolution" className="relative pt-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
+ <div id="corsairxamplivo" className="relative pt-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-20">
             <motion.div
