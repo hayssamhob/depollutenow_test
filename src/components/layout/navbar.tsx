@@ -29,9 +29,9 @@ export const Navbar = () => {
       name: 'The Opportunity', 
       href: '/opportunity',
       subItems: [
-        { name: 'Corsair x Amplivo', href: '/opportunity#corsairxamplivo', sectionId: 'market' },
-        { name: 'Technology', href: '/opportunity#technology', sectionId: 'technology' },
-        { name: 'Partners', href: '/opportunity#partners', sectionId: 'partners' }
+        { name: 'Corsair x Amplivo', href: '/opportunity#revolution', sectionId: 'corsairxamplivo' },
+        { name: 'Corsair x Shell', href: '/opportunity#partners', sectionId: 'corsair-shell' },
+        { name: 'Plastic Credits', href: '/opportunity#plasticcredit', sectionId: 'plastic-credit-market' }
       ]
     },
     { 

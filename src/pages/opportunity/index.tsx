@@ -706,7 +706,7 @@ export default function OpportunityPage() {
       </div>
 
       {/* Corsair News Section */}
-      <div id="corsair-news" className="relative py-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
+      <div id="corsair-shell" className="relative py-24 overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mb-20">
             <motion.div
