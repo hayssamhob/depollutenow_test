@@ -24,11 +24,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 83kg of plastic',
       'Business volume: 10',
       'CSR rating: 833',
-      'Impact equivalent to 1.7 people'
+      'Impact equivalent to 2 people'
     ],
     impact: {
       plasticNeutralized: 83,
-      treesPlanted: 2,
       co2Reduced: 166,
       communityEngagement: 1,
       financialGrowth: 10
@@ -38,7 +37,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 83,
     businessVolume: 10,
     csr: '833',
-    peopleEquivalent: Math.round(83 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(83 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-50',
@@ -53,11 +52,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 417kg of plastic',
       'Business volume: 50',
       'CSR rating: 4167',
-      'Impact equivalent to 8.3 people'
+      'Impact equivalent to 8 people'
     ],
     impact: {
       plasticNeutralized: 417,
-      treesPlanted: 10,
       co2Reduced: 833,
       communityEngagement: 5,
       financialGrowth: 50
@@ -67,7 +65,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 417,
     businessVolume: 50,
     csr: '4167',
-    peopleEquivalent: Math.round(417 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(417 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-100',
@@ -82,11 +80,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 833kg of plastic',
       'Business volume: 100',
       'CSR rating: 8333',
-      'Impact equivalent to 16.7 people'
+      'Impact equivalent to 17 people'
     ],
     impact: {
       plasticNeutralized: 833,
-      treesPlanted: 20,
       co2Reduced: 1667,
       communityEngagement: 10,
       financialGrowth: 100
@@ -96,7 +93,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 833,
     businessVolume: 100,
     csr: '8333',
-    peopleEquivalent: Math.round(833 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(833 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-200',
@@ -111,11 +108,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 1667kg of plastic',
       'Business volume: 200',
       'CSR rating: 16667',
-      'Impact equivalent to 33.3 people'
+      'Impact equivalent to 33 people'
     ],
     impact: {
       plasticNeutralized: 1667,
-      treesPlanted: 40,
       co2Reduced: 3333,
       communityEngagement: 20,
       financialGrowth: 200
@@ -125,7 +121,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 1667,
     businessVolume: 200,
     csr: '16667',
-    peopleEquivalent: Math.round(1667 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(1667 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-300',
@@ -144,7 +140,6 @@ export const PACKAGES: Package[] = [
     ],
     impact: {
       plasticNeutralized: 2500,
-      treesPlanted: 60,
       co2Reduced: 5000,
       communityEngagement: 30,
       financialGrowth: 300
@@ -154,7 +149,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 2500,
     businessVolume: 300,
     csr: '25000',
-    peopleEquivalent: Math.round(2500 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(2500 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-500',
@@ -169,11 +164,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 4167kg of plastic',
       'Business volume: 500',
       'CSR rating: 41667',
-      'Impact equivalent to 83.3 people'
+      'Impact equivalent to 83 people'
     ],
     impact: {
       plasticNeutralized: 4167,
-      treesPlanted: 100,
       co2Reduced: 8333,
       communityEngagement: 50,
       financialGrowth: 500
@@ -183,7 +177,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 4167,
     businessVolume: 500,
     csr: '41667',
-    peopleEquivalent: Math.round(4167 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(4167 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-1000',
@@ -198,11 +192,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 8333kg of plastic',
       'Business volume: 1000',
       'CSR rating: 83333',
-      'Impact equivalent to 166.7 people'
+      'Impact equivalent to 167 people'
     ],
     impact: {
       plasticNeutralized: 8333,
-      treesPlanted: 200,
       co2Reduced: 16667,
       communityEngagement: 100,
       financialGrowth: 1000
@@ -212,7 +205,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 8333,
     businessVolume: 1000,
     csr: '83333',
-    peopleEquivalent: Math.round(8333 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(8333 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-2000',
@@ -227,11 +220,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 16667kg of plastic',
       'Business volume: 2000',
       'CSR rating: 166667',
-      'Impact equivalent to 333.3 people'
+      'Impact equivalent to 333 people'
     ],
     impact: {
       plasticNeutralized: 16667,
-      treesPlanted: 400,
       co2Reduced: 33333,
       communityEngagement: 200,
       financialGrowth: 2000
@@ -241,7 +233,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 16667,
     businessVolume: 2000,
     csr: '166667',
-    peopleEquivalent: Math.round(16667 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(16667 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-5000',
@@ -254,13 +246,15 @@ export const PACKAGES: Package[] = [
     description: 'Our titan package for environmental titans',
     features: [
       'Neutralize 41667kg of plastic',
-      'Business volume: 5000',
+      'Business volume: 5000
+
+```javascript
+',
       'CSR rating: 416667',
-      'Impact equivalent to 833.3 people'
+      'Impact equivalent to 833 people'
     ],
     impact: {
       plasticNeutralized: 41667,
-      treesPlanted: 1000,
       co2Reduced: 83333,
       communityEngagement: 500,
       financialGrowth: 5000
@@ -270,7 +264,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 41667,
     businessVolume: 5000,
     csr: '416667',
-    peopleEquivalent: Math.round(41667 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(41667 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-10000',
@@ -285,11 +279,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 83333kg of plastic',
       'Business volume: 10000',
       'CSR rating: 833333',
-      'Impact equivalent to 1666.7 people'
+      'Impact equivalent to 1667 people'
     ],
     impact: {
       plasticNeutralized: 83333,
-      treesPlanted: 2000,
       co2Reduced: 166667,
       communityEngagement: 1000,
       financialGrowth: 10000
@@ -299,7 +292,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 83333,
     businessVolume: 10000,
     csr: '833333',
-    peopleEquivalent: Math.round(83333 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(83333 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-50000',
@@ -314,11 +307,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 416667kg of plastic',
       'Business volume: 50000',
       'CSR rating: 4166667',
-      'Impact equivalent to 8333.3 people'
+      'Impact equivalent to 8333 people'
     ],
     impact: {
       plasticNeutralized: 416667,
-      treesPlanted: 10000,
       co2Reduced: 833333,
       communityEngagement: 5000,
       financialGrowth: 50000
@@ -328,7 +320,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 416667,
     businessVolume: 50000,
     csr: '4166667',
-    peopleEquivalent: Math.round(416667 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(416667 / KG_PER_PERSON_PER_YEAR)
   },
   {
     id: 'pnp-100000',
@@ -343,11 +335,10 @@ export const PACKAGES: Package[] = [
       'Neutralize 833333kg of plastic',
       'Business volume: 100000',
       'CSR rating: 8333333',
-      'Impact equivalent to 16666.7 people'
+      'Impact equivalent to 16667 people'
     ],
     impact: {
       plasticNeutralized: 833333,
-      treesPlanted: 20000,
       co2Reduced: 1666667,
       communityEngagement: 10000,
       financialGrowth: 100000
@@ -357,7 +348,7 @@ export const PACKAGES: Package[] = [
     plasticAmount: 833333,
     businessVolume: 100000,
     csr: '8333333',
-    peopleEquivalent: Math.round(833333 / KG_PER_PERSON_PER_YEAR * 10) / 10
+    peopleEquivalent: Math.round(833333 / KG_PER_PERSON_PER_YEAR)
   }
 ];
 
