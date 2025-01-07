@@ -13,7 +13,7 @@ export function PaymentSuccessPage() {
 
   useEffect(() => {
     if (!orderId) {
-      navigate('/investment/packages');
+      navigate('/plan/packages');
     }
   }, [orderId, navigate]);
 
@@ -54,7 +54,7 @@ export function PaymentSuccessPage() {
             Go to Dashboard
           </Button>
           <Button
-            onClick={() => navigate('/investment/packages')}
+            onClick={() => navigate('/plan/packages')}
           >
             View More Packages
           </Button>

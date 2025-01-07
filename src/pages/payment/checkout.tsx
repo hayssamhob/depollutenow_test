@@ -6,7 +6,7 @@ import { Package } from '@/types/impact';
 import { formatCurrency } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { Mail, Loader2 } from 'lucide-react';
-import { PACKAGES } from '@/pages/investment/packages';
+import { PACKAGES } from '@/pages/plan/packages';
 import { ExtendedUser } from '@/types/user';
 import { PayPalCheckoutButton } from '@/components/payment/paypal-checkout-button';
 
@@ -39,13 +39,13 @@ export function CheckoutPage() {
   useEffect(() => {
     const packageId = searchParams.get('package');
     if (!packageId) {
-      navigate('/investment/packages');
+      navigate('/plan/packages');
       return;
     }
 
     const selectedPackage = PACKAGES.find(p => p.id === packageId);
     if (!selectedPackage) {
-      navigate('/investment/packages');
+      navigate('/plan/packages');
       return;
     }
 

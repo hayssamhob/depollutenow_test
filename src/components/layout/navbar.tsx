@@ -46,23 +46,12 @@ export function Navbar() {
                 About
               </Link>
               <Link
-                to="/investment/packages"
+                to="/plan/packages"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
                 Packages
               </Link>
-              <Link
-                to="/community"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
-              >
-                Community
-              </Link>
-              <Link
-                to="/resources"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
-              >
-                Resources
-              </Link>
+            
             </div>
           </div>
 
@@ -167,7 +156,7 @@ export function Navbar() {
               About
             </Link>
             <Link
-              to="/investment/packages"
+              to="/plan/packages"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               Packages
