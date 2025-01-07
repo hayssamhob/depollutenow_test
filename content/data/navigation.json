@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "label": "The Problem",
+      "url": "#problem"
+    },
+    {
+      "label": "The Opportunity",
+      "url": "#opportunity"
+    },
+    {
+      "label": "CSR Token",
+      "url": "#token"
+    },
+    {
+      "label": "Weekly Meetings",
+      "url": "/meetings"
+    },
+    {
+      "label": "YouTube Channel",
+      "url": "https://youtube.com",
+      "isExternal": true
+    }
+  ]
+}

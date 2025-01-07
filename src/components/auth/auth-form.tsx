@@ -5,12 +5,13 @@ import { z } from "zod";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { signIn, signUp, handleRedirectResult } from "@/lib/firebase/auth";
+import { sendPasswordResetEmail } from "@/lib/firebase/auth/email";
 import { toast } from "sonner";
 import { isTeamMember } from "@/lib/firebase/team-members";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { validateAmplivoUsername } from "@/lib/amplivo/validate";
-import { checkUsernameExists } from '@/lib/firebase/username';
+import { checkUsernameExists, getUserEmailByUsername } from '@/lib/firebase/username';
 
 const createAuthSchema = (isRegister: boolean) => z.object({
   firstName: isRegister ? z.string().min(2, "First name is required") : z.string().optional(),
@@ -22,7 +23,8 @@ const createAuthSchema = (isRegister: boolean) => z.object({
   gender: isRegister
     ? z.enum(["Male", "Female"], { message: "Gender is required" })
     : z.enum(["Male", "Female"]).optional(),
-  email: z.string().email("Invalid email address"),
+  emailOrUsername: !isRegister ? z.string().min(1, "Email or username is required") : z.string().optional(),
+  email: isRegister ? z.string().email("Invalid email address") : z.string().optional(),
   password: z.string().min(8, "Password must be at least 8 characters"),
   hasAmplivoAccount: isRegister ? z.boolean() : z.boolean().optional(),
   amplivoUsername: isRegister 
@@ -79,6 +81,7 @@ export function AuthForm({ mode = 'login' }: AuthFormProps) {
   });
 
   const onSubmit = async (data: AuthFormData) => {
+    console.log('Form submitted', { data, mode });
     try {
       if (mode === 'register') {
         // Validate username first
@@ -92,6 +95,14 @@ export function AuthForm({ mode = 'login' }: AuthFormProps) {
 
         // Check if user is a team member if they have an Amplivo account
         if (data.hasAmplivoAccount && data.amplivoUsername) {
+          // Validate Amplivo username first
+          const isValidAmplivoUser = await validateAmplivoUsername(data.amplivoUsername);
+          if (!isValidAmplivoUser) {
+            toast.error("Invalid Amplivo username. Please check and try again.");
+            return;
+          }
+
+          // Check if user is eligible for low fees
           hasLowFees = await isTeamMember(data.email, data.amplivoUsername);
         }
 
@@ -104,43 +115,70 @@ export function AuthForm({ mode = 'login' }: AuthFormProps) {
           hasLowFees,
         };
 
+        console.log('Registering with:', { displayName, additionalInfo });
         await signUp(data.email, data.password, displayName, additionalInfo);
-        
+        console.log('Registration successful');
+
         // Show appropriate welcome message based on team membership
         if (hasLowFees) {
           toast.success("Welcome to the team! You've been granted the special 10% rate.");
-        } else if (data.hasAmplivoAccount) {
-          toast.success("Welcome! As an Amplivo member, you'll have a 15% rate.");
-        } else {
-          toast.success("Welcome to Depollute.Now!");
         }
-
-        navigate("/dashboard");
       } else {
-        console.log('Signing in with:', { email: data.email, rememberMe: data.rememberMe });
-        await signIn(data.email, data.password, data.rememberMe);
-        console.log('Sign in successful');
-
-        // Déplacer la navigation avant la requête webhook
-        navigate("/dashboard");
-
-        // Envoyer les données au webhook après la navigation
-        try {
-          await fetch(
-            "https://webhook.latenode.com/17307/prod/sing_up_form",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(data),
-            }
-          );
-          console.log("Data sent to webhook successfully");
-        } catch (webhookError) {
-          console.error("Error sending data to webhook:", webhookError);
-          // Ne pas bloquer la navigation si le webhook échoue
+        // Login mode - handle both email and username
+        const loginIdentifier = data.emailOrUsername;
+        // Check if the input is an email
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginIdentifier);
+        let email = loginIdentifier;
+        
+        if (!isEmail) {
+          // If not an email, fetch the email associated with the username
+          const userEmail = await getUserEmailByUsername(loginIdentifier);
+          if (!userEmail) {
+            toast.error("Invalid username or password");
+            return;
+          }
+          email = userEmail;
         }
+
+        console.log('Signing in with:', { email, rememberMe: data.rememberMe });
+        await signIn(email, data.password, data.rememberMe);
+        console.log('Sign in successful');
+      }
+
+      // Get redirect URL from query params or default to dashboard
+      const redirectParam = searchParams.get('redirect');
+      let redirect = '/dashboard';
+      
+      if (redirectParam) {
+        // Decode the URL and extract the actual redirect path
+        const decodedUrl = decodeURIComponent(redirectParam);
+        // If the decoded URL is itself a redirect to auth, extract its redirect parameter
+        if (decodedUrl.startsWith('/auth?redirect=')) {
+          redirect = decodeURIComponent(new URLSearchParams(decodedUrl.split('?')[1]).get('redirect') || '');
+        } else {
+          redirect = decodedUrl;
+        }
+      }
+
+      console.log('Navigating to:', redirect);
+      navigate(redirect);
+
+      // Send data to webhook after navigation
+      try {
+        await fetch(
+          "https://webhook.latenode.com/17307/prod/sing_up_form",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          }
+        );
+        console.log("Data sent to webhook successfully");
+      } catch (webhookError) {
+        console.error("Error sending data to webhook:", webhookError);
+        // Do not block navigation if webhook fails
       }
     } catch (error: any) {
       console.error("Authentication error:", error);
@@ -149,22 +187,17 @@ export function AuthForm({ mode = 'login' }: AuthFormProps) {
   };
 
   const handleUsernameValidation = async (username: string) => {
-    if (!username.trim()) {
-      return;
-    }
-
     try {
-      const exists = await checkUsernameExists(username.trim());
+      const exists = await checkUsernameExists(username);
       
       if (exists) {
-        toast.error("This username is already taken. Please choose another one.");
+        toast.error("Username is already taken. Please choose another one.");
         return false;
       }
-
       return true;
     } catch (error) {
-      console.error('Username validation error:', error);
-      toast.error("Failed to validate username. Please try again.");
+      console.error("Error validating username:", error);
+      toast.error("Error checking username availability. Please try again.");
       return false;
     }
   };
@@ -242,29 +275,124 @@ export function AuthForm({ mode = 'login' }: AuthFormProps) {
                   {...register("username")}
                   className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
+                <div>
+                  <label htmlFor="gender" className="block text-sm font-medium text-gray-700">
+                    Gender
+                  </label>
+                  <select
+                    {...register("gender")}
+                    className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                  >
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  {errors.gender && (
+                    <p className="mt-1 text-sm text-red-600">{errors.gender.message}</p>
+                  )}
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center">
+                    <input
+                      {...register("hasAmplivoAccount")}
+                      type="checkbox"
+                      id="hasAmplivoAccount"
+                      className="h-4 w-4 rounded border-gray-300 text-green-600 focus:ring-green-500"
+                    />
+                    <label htmlFor="hasAmplivoAccount" className="ml-2 block text-sm text-gray-700">
+                      I already have an Amplivo account
+                    </label>
+                  </div>
+
+                  {watch("hasAmplivoAccount") && (
+                    <div>
+                      <label htmlFor="amplivoUsername" className="block text-sm font-medium text-gray-700">
+                        Amplivo Username
+                      </label>
+                      <input
+                        {...register("amplivoUsername")}
+                        type="text"
+                        placeholder="Enter your Amplivo username"
+                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                      />
+                      {errors.amplivoUsername && (
+                        <p className="mt-1 text-sm text-red-600">{errors.amplivoUsername.message}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
               </>
             ) : null}
             
-            <input
-              type="email"
-              placeholder="Email Address"
-              {...register("email")}
-              className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-            <div className="relative">
+            {mode === 'login' ? (
               <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Password"
-                {...register("password")}
+                type="text"
+                placeholder="Email or Username"
+                {...register("emailOrUsername")}
                 className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-300"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
+            ) : (
+              <input
+                type="email"
+                placeholder="Email Address"
+                {...register("email")}
+                className="w-full px-4 py-2 bg-gray-700/80 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            )}
+            <div className="relative">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                Password
+              </label>
+              <input
+                {...register("password")}
+                type="password"
+                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+              />
+              {errors.password && (
+                <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+              )}
+              
+              {mode === 'login' && (
+                <div className="mt-2 text-right">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const emailOrUsername = watch('emailOrUsername');
+                      
+                      // Determine if input is email or username
+                      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailOrUsername);
+                      let email = emailOrUsername;
+
+                      if (!isEmail) {
+                        // If username, try to get associated email
+                        try {
+                          const userEmail = await getUserEmailByUsername(emailOrUsername);
+                          if (!userEmail) {
+                            toast.error("Please enter a valid email or username first");
+                            return;
+                          }
+                          email = userEmail;
+                        } catch (error) {
+                          console.error('Error finding user email:', error);
+                          toast.error("Error finding user email. Please try again.");
+                          return;
+                        }
+                      }
+
+                      try {
+                        await sendPasswordResetEmail(email);
+                        toast.success("Password reset email sent. Check your inbox.");
+                      } catch (error: any) {
+                        console.error('Password reset error:', error);
+                        toast.error(error.message || "Failed to send password reset email. Please try again.");
+                      }
+                    }}
+                    className="text-sm text-green-600 hover:text-green-500 hover:underline"
+                  >
+                    Forgot your password?
+                  </button>
+                </div>
+              )}
             </div>
 
             <button

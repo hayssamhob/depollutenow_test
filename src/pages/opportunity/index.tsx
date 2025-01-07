@@ -1236,18 +1236,8 @@ export default function OpportunityPage() {
               <div className="max-w-2xl mx-auto mt-8">
                 <div className="bg-white shadow-lg rounded-lg p-4">
                   <div className="space-y-2">
-                    <coingecko-coin-price-marquee-widget 
-                      coin-ids="csr" 
-                      currency="usd" 
-                      background-color="#ffffff" 
-                      locale="en">
-                    </coingecko-coin-price-marquee-widget>
-                    <coingecko-coin-price-chart-widget 
-                      coin-id="csr" 
-                      currency="usd" 
-                      height="200" 
-                      locale="en">
-                    </coingecko-coin-price-chart-widget>
+                    <script src="https://widgets.coingecko.com/gecko-coin-price-chart-widget.js"></script>
+<gecko-coin-price-chart-widget locale="en" outlined="true" coin-id="csr" initial-currency="eur" width="0"></gecko-coin-price-chart-widget>
                   </div>
                 </div>
                 <div className="mt-4 text-lg font-semibold text-red-600 text-center">

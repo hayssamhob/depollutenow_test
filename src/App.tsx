@@ -7,6 +7,7 @@ import HomePage from './pages/home';
 import { AuthForm } from './components/auth/auth-form';
 import OnboardingPage from './pages/onboarding';
 import ReferralPage from './pages/with/[username]';
+import UserProfilePage from './pages/@/[username]';
 import PNPPackagesPage from './pages/pnp/packages';
 import CSROriginalPage from './pages/csr-original';
 import YouTubePage from './pages/youtube';
@@ -27,6 +28,7 @@ import { BonusSidebar } from './components/layout/bonus-sidebar';
 import { VoiceFlowChat } from './components/voiceflow/chat-widget';
 import { Navbar } from './components/layout/navbar';
 import Footer from './components/layout/footer';
+import { UserProvider } from '@/lib/context/user-context';
 
 function NotFound() {
   return (
@@ -45,30 +47,35 @@ function NotFound() {
   );
 }
 
-// Auth Layout component to handle auth pages
 function AuthLayout() {
   return (
-    <div className="min-h-screen bg-background">
-      <Outlet />
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <Footer />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-background font-sans antialiased">
+    <UserProvider>
+      <Toaster position="top-right" />
       <Routes>
-        {/* Auth Routes */}
+        {/* Auth Layout Routes */}
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<AuthForm mode="login" />} />
           <Route path="/register" element={<AuthForm mode="register" />} />
         </Route>
 
-        {/* Main Routes */}
+        {/* Main Layout Routes */}
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/with/:username" element={<ReferralPage />} />
+          <Route path="/@:username" element={<UserProfilePage />} />
           <Route path="/pnp/packages" element={<PNPPackagesPage />} />
           <Route path="/csr-original" element={<CSROriginalPage />} />
           <Route path="/youtube" element={<YouTubePage />} />
@@ -78,20 +85,23 @@ export default function App() {
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/data-policy" element={<DataPolicy />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/newsletter" element={<Newsletter />} />
           <Route path="/opportunity" element={<OpportunityPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/community" element={<CommunityPage />} />
-          <Route path="/dashboard/*" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/landing-page-editor" element={<LandingPageEditor />} />
-          <Route path="*" element={<NotFound />} />
         </Route>
+
+        {/* 404 Route */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
-      <Toaster position="top-center" />
+      {/* Global Components */}
+      <BonusBanner />
       <BonusSidebar />
-      <VoiceFlowChat />
       <AdminToggle />
-    </div>
+      <Newsletter />
+      <VoiceFlowChat />
+    </UserProvider>
   );
 }

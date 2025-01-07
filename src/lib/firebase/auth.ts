@@ -1,33 +1,35 @@
 import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut as firebaseSignOut,
-  sendPasswordResetEmail,
-  updateProfile as firebaseUpdateProfile,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
-  sendEmailVerification,
-  setPersistence,
   browserLocalPersistence,
   browserSessionPersistence,
+  createUserWithEmailAndPassword,
+  signOut as firebaseSignOut,
+  updateProfile as firebaseUpdateProfile,
+  getRedirectResult,
+  GoogleAuthProvider,
   onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signInWithRedirect,
   User
 } from 'firebase/auth';
-import { 
-  doc, 
-  getDoc, 
-  setDoc, 
-  query, 
-  collection, 
-  where, 
+import {
+  collection,
+  doc,
+  getDoc,
   getDocs,
-  runTransaction 
+  limit,
+  query,
+  runTransaction,
+  setDoc,
+  where
 } from 'firebase/firestore';
-import { auth, db } from './config';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { useState, useEffect } from 'react';
+import { auth, db } from './config';
+import { ADMIN_USERNAMES } from '@/lib/types/user';
 
 interface ProfileData {
   username?: string;
@@ -147,45 +149,64 @@ export async function updateProfile(user: User, data: ProfileData): Promise<void
   }
 }
 
-export async function signUp(email: string, password: string, displayName: string) {
+export async function signUp(email: string, password: string, username: string) {
   try {
-    // Valider l'email
-    if (!email || !email.match(/^[^@]+@[^@]+\.[^@]+$/)) {
-      throw new Error('Invalid email format');
-    }
-
-    // Valider le displayName
-    if (!displayName || displayName.length > 50) {
-      throw new Error('Display name must be between 1 and 50 characters');
-    }
-
-    // Valider le mot de passe
+    // Validate password
     if (!validatePassword(password)) {
-      throw new Error(
-        'Password must contain at least 8 characters, including uppercase, lowercase, number and special character'
-      );
+      throw new Error('Password must be at least 8 characters long and contain uppercase, lowercase, number, and special character');
     }
 
-    // Créer l'utilisateur
+    // Check if username exists
+    const usernameQuery = query(
+      collection(db, 'users'),
+      where('username', '==', username),
+      limit(1)
+    );
+    const usernameSnapshot = await getDocs(usernameQuery);
+    if (!usernameSnapshot.empty) {
+      throw new Error('Username already exists');
+    }
+
+    // Create user account
     const { user } = await createUserWithEmailAndPassword(auth, email, password);
-    
-    if (displayName) {
-      await firebaseUpdateProfile(user, { displayName });
-    }
 
-    const timestamp = new Date();
-    await setDoc(doc(db, 'users', user.uid), {
-      email: user.email,
-      displayName,
-      createdAt: timestamp,
-      updatedAt: timestamp,
+    // Determine user role
+    const role = ADMIN_USERNAMES.includes(username) ? 'admin' : 'crossline';
+
+    // Set initial profile data
+    const userData = {
+      email,
+      username,
+      displayName: username,
+      role,
+      createdAt: new Date(),
+      updatedAt: new Date(),
       isOnboarded: false,
-      lastLoginAt: timestamp,
-      loginAttempts: 0
+      transactionRate: role === 'team' ? 0.8 : 1, // 20% discount for team members
+      notifications: {
+        email: true,
+        push: true
+      },
+      preferences: {
+        theme: 'system',
+        language: 'en'
+      }
+    };
+
+    // Create user document
+    await setDoc(doc(db, 'users', user.uid), userData);
+
+    // Update display name
+    await firebaseUpdateProfile(user, {
+      displayName: username
     });
 
+    // Send verification email
     await sendEmailVerification(user);
-    toast.success('Account created! Please check your email to verify your account.');
+
+    // Log the successful registration
+    console.log(`User registered successfully: ${username} (${role})`);
+    toast.success('Registration successful! Please verify your email.');
 
     return user;
   } catch (error: any) {
@@ -197,66 +218,45 @@ export async function signUp(email: string, password: string, displayName: strin
 
 export async function signIn(email: string, password: string, rememberMe: boolean = false) {
   try {
-    // Vérifier si l'utilisateur est bloqué
-    const userQuery = query(
-      collection(db, 'users'),
-      where('email', '==', email),
-      limit(1)
-    );
-    const userDocs = await getDocs(userQuery);
-    
-    if (!userDocs.empty) {
-      const userData = userDocs.docs[0].data();
-      const now = new Date();
-      const lastAttempt = userData.lastLoginAt?.toDate() || new Date(0);
-      const timeDiff = now.getTime() - lastAttempt.getTime();
-      
-      // Si plus de 5 tentatives en moins de 15 minutes, bloquer
-      if (userData.loginAttempts >= 5 && timeDiff < 15 * 60 * 1000) {
-        const waitMinutes = Math.ceil((15 * 60 * 1000 - timeDiff) / 60000);
-        throw new Error(`Too many login attempts. Please try again in ${waitMinutes} minutes`);
-      }
-    }
-
+    // Set persistence first
     await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+    
+    // Attempt to sign in
     const { user } = await signInWithEmailAndPassword(auth, email, password);
     
+    // Check email verification
     if (!user.emailVerified) {
       await sendEmailVerification(user);
       await firebaseSignOut(auth);
       throw new Error('Please verify your email before signing in. A new verification email has been sent.');
     }
 
-    // Réinitialiser les tentatives de connexion
-    const userRef = doc(db, 'users', user.uid);
-    await setDoc(userRef, {
-      lastLoginAt: new Date(),
-      loginAttempts: 0
-    }, { merge: true });
+    // After successful authentication, update the user's login data
+    try {
+      const userRef = doc(db, 'users', user.uid);
+      await setDoc(userRef, {
+        lastLoginAt: new Date(),
+        loginAttempts: 0
+      }, { merge: true });
+    } catch (updateError) {
+      // Don't fail the login if we can't update the login attempts
+      console.warn('Failed to update login attempts:', updateError);
+    }
 
     toast.success('Signed in successfully');
     return user;
   } catch (error: any) {
-    // Incrémenter le compteur de tentatives
-    if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
-      const userQuery = query(
-        collection(db, 'users'),
-        where('email', '==', email),
-        limit(1)
-      );
-      const userDocs = await getDocs(userQuery);
-      
-      if (!userDocs.empty) {
-        const userRef = doc(db, 'users', userDocs.docs[0].id);
-        await setDoc(userRef, {
-          lastLoginAt: new Date(),
-          loginAttempts: (userDocs.docs[0].data().loginAttempts || 0) + 1
-        }, { merge: true });
-      }
-    }
-
     console.error('Login error:', error);
-    toast.error(error.message);
+    
+    // Provide user-friendly error messages
+    let errorMessage = 'Failed to sign in. Please try again.';
+    if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+      errorMessage = 'Invalid email or password';
+    } else if (error.code === 'auth/too-many-requests') {
+      errorMessage = 'Too many login attempts. Please try again later.';
+    }
+    
+    toast.error(errorMessage);
     throw error;
   }
 }
@@ -345,4 +345,44 @@ export function useAuth() {
   }, []);
 
   return { user, loading };
+}
+
+export async function sendPasswordResetEmail(email: string): Promise<void> {
+  try {
+    // Check if email is valid
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error('Invalid email address');
+    }
+
+    // Check if user exists in Firestore before sending reset email
+    const userQuery = query(
+      collection(db, 'users'), 
+      where('email', '==', email)
+    );
+    const userSnapshot = await getDocs(userQuery);
+
+    if (userSnapshot.empty) {
+      throw new Error('No account found with this email');
+    }
+
+    // Send password reset email
+    await sendPasswordResetEmail(auth, email, {
+      url: `${window.location.origin}/login`, // Return to login after reset
+      handleCodeInApp: false,
+    });
+
+    // Log the password reset attempt
+    console.log(`Password reset email sent to ${email}`);
+  } catch (error: any) {
+    console.error('Password reset error:', error);
+    
+    // Translate Firebase error messages
+    const errorMessage = error.code ? 
+      (error.code === 'auth/user-not-found' 
+        ? 'No account found with this email' 
+        : 'Failed to send password reset email. Please try again.') 
+      : error.message;
+
+    throw new Error(errorMessage);
+  }
 }

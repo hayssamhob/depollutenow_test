@@ -1,0 +1,36 @@
+{
+  "title": "Home",
+  "slug": "home",
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "title": "Let's Depollute",
+      "content": "Our Minds.\nOur Bodies.\nOur Planet.\nNOW!",
+      "metadata": {
+        "backgroundImage": "/images/hero-bg.jpg",
+        "overlayColor": "rgba(0,0,0,0.5)",
+        "textAlignment": "center"
+      }
+    },
+    {
+      "id": "problem",
+      "type": "text",
+      "title": "The Problem",
+      "content": "## Environmental Crisis\nWe are facing unprecedented environmental challenges...",
+      "metadata": {
+        "fontSize": "lg",
+        "textAlignment": "left"
+      }
+    },
+    {
+      "id": "stats",
+      "type": "stats",
+      "title": "Impact Statistics",
+      "metadata": {
+        "columns": 4,
+        "showIcons": true
+      }
+    }
+  ]
+}

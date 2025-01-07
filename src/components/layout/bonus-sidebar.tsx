@@ -1,9 +1,6 @@
-import { useEffect, useState, useRef } from 'react';
+import { XMarkIcon } from '@heroicons/react/24/solid';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { XMarkIcon, ClockIcon } from '@heroicons/react/24/solid';
-import Lottie from 'lottie-react';
-import countdownAnimation from './countdown-animation';
-import { BonusTooltip } from '@/components/shared/bonus-tooltip';
 
 export function BonusSidebar() {
   const [isVisible, setIsVisible] = useState(true);
@@ -73,9 +70,9 @@ export function BonusSidebar() {
              }}>
           <div className="p-3">
             <div className="text-center space-y-0">
-              <p className="text-sm font-bold text-gray-900">CSR Plastic</p>
-              <p className="text-sm font-bold text-gray-900">Credits</p>
-              <p className="text-sm font-medium text-gray-900">are</p>
+              <p className="text-xl font-bold text-gray-900">CSR Plastic</p>
+              <p className="text-lg font-bold text-gray-900">Credits</p>
+              <p className="text-m font-medium text-gray-900">are</p>
               <div className="flex flex-col -space-y-1">
                 <p className="text-3xl font-black bg-gradient-to-r from-green-500 via-green-400 to-green-600 text-transparent bg-clip-text tracking-wide">GREEN</p>
                 <div className="relative">

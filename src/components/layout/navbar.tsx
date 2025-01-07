@@ -1,12 +1,17 @@
+import { useUser } from '@/lib/context/user-context';
 import { Home } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
 import { signOut } from '../../lib/firebase/auth';
+import { MenuItem } from '../../types/navigation';
 import { useAuth } from '../auth/auth-provider';
 import { DropdownMenu } from '../navigation/dropdown-menu';
-import { MenuItem } from '../types/navigation';
 import { Button } from '../ui/button';
+import { UserDashboard } from '../user/user-dashboard';
+import { UserDropdown } from '../user/user-dropdown';
+import { useCMS } from '@/contexts/cms-context';
+import { Switch } from '../ui/switch';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,15 +19,17 @@ export const Navbar = () => {
   const location = useLocation();
   const isAuthPage = location.pathname.includes('/auth/');
   const { user } = useAuth();
+  const { user: currentUser, loading } = useUser();
+  const { isEditMode, toggleEditMode, canEdit } = useCMS();
 
   const navigation: MenuItem[] = [
     { 
       name: 'The Problem', 
       href: '/',
       subItems: [
-        { name: 'Global Impact', href: '/#global-impact', sectionId: 'global-impact' },
-        { name: 'Ocean Crisis', href: '/#ocean-crisis', sectionId: 'ocean-crisis' },
-        { name: 'Economic Effects', href: '/#economic-effects', sectionId: 'economic-effects' }
+        { name: 'Big Numbers', href: '/#numbers-matter', sectionId: 'numbers-matter' },
+        { name: 'Un Plastic Treaty', href: '/#un-treaty', sectionId: 'un-treaty' },
+        { name: 'Act Now!', href: '/#act-now', sectionId: 'act-now' }
       ]
     },
     { 
@@ -37,11 +44,6 @@ export const Navbar = () => {
     { 
       name: 'The Original CSR Token', 
       href: '/csr-original',
-      subItems: [
-        { name: 'Token Economics', href: '/csr-original#economics', sectionId: 'economics' },
-        { name: 'Use Cases', href: '/csr-original#use-cases', sectionId: 'use-cases' },
-        { name: 'Roadmap', href: '/csr-original#roadmap', sectionId: 'roadmap' }
-      ]
     },
     { 
       name: 'Go Plastic Neutral!', 
@@ -246,28 +248,36 @@ export const Navbar = () => {
             </div>
 
             {/* Auth Buttons or User Menu */}
-            {user ? (
-              <div className="flex items-center space-x-4">
-                <Button
-                  onClick={handleLogout}
-                  variant="ghost"
-                  className="text-gray-600 hover:text-green-600"
-                >
-                  Sign Out
-                </Button>
-              </div>
-            ) : (
-              <div className="flex items-center space-x-4">
-                <Link to="/login">
-                  <Button variant="ghost" className="text-gray-600 hover:text-green-600">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link to="/register">
-                  <Button className="bg-green-600 hover:bg-green-700 text-white">
-                    Get Started
-                  </Button>
-                </Link>
+            <div className="flex items-center gap-4">
+              {loading ? (
+                <div className="w-10 h-10 rounded-full bg-gray-200 animate-pulse" />
+              ) : user ? (
+                <UserDropdown />
+              ) : (
+                <div className="flex items-center space-x-4">
+                  <Link to="/auth/login">
+                    <Button variant="ghost" className="text-gray-600 hover:text-green-600">
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link to="/auth/register">
+                    <Button className="bg-green-600 hover:bg-green-700 text-white">
+                      Get Started
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </div>
+            {canEdit && (
+              <div className="flex items-center gap-2 ml-4">
+                <Switch
+                  checked={isEditMode}
+                  onCheckedChange={toggleEditMode}
+                  className="data-[state=checked]:bg-green-500"
+                />
+                <span className="text-sm font-medium text-gray-600">
+                  {isEditMode ? 'Edit Mode' : 'View Mode'}
+                </span>
               </div>
             )}
           </>

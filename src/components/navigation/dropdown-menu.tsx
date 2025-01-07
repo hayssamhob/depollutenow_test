@@ -14,8 +14,8 @@ export const DropdownMenu = ({ item, isActive }: DropdownMenuProps) => {
   const closeTimeoutRef = useRef<NodeJS.Timeout>();
   const location = useLocation();
   const isTouchDevice = 'ontouchstart' in window;
-  const CLOSE_DELAY = 150; // ms delay before closing
-  const TOLERANCE = 1; // pixels of tolerance around the menu area
+  const CLOSE_DELAY = 200; // Increased delay for better tolerance
+  const TOLERANCE = 20; // Increased tolerance for diagonal movements
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -43,8 +43,10 @@ export const DropdownMenu = ({ item, isActive }: DropdownMenuProps) => {
   };
 
   const isInVerticalArea = (mouseX: number, mouseY: number, rect: DOMRect) => {
-    return mouseX >= rect.left - TOLERANCE &&
-           mouseX <= rect.right + TOLERANCE &&
+    // Add extra padding to the left and right for diagonal movements
+    const horizontalPadding = TOLERANCE * 2;
+    return mouseX >= rect.left - horizontalPadding &&
+           mouseX <= rect.right + horizontalPadding &&
            mouseY >= rect.top - TOLERANCE &&
            mouseY <= rect.bottom + TOLERANCE;
   };
@@ -65,11 +67,8 @@ export const DropdownMenu = ({ item, isActive }: DropdownMenuProps) => {
           // Set new timeout for closing
           closeTimeoutRef.current = setTimeout(() => {
             // Double check position before closing
-            const currentMouseX = mouseX;
-            const currentMouseY = mouseY;
             const currentRect = menuRef.current?.getBoundingClientRect();
-            
-            if (currentRect && !isInVerticalArea(currentMouseX, currentMouseY, currentRect)) {
+            if (currentRect && !isInVerticalArea(e.clientX, e.clientY, currentRect)) {
               setIsOpen(false);
             }
           }, CLOSE_DELAY);

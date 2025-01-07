@@ -26,3 +26,29 @@
   FIREBASE_PROJECT_ID = "depollute-now"
   FIREBASE_CLIENT_EMAIL = "firebase-adminsdk-xxxxxx@depollute-now.iam.gserviceaccount.com"
   FIREBASE_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\nVotre clé privée ici\n-----END PRIVATE KEY-----"
+
+[visual]
+  # Enable Visual Editor
+  enable = true
+  
+  # Configure content sources
+  [[visual.content]]
+    name = "Pages"
+    path = "src/content/pages"
+    format = "md"
+    
+  [[visual.content]]
+    name = "Sections"
+    path = "src/content/sections"
+    format = "json"
+
+  # Configure Git-based content management
+  [visual.git]
+    enable = true
+    branch = "main"
+    commit_message = "Update content via Visual Editor"
+    
+  # Configure user roles and permissions
+  [visual.permissions]
+    roles = ["admin", "editor"]
+    default_role = "editor"
