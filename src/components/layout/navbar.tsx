@@ -49,7 +49,13 @@ export function Navbar() {
                 to="/plan/packages"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
-                Packages
+                Plans
+              </Link>
+              <Link
+                to="/agenda"
+                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
+              >
+                Events
               </Link>
             
             </div>
@@ -172,6 +178,12 @@ export function Navbar() {
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               Resources
+            </Link>
+            <Link
+              to="/agenda"
+              className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
+            >
+              Events
             </Link>
           </div>
           <div className="pt-4 pb-3 border-t border-gray-200">
