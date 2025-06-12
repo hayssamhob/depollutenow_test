@@ -1,13 +1,6 @@
-import { NextSeo } from 'next-seo';
-
 const AgendaPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
-      <NextSeo 
-        title="Upcoming Events | Depollute Now"
-        description="Join our upcoming events and workshops to learn more about environmental protection and sustainability."
-      />
-      
       <h1 className="text-3xl font-bold mb-8 text-center">Upcoming Events</h1>
       
       <div className="flex justify-center">
