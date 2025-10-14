@@ -1,12 +1,12 @@
 [build]
   command = "npm run build"
   publish = "dist"
-  environment = { NODE_VERSION = "18" }
+  environment = { NODE_VERSION = "22.12" }
 
 # Enable Netlify Identity and Git Gateway
 [build.environment]
   # Enable Netlify Identity
-  NODE_VERSION = "18"
+  NODE_VERSION = "22.12"
   
   # Firebase Environment Variables
   VITE_FIREBASE_API_KEY = "AIzaSyDLPuSxXJgq2dc4XoUFlHgHnUO_2_I85vc"
@@ -31,13 +31,13 @@
 
 # Enable Identity and Git Gateway
 [context.production.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22.12"
 
 [context.deploy-preview.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22.12"
 
 [context.branch-deploy.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22.12"
 
 # Enable the Netlify CMS proxy for local development
 [[proxy]]
