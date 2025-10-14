@@ -1,7 +1,6 @@
 [build]
   command = "npm run build"
   publish = "dist"
-  environment = { NODE_VERSION = "22.12" }
 
 # Enable Netlify Identity and Git Gateway
 [build.environment]
@@ -45,15 +44,4 @@
   to = "http://localhost:9000"
   status = 200
 
-# Enable Identity and Git Gateway
-[[plugins]]
-  package = "@netlify/plugin-lighthouse"
-
-[[plugins]]
-  package = "@netlify/plugin-sitemap"
-  
-  [plugins.inputs]
-    # The URL of your site
-    site_url = "https://your-site.netlify.app"
-    # The file to output the sitemap to
-    output = "/sitemap.xml"
+# Netlify plugins disabled for static deploy from prebuilt dist
