@@ -109,7 +109,7 @@ export function CrisisStats() {
   ];
 
   return (
-    <section className="relative py-24 overflow-hidden">
+    <section id="crisis-section" className="relative py-24 overflow-hidden scroll-mt-20">
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1483478550801-ceba5fe50e8e?auto=format&fit=crop&q=80"
