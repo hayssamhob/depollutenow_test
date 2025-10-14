@@ -48,23 +48,12 @@ export function Navbar() {
                 {t('nav.about')}
               </Link>
               <Link
-                to="/investment/packages"
+                to="/plan/packages"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
                 {t('nav.packages')}
               </Link>
-              <Link
-                to="/community"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
-              >
-                {t('nav.community')}
-              </Link>
-              <Link
-                to="/resources"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
-              >
-                {t('nav.resources')}
-              </Link>
+            
             </div>
           </div>
 
@@ -169,7 +158,7 @@ export function Navbar() {
               {t('nav.about')}
             </Link>
             <Link
-              to="/investment/packages"
+              to="/plan/packages"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               {t('nav.packages')}
