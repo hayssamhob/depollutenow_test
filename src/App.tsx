@@ -14,6 +14,7 @@ import { ResourcesPage } from '@/pages/resources';
 import { CheckoutPage } from '@/pages/payment/checkout';
 import { PaymentSuccessPage } from '@/pages/payment/success';
 import { FloatingLanguageSwitcher } from '@/components/floating-language-switcher';
+import { RequireAuth } from '@/components/auth/require-auth';
 
 export default function App() {
   return (
