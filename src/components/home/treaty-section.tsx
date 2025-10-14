@@ -41,13 +41,15 @@ export function TreatySection() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             className={"prose max-w-none " + (isRTL ? "text-right" : "")}
           >
             <h3 className="text-2xl font-bold mt-8 mb-4">
               {t("treaty.objectives.title")}
             </h3>
-            <ul className={"space-y-2 " + (isRTL ? "text-right" : "")}>
+            <p className="text-green-700 mb-4">
+              {t("treaty.objectives.imminent.paragraphs")}
+            </p>
+            <ul className={"space-y-2 " + (isRTL ? "flex-row-reverse" : "")}>
               {(t("treaty.objectives.list", { returnObjects: true }) as string[]).map((objective, index) => (
                 <li
                   key={index}
