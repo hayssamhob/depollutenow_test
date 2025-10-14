@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 
 export function TreatySection() {
-  const { t, i18n } = useTranslation();
+  // Use the 'treaty' namespace so keys resolve from that bundle (Sanity-backed)
+  const { t, i18n } = useTranslation('treaty');
   const isRTL = i18n.dir() === "rtl";
 
   return (
@@ -24,7 +25,7 @@ export function TreatySection() {
             viewport={{ once: true }}
             className="text-4xl font-bold text-gray-900 mb-4"
           >
-            {t("treaty.title")}
+            {t("title")}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -33,7 +34,7 @@ export function TreatySection() {
             transition={{ delay: 0.2 }}
             className="text-xl text-gray-600 max-w-3xl mx-auto"
           >
-            {t("treaty.subtitle")}
+            {t("subtitle")}
           </motion.p>
         </div>
 
@@ -44,34 +45,56 @@ export function TreatySection() {
             className={"prose max-w-none " + (isRTL ? "text-right" : "")}
           >
             <h3 className="text-2xl font-bold mt-8 mb-4">
-              {t("treaty.objectives.title")}
+              {t("objectives.title")}
             </h3>
             <p className="text-green-700 mb-4">
-              {t("treaty.objectives.imminent.paragraphs")}
+              {t("objectives.imminent.paragraphs")}
             </p>
             <ul className={"space-y-2 " + (isRTL ? "flex-row-reverse" : "")}>
-              {(t("treaty.objectives.list", { returnObjects: true }) as string[]).map((objective, index) => (
-                <li
-                  key={index}
-                  className={"flex items-start gap-3 " + (isRTL ? "flex-row-reverse" : "")}
-                >
-                  <span className="inline-block w-6 h-6 bg-green-500 rounded-full text-white text-center leading-6 flex-shrink-0">
-                    {index + 1}
-                  </span>
-                  {objective}
-                </li>
-              ))}
+              {(() => {
+                const objectives = t("objectives.list", {
+                  returnObjects: true,
+                  defaultValue: [
+                    "Establish global, legally binding rules across the plastic life cycle",
+                    "Decide whether to include caps/limits on primary plastic production",
+                    "Address chemicals of concern and toxic additives in plastics",
+                    "Secure finance, technology and capacity building for implementation",
+                    "Agree decision-making rules and enforcement mechanisms"
+                  ]
+                });
+                
+                if (!Array.isArray(objectives)) {
+                  console.error('Expected treaty.objectives.list to be an array, got:', objectives);
+                  return null;
+                }
+                
+                return objectives.map((objective: any, index: number) => (
+                  <li
+                    key={index}
+                    className={"flex items-start gap-3 " + (isRTL ? "flex-row-reverse" : "")}
+                  >
+                    <span className="inline-block w-6 h-6 bg-green-500 rounded-full text-white text-center leading-6 flex-shrink-0">
+                      {index + 1}
+                    </span>
+                    {typeof objective === 'string' ? objective : JSON.stringify(objective)}
+                  </li>
+                ));
+              })()}
             </ul>
             
             <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-100">
               <h3 className="text-xl font-bold text-green-800 mb-4">
-                {t("treaty.objectives.imminent.title")}
+                {t("objectives.imminent.title", { defaultValue: "Inevitable Global Mandate" })}
               </h3>
               <div className="text-green-700 mb-4 whitespace-pre-line">
-                {t("treaty.objectives.imminent.paragraphs")}
+                {t("objectives.imminent.paragraphs", {
+                  defaultValue: "The international community is rapidly moving towards a legally-binding United Nations agreement on plastic waste management.\n\nWith 185+ countries participating in negotiations, it's not a matter of if, but when this treaty will come into force."
+                })}
               </div>
               <p className="font-medium text-green-800">
-                {t("treaty.objectives.imminent.callToAction")}
+                {t("objectives.imminent.callToAction", {
+                  defaultValue: "Join us in being part of the solution before it becomes mandatory."
+                })}
               </p>
             </div>
           </motion.div>
@@ -84,7 +107,7 @@ export function TreatySection() {
           >
             <div className="bg-white p-6 rounded-lg shadow-lg">
               <h3 className="text-xl font-bold mb-4">
-                {t("treaty.sources.title")}
+                {t("sources.title")}
               </h3>
               <div className="space-y-4">
                 <a
@@ -101,10 +124,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        "The Problematic Promises on Plastic" — Corporate Accountability
+                        {t('sources.links.corporateAccountability.title')}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        PDF report on plastic pollution and corporate responsibility
+                        {t('sources.links.corporateAccountability.description')}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -124,10 +147,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        "20 companies responsible for most single-use plastic waste" — SEI / Minderoo / Plastic Waste Makers Index
+                        {t('sources.links.seiMinderoo.title')}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        Research on corporate contributions to plastic waste
+                        {t('sources.links.seiMinderoo.description')}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -147,10 +170,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        "2024 Plastic Promises Scorecard" — As You Sow
+                        {t('sources.links.asYouSow.title')}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        Assessment of corporate plastic reduction commitments
+                        {t('sources.links.asYouSow.description')}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -170,10 +193,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        "Civil Society & Rights-Holders Coalition for a Plastics Treaty"
+                        {t('sources.links.civilSocietyCoalition.title')}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        Coalition advocating for an ambitious global plastics treaty
+                        {t('sources.links.civilSocietyCoalition.description')}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -193,10 +216,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        "Global Plastics Treaty | WWF"
+                        {t('sources.links.wwf.title')}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        WWF's synopsis and advocacy page for the Global Plastics Treaty
+                        {t('sources.links.wwf.description')}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -214,10 +237,10 @@ export function TreatySection() {
           className="relative max-w-3xl mx-auto text-center"
         >
           <p className="text-xl italic text-gray-900 mb-4">
-            {t("treaty.quote.text")}
+            {t("quote.text")}
           </p>
           <cite className="block text-gray-600">
-            {t("treaty.quote.author")}
+            {t("quote.author")}
           </cite>
         </motion.blockquote>
       </div>

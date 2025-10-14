@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, BadgeCheck, HandCoins, HeartHandshake, TrendingUp, Bitcoin, Sprout } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function WeAreSolutionSection() {
+  const { t } = useTranslation('manifesto');
   return (
     <section id="manifesto" className="relative py-12 bg-white">
       <div className="absolute inset-0 pointer-events-none">
@@ -28,26 +30,27 @@ export function WeAreSolutionSection() {
           </div>
 
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900">
-            The Depollute Now Manifesto
+            {t('title')}
           </h2>
 
           <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-            While governments are still debating the UN Global Plastic Treaty,
-            We{" "}
+            {t('intro.part1')}
+            {" "}
             <b className="text-gray-800">
-              — Citizens, Entrepreneurs, Families, and Changemakers —
+              {t('intro.citizensTitle')}
             </b>{" "}
-            have decided not to wait.
+            {t('intro.part2')}
           </p>
 
           <p className="mt-6 text-xl md:text-2xl text-gray-800 max-w-3xl mx-auto">
-            No, we don't need to wait for Nations to agree to start cleaning up
-            our
-            <span className="text-red-500 font-bold"> Planet.</span> We can take
-            it on Ourselves{" "}
-            <span className="text-emerald-600 font-bold">NOW</span> while we
-            generate real <span className="text-sky-600 font-bold">Wealth</span>
-            .
+            {t('callToAction.part1')}
+            {" "}
+            <span className="text-red-500 font-bold">{t('callToAction.planet')}</span>
+            {" "}{t('callToAction.part2')}{" "}
+            <span className="text-emerald-600 font-bold">{t('callToAction.now')}</span>
+            {" "}{t('callToAction.part3')}{" "}
+            <span className="text-sky-600 font-bold">{t('callToAction.wealth')}</span>
+            {t('callToAction.end')}
           </p>
         </motion.div>
         {/* Video Section - Only Civil Society Content (full-bleed) */}
@@ -144,12 +147,12 @@ export function WeAreSolutionSection() {
                       justifyContent: "center",
                     }}
                   >
-                    We Can Be the Change the World Needs —{" "}
+                    {t('video.heading')}{" "}
                     <span
                       className="text-black/30"
                       style={{ fontSize: "1.3em" }}
                     >
-                      Now!
+                      {t('video.now')}
                     </span>
                   </div>
                 </div>
@@ -176,7 +179,7 @@ export function WeAreSolutionSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
               >
-                We can
+                {t('video.mainHeadline.we')}
               </motion.span>
               <motion.span
                 className="block text-7xl mt-4 text-yellow-400 glow-yellow"
@@ -188,7 +191,7 @@ export function WeAreSolutionSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
               >
-                cash out
+                {t('video.mainHeadline.cash')}
               </motion.span>
               <motion.span
                 className="block text-8xl mt-2 text-blue-400 glow-blue"
@@ -200,7 +203,7 @@ export function WeAreSolutionSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.5, duration: 0.5 }}
               >
-                on trash
+                {t('video.mainHeadline.trash')}
               </motion.span>
               <motion.span
                 className="block mt-4 now-text leading-none tracking-tight whitespace-nowrap text-[clamp(5rem,10vw,11rem)] md:text-[clamp(7rem,12vw,13rem)] text-yellow-400 glow-yellow"
@@ -212,7 +215,7 @@ export function WeAreSolutionSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8, duration: 0.8, type: "spring" }}
               >
-                NOW!
+                {t('video.mainHeadline.now')}
               </motion.span>
             </motion.h1>
           </div>
@@ -224,8 +227,7 @@ export function WeAreSolutionSection() {
         {/* Join Us Section */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-5xl mx-auto px-4">
           <p className="text-2xl md:text-3xl text-black/70 text-center md:text-left flex-1">
-            Join us in creating real change through collective action and
-            innovation.
+            {t('joinSection.text')}
           </p>
           <div className="flex-shrink-0">
             <a href="#presentation">
@@ -233,7 +235,7 @@ export function WeAreSolutionSection() {
                 size="lg"
                 className="min-w-[200px] bg-green-600 hover:bg-green-700 text-white transition-colors"
               >
-                Join the Movement
+                {t('joinSection.button')}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
@@ -259,15 +261,10 @@ export function WeAreSolutionSection() {
               />
             </div>
             <h3 className="text-2xl md:text-3xl font-bold text-gray-900 text-center">
-              Civil Society Can Act — Now!
+              {t('civilSociety.title')}
             </h3>
             <p className="mt-4 text-gray-700 leading-relaxed">
-              At Depollute Now!, we believe <b>civil society has the power to act
-              NOW.</b> Through our transparent, measurable, and profitable model,
-              we’ve turned <b>plastic waste removal into an opportunity</b> that
-              empowers everyone to not only <b>be part of the Solution</b> but to also
-              <b>build real transgenerational Wealth</b> - all starting today with
-              waste.
+              {t('civilSociety.intro.part1')} <b>{t('civilSociety.intro.highlight1')}</b> {t('civilSociety.intro.part2')} <b>{t('civilSociety.intro.highlight2')}</b> {t('civilSociety.intro.part3')} <b>{t('civilSociety.intro.highlight3')}</b> {t('civilSociety.intro.part4')} <b>{t('civilSociety.intro.highlight4')}</b> {t('civilSociety.intro.part5')}
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="rounded-2xl border border-emerald-200/60 bg-emerald-50 p-6 text-center">
@@ -277,9 +274,7 @@ export function WeAreSolutionSection() {
                   </div>
                 </div>
                 <p className="text-emerald-700 font-medium">
-                  Each action, each Plastic Neutrality Package (PNP)
-                  purchased, directly funds real plastic waste removal from
-                  the environment.
+                  {t('civilSociety.features.funding')}
                 </p>
               </div>
               <div className="rounded-2xl border border-sky-200/60 bg-sky-50 p-6 text-center">
@@ -289,9 +284,7 @@ export function WeAreSolutionSection() {
                   </div>
                 </div>
                 <p className="text-sky-700 font-medium">
-                  Generates original CSR credits that prove impact — recorded
-                  on the Ethereum blockchain for full transparency, security,
-                  and accountability.
+                  {t('civilSociety.features.blockchain')}
                 </p>
               </div>
               <div className="rounded-2xl border border-amber-200/60 bg-amber-50 p-6 text-center">
@@ -301,7 +294,7 @@ export function WeAreSolutionSection() {
                   </div>
                 </div>
                 <p className="text-amber-700 font-medium">
-                  This is not charity. It's shared Responsibility.
+                  {t('civilSociety.features.responsibility')}
                 </p>
               </div>
               <div className="rounded-2xl border border-indigo-200/60 bg-indigo-50 p-6 text-center">
@@ -311,8 +304,7 @@ export function WeAreSolutionSection() {
                   </div>
                 </div>
                 <p className="text-indigo-700 font-medium">
-                  And most importantly, it's shared Prosperity for all of
-                  Humanity.
+                  {t('civilSociety.features.prosperity')}
                 </p>
               </div>
             </div>
@@ -336,7 +328,7 @@ export function WeAreSolutionSection() {
               </div>
             </div>
             <h4 className="text-xl font-semibold text-white/90 text-center">
-              We're building a world where:
+              {t('vision.title')}
             </h4>
             <ul className="mt-4 space-y-4">
               <li className="flex items-start gap-3">
@@ -344,7 +336,7 @@ export function WeAreSolutionSection() {
                   1
                 </span>
                 <span className="text-white/90">
-                  The concept of “trash” becomes obsolete.
+                  {t('vision.points.0')}
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -352,8 +344,7 @@ export function WeAreSolutionSection() {
                   2
                 </span>
                 <span className="text-white/90">
-                  Companies are held accountable through Corporate Societal
-                  Responsibility (CSR).
+                  {t('vision.points.1')}
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -361,18 +352,16 @@ export function WeAreSolutionSection() {
                   3
                 </span>
                 <span className="text-white/90">
-                  Every person can benefit by being part of the Solution.
+                  {t('vision.points.2')}
                 </span>
               </li>
             </ul>
             <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5 text-white/90">
               <p>
-                We are no longer waiting for governments to act. We are
-                organizing, innovating, and acting — Together — through
-                Heart-centered Business.
+                {t('vision.action.text')}
               </p>
               <p className="mt-3 text-emerald-300 font-semibold text-center">
-                💚 We ARE the Solution.
+                {t('vision.action.tagline')}
               </p>
             </div>
           </motion.div>

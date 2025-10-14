@@ -1,0 +1,25 @@
+backend:
+  name: git-gateway
+  branch: main  # or your default branch
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: "translations"
+    label: "Translations"
+    folder: "public/locales"
+    create: true
+    slug: "{{fields.language}}/{{fields.namespace}}"
+    fields:
+      - { label: "Language", name: "language", widget: "select", options: ["en", "fr"] }
+      - { label: "Namespace", name: "namespace", widget: "select", options: ["common", "home", "about"] }
+      - { label: "Content", name: "body", widget: "object", fields: [] }
+
+    # This creates a JSON file with the translation data
+    format: "json"
+    extension: "json"
+    # The file name will be based on the language and namespace
+    # e.g., en/common.json, fr/common.json
+    identifier_field: "language"
+    summary: "{{fields.language}}/{{fields.namespace}}"

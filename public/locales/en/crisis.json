@@ -1,0 +1,71 @@
+{
+  "big": "BIG",
+  "description": "Every minute, the equivalent of one garbage truck of plastic is dumped into our oceans. The time for action is NOW.",
+  "is": "is",
+  "numbersTitle": "The Numbers that Matter",
+  "source": "Source",
+  "stats": {
+    "annual": {
+      "label": "Plastic bags used annually",
+      "value": "500B"
+    },
+    "bags": {
+      "label": "Average use time of plastic bags",
+      "value": "5min"
+    },
+    "fish": {
+      "label": "Year plastic will outweigh fish",
+      "value": "2050"
+    },
+    "marine": {
+      "label": "Marine mammals affected by plastic yearly",
+      "value": "100K+"
+    },
+    "microplastics": {
+      "label": "More microplastics than stars in galaxy",
+      "value": "500x"
+    },
+    "oceans": {
+      "label": "Tons entering oceans annually",
+      "value": "14M"
+    },
+    "production": {
+      "label": "Tons of plastic produced annually",
+      "value": "500M+"
+    },
+    "recycling": {
+      "label": "Plastic never recycled",
+      "value": "91%"
+    },
+    "temperature": {
+      "label": "Temperature rise from plastic production by 2050",
+      "value": "1.5°C"
+    }
+  },
+  "title": "The Global Plastic Crisis",
+  "oceanPollution": "Ocean pollution",
+  "inlineflexItemscenterJustifycenterW12H12Roundedful": "inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-600/20 text-green-500 mb-4",
+  "text3xlFontboldTextwhiteMb2": "text-3xl font-bold text-white mb-2",
+  "textsmTextgray300Mb2": "text-sm text-gray-300 mb-2",
+  "textxsTextgray400HovertextwhiteTransitioncolors": "text-xs text-gray-400 hover:text-white transition-colors",
+  "statsproductionvalue": "stats.production.value",
+  "statsproductionlabel": "stats.production.label",
+  "statsrecyclingvalue": "stats.recycling.value",
+  "statsrecyclinglabel": "stats.recycling.label",
+  "statsmicroplasticsvalue": "stats.microplastics.value",
+  "statsmicroplasticslabel": "stats.microplastics.label",
+  "statstemperaturevalue": "stats.temperature.value",
+  "statstemperaturelabel": "stats.temperature.label",
+  "relativePy24OverflowhiddenScrollmt20": "relative py-24 overflow-hidden scroll-mt-20",
+  "absoluteInset0Z0": "absolute inset-0 z-0",
+  "wfullHfullObjectcover": "w-full h-full object-cover",
+  "absoluteInset0Bgblack75Backdropblursm": "absolute inset-0 bg-black/75 backdrop-blur-sm",
+  "relativeZ10Maxw7xlMxautoPx4Smpx6Lgpx8": "relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+  "text3xlMdtext4xlFontboldTextwhiteMb2": "text-3xl md:text-4xl font-bold text-white mb-2",
+  "text2xlMdtext3xlTextwhite60Mb4": "text-2xl md:text-3xl text-white/60 -mb-4",
+  "fontblackText8remMdtext12remLeadingnoneTrackingtig": "font-black text-[8rem] md:text-[12rem] leading-none tracking-tighter text-white opacity-10",
+  "textgray300Maxw2xlMxautoMb8": "text-gray-300 max-w-2xl mx-auto mb-8",
+  "bgblack60BackdropblursmRounded2xlP8Mdp12": "bg-black/60 backdrop-blur-sm rounded-2xl p-8 md:p-12",
+  "text2xlFontboldTextwhiteMb12Textcenter": "text-2xl font-bold text-white mb-12 text-center",
+  "gridGridcols2Mdgridcols3Gap8Mdgap12": "grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12"
+}

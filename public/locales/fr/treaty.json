@@ -1,0 +1,49 @@
+{
+  "title": "Traité Mondial sur les Plastiques – Négociations en cours",
+  "subtitle": "Un instrument juridiquement contraignant sur la pollution plastique (Résolution PNUE 5/14)",
+  "description": "Depuis 2022, les pays négocient un traité de l'ONU pour couvrir l'ensemble du cycle de vie des plastiques — de l'extraction et de la production à la conception, l'utilisation, la gestion des déchets et la pollution (y compris marine). Fin 2025, aucun accord final n'est encore conclu.",
+  "objectives": {
+    "title": "Principaux axes de négociation :",
+    "list": [
+      "Établir des règles mondiales contraignantes sur l'ensemble du cycle de vie",
+      "Décider d'inclure ou non des plafonds / limites sur la production primaire",
+      "Aborder les substances chimiques préoccupantes et les additifs toxiques",
+      "Garantir financement, technologie et renforcement des capacités pour la mise en œuvre",
+      "Convenir de règles décisionnelles et de mécanismes d'application"
+    ],
+    "imminent": {
+      "title": "Mandat Mondial Inévitable",
+      "paragraphs": "La communauté internationale se dirige rapidement vers un accord juridiquement contraignant des Nations Unies sur la gestion des déchets plastiques.\n\nAvec plus de 185 pays participant aux négociations, ce n'est pas une question de si, mais de quand ce traité entrera en vigueur.\n\nLes entreprises et les individus qui agissent maintenant pour soutenir l'élimination et le recyclage des déchets plastiques seront en avance sur la courbe lorsque ces réglementations entreront en vigueur.",
+      "callToAction": "Rejoignez-nous pour faire partie de la solution avant que cela ne devienne obligatoire."
+    }
+  },
+  "quote": {
+    "text": "L'élan est élevé, mais l'ambition est contestée. L'efficacité du traité dépendra de s'il aborde la production, la conception et la chimie — et pas seulement la gestion des déchets en aval.",
+    "author": "— Résumé des positions à l'INC-5.2 (Genève, 2025)"
+  },
+  "sources": {
+    "title": "Sources clés du processus et de l'information :",
+    "links": {
+      "corporateAccountability": {
+        "title": "\"Les Promesses Problématiques sur le Plastique\" — Corporate Accountability",
+        "description": "Rapport PDF sur la pollution plastique et la responsabilité des entreprises"
+      },
+      "seiMinderoo": {
+        "title": "\"20 entreprises responsables de la plupart des déchets plastiques à usage unique\" — SEI / Minderoo / Indice des Fabricants de Déchets Plastiques",
+        "description": "Recherche sur les contributions des entreprises aux déchets plastiques"
+      },
+      "asYouSow": {
+        "title": "\"Tableau de Bord des Promesses Plastiques 2024\" — As You Sow",
+        "description": "Évaluation des engagements de réduction du plastique des entreprises"
+      },
+      "civilSocietyCoalition": {
+        "title": "\"Coalition de la Société Civile et des Détenteurs de Droits pour un Traité sur les Plastiques\"",
+        "description": "Coalition plaidant pour un traité mondial ambitieux sur les plastiques"
+      },
+      "wwf": {
+        "title": "\"Traité Mondial sur les Plastiques | WWF\"",
+        "description": "Synopsis et page de plaidoyer du WWF pour le Traité Mondial sur les Plastiques"
+      }
+    }
+  }
+}

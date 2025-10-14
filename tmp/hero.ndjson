@@ -1,0 +1,9 @@
+{"_id":"translation.hero.title","_type":"translation","namespace":"hero","key":"title","en":"Depollute Now!","fr":"Depollute Now!"}
+{"_id":"translation.hero.minds","_type":"translation","namespace":"hero","key":"minds","en":"hero.minds","fr":"hero.minds"}
+{"_id":"translation.hero.bodies","_type":"translation","namespace":"hero","key":"bodies","en":"hero.bodies","fr":"hero.bodies"}
+{"_id":"translation.hero.planet","_type":"translation","namespace":"hero","key":"planet","en":"hero.planet","fr":"hero.planet"}
+{"_id":"translation.hero.now","_type":"translation","namespace":"hero","key":"now","en":"hero.now","fr":"hero.now"}
+{"_id":"translation.hero.joinMovement","_type":"translation","namespace":"hero","key":"joinMovement","en":"hero.joinMovement","fr":"hero.joinMovement"}
+{"_id":"translation.hero.learnMore","_type":"translation","namespace":"hero","key":"learnMore","en":"hero.learnMore","fr":"hero.learnMore"}
+{"_id":"translation.hero.presentationTitle","_type":"translation","namespace":"hero","key":"presentationTitle","en":"hero.presentationTitle","fr":"hero.presentationTitle"}
+{"_id":"translation.hero.presentationDescription","_type":"translation","namespace":"hero","key":"presentationDescription","en":"hero.presentationDescription","fr":"hero.presentationDescription"}

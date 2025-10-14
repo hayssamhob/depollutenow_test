@@ -1,24 +1,24 @@
 {
   "actions": {
-    "save": "Enregistrer",
-    "cancel": "Annuler",
-    "edit": "Modifier",
-    "delete": "Supprimer",
     "add": "Ajouter",
+    "back": "Retour",
+    "cancel": "Annuler",
     "close": "Fermer",
     "confirm": "Confirmer",
-    "back": "Retour",
-    "next": "Suivant"
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "next": "Suivant",
+    "save": "Enregistrer"
   },
   "errors": {
     "generic": "Une erreur est survenue",
-    "required": "Ce champ est obligatoire",
     "invalid": "Valeur invalide",
     "networkError": "Erreur réseau",
+    "required": "Ce champ est obligatoire",
     "unauthorized": "Accès non autorisé"
   },
+  "info": "Information",
   "loading": "Chargement...",
   "success": "Succès !",
-  "warning": "Attention",
-  "info": "Information"
+  "warning": "Attention"
 }

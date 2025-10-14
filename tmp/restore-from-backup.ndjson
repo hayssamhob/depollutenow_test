@@ -1,0 +1,66 @@
+{"_id":"translation.hero.title","_type":"translation","namespace":"hero","key":"title","en":"Let's Depollute"}
+{"_id":"translation.hero.minds","_type":"translation","namespace":"hero","key":"minds","en":"Our Minds."}
+{"_id":"translation.hero.bodies","_type":"translation","namespace":"hero","key":"bodies","en":"Our Bodies."}
+{"_id":"translation.hero.planet","_type":"translation","namespace":"hero","key":"planet","en":"Our Planet."}
+{"_id":"translation.hero.now","_type":"translation","namespace":"hero","key":"now","en":"NOW!"}
+{"_id":"translation.hero.joinMovement","_type":"translation","namespace":"hero","key":"joinMovement","en":"Join the Movement"}
+{"_id":"translation.hero.learnMore","_type":"translation","namespace":"hero","key":"learnMore","en":"Learn More"}
+{"_id":"translation.hero.presentationTitle","_type":"translation","namespace":"hero","key":"presentationTitle","en":"Join Our Next Presentation"}
+{"_id":"translation.hero.presentationDescription","_type":"translation","namespace":"hero","key":"presentationDescription","en":"Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home."}
+{"_id":"translation.nav.about","_type":"translation","namespace":"nav","key":"about","en":"About"}
+{"_id":"translation.nav.community","_type":"translation","namespace":"nav","key":"community","en":"Community"}
+{"_id":"translation.nav.resources","_type":"translation","namespace":"nav","key":"resources","en":"Resources"}
+{"_id":"translation.nav.packages","_type":"translation","namespace":"nav","key":"packages","en":"Packages"}
+{"_id":"translation.nav.dashboard","_type":"translation","namespace":"nav","key":"dashboard","en":"Dashboard"}
+{"_id":"translation.nav.settings","_type":"translation","namespace":"nav","key":"settings","en":"Settings"}
+{"_id":"translation.nav.signIn","_type":"translation","namespace":"nav","key":"signIn","en":"Sign In"}
+{"_id":"translation.nav.signOut","_type":"translation","namespace":"nav","key":"signOut","en":"Sign Out"}
+{"_id":"translation.nav.getStarted","_type":"translation","namespace":"nav","key":"getStarted","en":"Get Started"}
+{"_id":"translation.crisis.title","_type":"translation","namespace":"crisis","key":"title","en":"The Global Plastic Crisis"}
+{"_id":"translation.crisis.is","_type":"translation","namespace":"crisis","key":"is","en":"is"}
+{"_id":"translation.crisis.big","_type":"translation","namespace":"crisis","key":"big","en":"BIG"}
+{"_id":"translation.crisis.description","_type":"translation","namespace":"crisis","key":"description","en":"Every minute, the equivalent of one garbage truck of plastic is dumped into our oceans. The time for action is NOW."}
+{"_id":"translation.crisis.numbersTitle","_type":"translation","namespace":"crisis","key":"numbersTitle","en":"The Numbers that Matter"}
+{"_id":"translation.crisis.source","_type":"translation","namespace":"crisis","key":"source","en":"Source"}
+{"_id":"translation.crisis.stats.production.value","_type":"translation","namespace":"crisis","key":"stats.production.value","en":"500M+"}
+{"_id":"translation.crisis.stats.production.label","_type":"translation","namespace":"crisis","key":"stats.production.label","en":"Tons of plastic produced annually"}
+{"_id":"translation.crisis.stats.recycling.value","_type":"translation","namespace":"crisis","key":"stats.recycling.value","en":"91%"}
+{"_id":"translation.crisis.stats.recycling.label","_type":"translation","namespace":"crisis","key":"stats.recycling.label","en":"Plastic never recycled"}
+{"_id":"translation.crisis.stats.oceans.value","_type":"translation","namespace":"crisis","key":"stats.oceans.value","en":"14M"}
+{"_id":"translation.crisis.stats.oceans.label","_type":"translation","namespace":"crisis","key":"stats.oceans.label","en":"Tons entering oceans annually"}
+{"_id":"translation.crisis.stats.fish.value","_type":"translation","namespace":"crisis","key":"stats.fish.value","en":"2050"}
+{"_id":"translation.crisis.stats.fish.label","_type":"translation","namespace":"crisis","key":"stats.fish.label","en":"Year plastic will outweigh fish"}
+{"_id":"translation.crisis.stats.microplastics.value","_type":"translation","namespace":"crisis","key":"stats.microplastics.value","en":"500x"}
+{"_id":"translation.crisis.stats.microplastics.label","_type":"translation","namespace":"crisis","key":"stats.microplastics.label","en":"More microplastics than stars in galaxy"}
+{"_id":"translation.crisis.stats.bags.value","_type":"translation","namespace":"crisis","key":"stats.bags.value","en":"5min"}
+{"_id":"translation.crisis.stats.bags.label","_type":"translation","namespace":"crisis","key":"stats.bags.label","en":"Average use time of plastic bags"}
+{"_id":"translation.crisis.stats.annual.value","_type":"translation","namespace":"crisis","key":"stats.annual.value","en":"500B"}
+{"_id":"translation.crisis.stats.annual.label","_type":"translation","namespace":"crisis","key":"stats.annual.label","en":"Plastic bags used annually"}
+{"_id":"translation.crisis.stats.marine.value","_type":"translation","namespace":"crisis","key":"stats.marine.value","en":"100K+"}
+{"_id":"translation.crisis.stats.marine.label","_type":"translation","namespace":"crisis","key":"stats.marine.label","en":"Marine mammals affected by plastic yearly"}
+{"_id":"translation.crisis.stats.temperature.value","_type":"translation","namespace":"crisis","key":"stats.temperature.value","en":"1.5°C"}
+{"_id":"translation.crisis.stats.temperature.label","_type":"translation","namespace":"crisis","key":"stats.temperature.label","en":"Temperature rise from plastic production by 2050"}
+{"_id":"translation.treaty.title","_type":"translation","namespace":"treaty","key":"title","en":"UN Global Plastics Treaty – Negotiations Ongoing"}
+{"_id":"translation.treaty.subtitle","_type":"translation","namespace":"treaty","key":"subtitle","en":"A legally binding instrument on plastic pollution under negotiation (UNEP, Resolution 5/14)"}
+{"_id":"translation.treaty.description","_type":"translation","namespace":"treaty","key":"description","en":"Since 2022, countries have been negotiating a UN treaty that addresses the full life cycle of plastics — from raw material extraction and production to design, use, waste management and pollution (including marine). As of late 2025, no final agreement has been reached."}
+{"_id":"translation.treaty.objectives.title","_type":"translation","namespace":"treaty","key":"objectives.title","en":"Negotiation focus areas:"}
+{"_id":"translation.treaty.objectives.list.0","_type":"translation","namespace":"treaty","key":"objectives.list.0","en":"Establish global, legally binding rules across the plastic life cycle"}
+{"_id":"translation.treaty.objectives.list.1","_type":"translation","namespace":"treaty","key":"objectives.list.1","en":"Decide whether to include caps/limits on primary plastic production"}
+{"_id":"translation.treaty.objectives.list.2","_type":"translation","namespace":"treaty","key":"objectives.list.2","en":"Address chemicals of concern and toxic additives in plastics"}
+{"_id":"translation.treaty.objectives.list.3","_type":"translation","namespace":"treaty","key":"objectives.list.3","en":"Secure finance, technology and capacity building for implementation"}
+{"_id":"translation.treaty.objectives.list.4","_type":"translation","namespace":"treaty","key":"objectives.list.4","en":"Agree decision-making rules and enforcement mechanisms"}
+{"_id":"translation.treaty.objectives.imminent.title","_type":"translation","namespace":"treaty","key":"objectives.imminent.title","en":"Inevitable Global Mandate"}
+{"_id":"translation.treaty.objectives.imminent.paragraphs","_type":"translation","namespace":"treaty","key":"objectives.imminent.paragraphs","en":"The international community is rapidly moving towards a legally-binding United Nations agreement on plastic waste management.\n\nWith 185+ countries participating in negotiations, it's not a matter of if, but when this treaty will come into force.\n\nThis agreement will require nations to implement comprehensive plastic waste management systems, with strict recycling targets and accountability measures.\n\nBusinesses and individuals who act now to support plastic waste removal and recycling will be ahead of the curve when these regulations take effect."}
+{"_id":"translation.treaty.objectives.imminent.callToAction","_type":"translation","namespace":"treaty","key":"objectives.imminent.callToAction","en":"Join us in being part of the solution before it becomes mandatory."}
+{"_id":"translation.treaty.sources.title","_type":"translation","namespace":"treaty","key":"sources.title","en":"Key process and information sources"}
+{"_id":"translation.treaty.sources.unep.title","_type":"translation","namespace":"treaty","key":"sources.unep.title","en":"UN Environment Programme (UNEP)"}
+{"_id":"translation.treaty.sources.unep.description","_type":"translation","namespace":"treaty","key":"sources.unep.description","en":"Mandate (UNEA Resolution 5/14), INC session documents and process updates"}
+{"_id":"translation.treaty.sources.science.title","_type":"translation","namespace":"treaty","key":"sources.science.title","en":"Scientific literature"}
+{"_id":"translation.treaty.sources.science.description","_type":"translation","namespace":"treaty","key":"sources.science.description","en":"Global production trends, health and environmental impacts, policy evaluations"}
+{"_id":"translation.treaty.sources.who.title","_type":"translation","namespace":"treaty","key":"sources.who.title","en":"World Health Organization (WHO)"}
+{"_id":"translation.treaty.sources.who.description","_type":"translation","namespace":"treaty","key":"sources.who.description","en":"Health impacts of plastics and chemicals; public health guidance"}
+{"_id":"translation.treaty.quote.text","_type":"translation","namespace":"treaty","key":"quote.text","en":"Momentum remains high, but ambition is seated. The treaty's effectiveness will depend on whether it tackles production, design and chemicals — not only downstream waste."}
+{"_id":"translation.treaty.quote.author","_type":"translation","namespace":"treaty","key":"quote.author","en":"— Summary of positions at INC-5.2 (Geneva, 2025)"}
+{"_id":"translation.language.select","_type":"translation","namespace":"language","key":"select","en":"Select Language"}
+{"_id":"translation.auth.success.logout","_type":"translation","namespace":"auth","key":"success.logout","en":"Signed out successfully"}
+{"_id":"translation.auth.error.logout","_type":"translation","namespace":"auth","key":"error.logout","en":"Failed to sign out"}

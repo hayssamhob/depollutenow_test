@@ -1,0 +1,46 @@
+{
+  "big": "ENORME",
+  "description": "Cada minuto, el equivalente a un camión de basura de plástico es vertido en nuestros océanos. El momento de actuar es AHORA.",
+  "is": "es",
+  "numbersTitle": "Los Números que Importan",
+  "source": "",
+  "stats": {
+    "annual": {
+      "label": "Bolsas de plástico usadas anualmente",
+      "value": "500B"
+    },
+    "bags": {
+      "label": "Tiempo promedio de uso de bolsas plásticas",
+      "value": "5min"
+    },
+    "fish": {
+      "label": "Año en que el plástico superará a los peces",
+      "value": "2050"
+    },
+    "marine": {
+      "label": "Mamíferos marinos afectados por plástico al año",
+      "value": "100K+"
+    },
+    "microplastics": {
+      "label": "Más microplásticos que estrellas en la galaxia",
+      "value": "500x"
+    },
+    "oceans": {
+      "label": "Toneladas que entran en los océanos anualmente",
+      "value": "14M"
+    },
+    "production": {
+      "label": "Toneladas de plástico producidas anualmente",
+      "value": "500M+"
+    },
+    "recycling": {
+      "label": "Plástico nunca reciclado",
+      "value": "91%"
+    },
+    "temperature": {
+      "label": "Aumento de temperatura por producción de plástico para 2050",
+      "value": "1.5°C"
+    }
+  },
+  "title": "La crisis Global del Plástico"
+}

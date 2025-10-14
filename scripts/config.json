@@ -1,0 +1,25 @@
+{
+  "project_name": "Depollute Now!",
+  "default_locale": "en",
+  "supported_locales": ["en", "fr", "es", "ar", "ru", "it"],
+  "i18n_policy": {
+    "mode": "auto_add_missing",
+    "wrap_static_text": true,
+    "locales_path": "src/locales",
+    "default_fallback": "en",
+    "cms_sync": true
+  },
+  "cms": {
+    "provider": "sanity",
+    "project_id": "zlmud7gz",
+    "dataset": "production",
+    "localized_fields": true,
+    "translation_collection": "translations",
+    "preview_mode": true
+  },
+  "development": {
+    "auto_commit_message": "chore: sync new translation keys and CMS content",
+    "lint_translations": true,
+    "enable_ai_copywriting": true
+  }
+}

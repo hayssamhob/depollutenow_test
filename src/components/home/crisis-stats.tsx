@@ -21,7 +21,7 @@ interface StatProps {
 }
 
 function Stat({ value, label, delay, icon, source }: StatProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation('crisis');
   
   return (
     <motion.div
@@ -42,67 +42,67 @@ function Stat({ value, label, delay, icon, source }: StatProps) {
         rel="noopener noreferrer"
         className="text-xs text-gray-400 hover:text-white transition-colors"
       >
-        {t('crisis.source')}
+        {t('source')}
       </a>
     </motion.div>
   );
 }
 
 export function CrisisStats() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('crisis');
 
   const stats = [
     {
-      value: t('crisis.stats.production.value'),
-      label: t('crisis.stats.production.label'),
+      value: t('stats.production.value'),
+      label: t('stats.production.label'),
       icon: <Factory className="h-6 w-6" />,
       source: "https://www.unep.org/plastic-pollution"
     },
     {
-      value: t('crisis.stats.recycling.value'),
-      label: t('crisis.stats.recycling.label'),
+      value: t('stats.recycling.value'),
+      label: t('stats.recycling.label'),
       icon: <Recycle className="h-6 w-6" />,
       source: "https://www.science.org/doi/10.1126/science.1252114"
     },
     {
-      value: t('crisis.stats.oceans.value'),
-      label: t('crisis.stats.oceans.label'),
+      value: t('stats.oceans.value'),
+      label: t('stats.oceans.label'),
       icon: <Waves className="h-6 w-6" />,
       source: "https://www.iucn.org/resources/issues-brief/marine-plastic-pollution"
     },
     {
-      value: t('crisis.stats.fish.value'),
-      label: t('crisis.stats.fish.label'),
+      value: t('stats.fish.value'),
+      label: t('stats.fish.label'),
       icon: <Fish className="h-6 w-6" />,
       source: "https://www3.weforum.org/docs/WEF_The_New_Plastics_Economy.pdf"
     },
     {
-      value: t('crisis.stats.microplastics.value'),
-      label: t('crisis.stats.microplastics.label'),
+      value: t('stats.microplastics.value'),
+      label: t('stats.microplastics.label'),
       icon: <Scale className="h-6 w-6" />,
       source: "https://www.nature.com/articles/s41598-019-44117-2"
     },
     {
-      value: t('crisis.stats.bags.value'),
-      label: t('crisis.stats.bags.label'),
+      value: t('stats.bags.value'),
+      label: t('stats.bags.label'),
       icon: <Timer className="h-6 w-6" />,
       source: "https://www.un.org/sustainabledevelopment/blog/2019/06/plastic-bags"
     },
     {
-      value: t('crisis.stats.annual.value'),
-      label: t('crisis.stats.annual.label'),
+      value: t('stats.annual.value'),
+      label: t('stats.annual.label'),
       icon: <ShoppingBag className="h-6 w-6" />,
       source: "https://www.worldbank.org/en/news/feature/2019/03/06/convening-for-action-making-the-case-for-zero-plastic-waste"
     },
     {
-      value: t('crisis.stats.marine.value'),
-      label: t('crisis.stats.marine.label'),
+      value: t('stats.marine.value'),
+      label: t('stats.marine.label'),
       icon: <Droplets className="h-6 w-6" />,
       source: "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-pollution"
     },
     {
-      value: t('crisis.stats.temperature.value'),
-      label: t('crisis.stats.temperature.label'),
+      value: t('stats.temperature.value'),
+      label: t('stats.temperature.label'),
       icon: <Thermometer className="h-6 w-6" />,
       source: "https://www.ciel.org/plasticandclimate/"
     }
@@ -128,7 +128,7 @@ export function CrisisStats() {
             transition={{ duration: 0.8 }}
             className="text-3xl md:text-4xl font-bold text-white mb-2"
           >
-            {t('crisis.title')}
+            {t('title')}
           </motion.h2>
           <motion.div
             initial={{ opacity: 0 }}
@@ -137,7 +137,7 @@ export function CrisisStats() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-2xl md:text-3xl text-white/60 -mb-4"
           >
-            {t('crisis.is')}
+            {t('is')}
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
@@ -146,7 +146,7 @@ export function CrisisStats() {
             transition={{ duration: 1, delay: 0.3, type: "spring", bounce: 0.4 }}
             className="font-black text-[8rem] md:text-[12rem] leading-none tracking-tighter text-white opacity-10"
           >
-            {t('crisis.big')}
+            {t('big')}
           </motion.div>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -154,7 +154,7 @@ export function CrisisStats() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-gray-300 max-w-2xl mx-auto mb-8"
-            dangerouslySetInnerHTML={{ __html: t('crisis.description') }}
+            dangerouslySetInnerHTML={{ __html: t('description') }}
           />
         </div>
 
@@ -166,7 +166,7 @@ export function CrisisStats() {
           className="bg-black/60 backdrop-blur-sm rounded-2xl p-8 md:p-12"
         >
           <h3 className="text-2xl font-bold text-white mb-12 text-center">
-            {t('crisis.numbersTitle')}
+            {t('numbersTitle')}
           </h3>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">

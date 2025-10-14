@@ -1,0 +1,46 @@
+{
+  "big": "ÉNORME",
+  "description": "Chaque minute, l'équivalent d'un camion poubelle de plastique est déversé dans nos océans. Le moment d'agir est MAINTENANT.",
+  "is": "est",
+  "numbersTitle": "Les Chiffres qui Comptent",
+  "source": "Source",
+  "stats": {
+    "annual": {
+      "label": "Sacs plastiques utilisés annuellement",
+      "value": "500B"
+    },
+    "bags": {
+      "label": "Durée moyenne d'utilisation des sacs plastiques",
+      "value": "5min"
+    },
+    "fish": {
+      "label": "Année où le plastique dépassera les poissons",
+      "value": "2050"
+    },
+    "marine": {
+      "label": "Mammifères marins affectés par le plastique par an",
+      "value": "100K+"
+    },
+    "microplastics": {
+      "label": "Plus de microplastiques que d'étoiles dans la galaxie",
+      "value": "500x"
+    },
+    "oceans": {
+      "label": "Tonnes entrant dans les océans chaque année",
+      "value": "14M"
+    },
+    "production": {
+      "label": "Tonnes de plastique produites annuellement",
+      "value": "500M+"
+    },
+    "recycling": {
+      "label": "Plastique jamais recyclé",
+      "value": "91%"
+    },
+    "temperature": {
+      "label": "Augmentation de température due à la production de plastique d'ici 2050",
+      "value": "1.5°C"
+    }
+  },
+  "title": "La Crise Mondiale du Plastique"
+}

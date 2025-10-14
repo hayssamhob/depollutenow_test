@@ -1,0 +1,9 @@
+{"_id":"translation.hero.title","_type":"translation","namespace":"hero","key":"title","en":"Depollute Now!","fr":"Depollute Now!"}
+{"_id":"translation.hero.minds","_type":"translation","namespace":"hero","key":"minds","en":"minds","fr":"esprits"}
+{"_id":"translation.hero.bodies","_type":"translation","namespace":"hero","key":"bodies","en":"bodies","fr":"corps"}
+{"_id":"translation.hero.planet","_type":"translation","namespace":"hero","key":"planet","en":"planet","fr":"planète"}
+{"_id":"translation.hero.now","_type":"translation","namespace":"hero","key":"now","en":"now","fr":"maintenant"}
+{"_id":"translation.hero.joinMovement","_type":"translation","namespace":"hero","key":"joinMovement","en":"Join the movement","fr":"Rejoindre le mouvement"}
+{"_id":"translation.hero.learnMore","_type":"translation","namespace":"hero","key":"learnMore","en":"Learn more","fr":"En savoir plus"}
+{"_id":"translation.hero.presentationTitle","_type":"translation","namespace":"hero","key":"presentationTitle","en":"Join a live presentation","fr":"Participez à une présentation en direct"}
+{"_id":"translation.hero.presentationDescription","_type":"translation","namespace":"hero","key":"presentationDescription","en":"Discover how we can end plastic pollution together and how you can contribute today.","fr":"Découvrez comment mettre fin à la pollution plastique ensemble et comment vous pouvez contribuer dès aujourd'hui."}

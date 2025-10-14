@@ -1,0 +1,120 @@
+{
+  "title": "El Manifiesto de Depollute Now",
+  "intro": {
+    "part1": "Mientras los gobiernos siguen debatiendo el Tratado Global sobre Plásticos de la ONU, Nosotros",
+    "citizensTitle": "— Ciudadanos, Emprendedores, Familias y Agentes de cambio —",
+    "part2": "hemos decidido no esperar."
+  },
+  "callToAction": {
+    "part1": "No, no necesitamos esperar a que las naciones se pongan de acuerdo para empezar a limpiar nuestro",
+    "planet": "Planeta.",
+    "part2": "Podemos hacerlo nosotros mismos",
+    "now": "AHORA",
+    "part3": "mientras generamos verdadera",
+    "wealth": "Riqueza",
+    "end": "."
+  },
+  "video": {
+    "heading": "Podemos ser el cambio que el mundo necesita —",
+    "now": "¡Ahora!",
+    "mainHeadline": {
+      "we": "Podemos",
+      "cash": "ganar dinero",
+      "trash": "con la basura",
+      "now": "¡AHORA!"
+    }
+  },
+  "joinSection": {
+    "text": "Únete a nosotros para crear un cambio real a través de la acción colectiva y la innovación.",
+    "button": "Únete al Movimiento"
+  },
+  "valueProposition": {
+    "title": "¿Por qué unirse a Depollute Now?",
+    "subtitle": "Un nuevo modelo de cambio",
+    "description": "Los enfoques tradicionales han fallado. Estamos construyendo algo diferente: un movimiento impulsado por la comunidad que recompensa la acción ambiental con valor económico real.",
+    "items": [
+      {
+        "title": "Gana mientras limpias",
+        "description": "Transforma los residuos plásticos en criptomonedas. Cada pieza de plástico que recolectas y verificas te gana recompensas digitales."
+      },
+      {
+        "title": "Poder comunitario",
+        "description": "Únete a miles de agentes de cambio en todo el mundo. Juntos, estamos demostrando que la acción colectiva puede resolver crisis globales."
+      },
+      {
+        "title": "Impacto verificado",
+        "description": "La tecnología blockchain garantiza que cada acción se registre y recompense de forma transparente. Tu impacto es medible y permanente."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Cómo funciona",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Recoge plástico",
+        "description": "Recolecta residuos plásticos de tu comunidad, playa o vecindario."
+      },
+      {
+        "number": "2",
+        "title": "Verifica y envía",
+        "description": "Documenta tu recolección con fotos y envíala a través de nuestra aplicación."
+      },
+      {
+        "number": "3",
+        "title": "Gana recompensas",
+        "description": "Recibe recompensas en criptomonedas según la cantidad y el tipo de plástico recolectado."
+      },
+      {
+        "number": "4",
+        "title": "Rastrea tu impacto",
+        "description": "Observa cómo crece tu impacto ambiental mientras contribuyes a la reducción global del plástico."
+      }
+    ]
+  },
+  "packages": {
+    "title": "Elige tu camino",
+    "subtitle": "Selecciona el paquete que se ajuste a tu nivel de compromiso",
+    "viewAll": "Ver todos los paquetes"
+  },
+  "community": {
+    "stats": {
+      "members": "Miembros activos",
+      "plastic": "Plástico recolectado (kg)",
+      "rewards": "Recompensas distribuidas ($)",
+      "countries": "Países"
+    }
+  },
+  "civilSociety": {
+    "title": "¡La Sociedad Civil Puede Actuar — Ahora!",
+    "intro": {
+      "part1": "En Depollute Now!, creemos que",
+      "highlight1": "la sociedad civil tiene el poder de actuar AHORA.",
+      "part2": "A través de nuestro modelo transparente, medible y rentable, hemos convertido",
+      "highlight2": "la eliminación de residuos plásticos en una oportunidad",
+      "part3": "que permite a todos no solo",
+      "highlight3": "ser parte de la Solución",
+      "part4": "sino también",
+      "highlight4": "construir Riqueza transgeneracional real",
+      "part5": "- todo comienza hoy con los residuos."
+    },
+    "features": {
+      "funding": "Cada acción, cada Paquete de Neutralidad de Plástico (PNP) comprado, financia directamente la eliminación real de residuos plásticos del medio ambiente.",
+      "blockchain": "Genera créditos RSC originales que prueban el impacto — registrados en la blockchain de Ethereum para total transparencia, seguridad y responsabilidad.",
+      "responsibility": "Esto no es caridad. Es Responsabilidad compartida.",
+      "prosperity": "Y lo más importante, es Prosperidad compartida para toda la Humanidad."
+    }
+  },
+  "vision": {
+    "title": "Estamos construyendo un mundo donde:",
+    "points": [
+      "El concepto de \"basura\" se vuelve obsoleto.",
+      "Las empresas son responsables a través de la Responsabilidad Social Corporativa (RSC).",
+      "Cada persona puede beneficiarse siendo parte de la Solución."
+    ],
+    "action": {
+      "text": "Ya no esperamos a que los gobiernos actúen. Nos estamos organizando, innovando y actuando — Juntos — a través de Negocios centrados en el Corazón.",
+      "tagline": "💚 Nosotros SOMOS la Solución."
+    }
+  }
+}

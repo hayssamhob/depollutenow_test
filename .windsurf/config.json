@@ -1,0 +1,58 @@
+{
+  "ai_behavior": {
+    "translation_management": {
+      "description": "Instructions for managing translations in this project",
+      "rules": [
+        "Always use the sync-translations.js script to update translations from Sanity CMS",
+        "Never manually edit translation files in public/locales/ - they are auto-generated",
+        "To add new translation keys, add them in Sanity CMS first, then run npm run sync-translations",
+        "The source of truth for translations is Sanity CMS, not the local JSON files",
+        "If translations are missing, check Sanity CMS first before modifying code"
+      ],
+      "commands": {
+        "sync_from_sanity": "npm run sync-from-sanity (Fetch translations from Sanity CMS to local files)",
+        "sync_translations": "npm run sync-translations (Ensure all languages have same keys as English)",
+        "test_translations": "Change language in browser and verify text updates"
+      }
+    },
+    "i18n_structure": {
+      "namespaces": [
+        "common",
+        "hero",
+        "crisis",
+        "treaty",
+        "nav",
+        "auth",
+        "language"
+      ],
+      "supported_languages": ["en", "fr", "es", "ar"],
+      "default_language": "en",
+      "translation_files_location": "public/locales/{language}/{namespace}.json"
+    },
+    "workflow": {
+      "adding_new_translations": [
+        "1. Add translation entries in Sanity CMS (https://depollute.sanity.studio)",
+        "2. Run: npm run sync-from-sanity",
+        "3. Verify translations appear in public/locales/",
+        "4. Test in browser by switching languages",
+        "5. Commit both code changes and updated translation files"
+      ],
+      "modifying_translations": [
+        "1. Edit translation in Sanity CMS",
+        "2. Run: npm run sync-from-sanity",
+        "3. Test in browser",
+        "4. Commit updated translation files"
+      ]
+    },
+    "automation": {
+      "github_actions": ".github/workflows/sync-translations.yml",
+      "sync_script": "scripts/sync-translations.js",
+      "trigger": "Runs automatically on push to main branch or manually via workflow_dispatch"
+    }
+  },
+  "development_notes": {
+    "translation_system": "Uses i18next with react-i18next for translation management",
+    "cms": "Sanity CMS stores all translations centrally",
+    "local_files": "Local JSON files are generated from Sanity CMS and committed to git for offline/fast loading"
+  }
+}

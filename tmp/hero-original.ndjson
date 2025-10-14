@@ -1,0 +1,9 @@
+{"_id":"translation.hero.title","_type":"translation","namespace":"hero","key":"title","en":"Let's Depollute","fr":"Let's Depollute"}
+{"_id":"translation.hero.minds","_type":"translation","namespace":"hero","key":"minds","en":"Our Minds.","fr":"Nos esprits."}
+{"_id":"translation.hero.bodies","_type":"translation","namespace":"hero","key":"bodies","en":"Our Bodies.","fr":"Nos corps."}
+{"_id":"translation.hero.planet","_type":"translation","namespace":"hero","key":"planet","en":"Our Planet.","fr":"Notre planète."}
+{"_id":"translation.hero.now","_type":"translation","namespace":"hero","key":"now","en":"NOW!","fr":"MAINTENANT !"}
+{"_id":"translation.hero.joinMovement","_type":"translation","namespace":"hero","key":"joinMovement","en":"Join the Movement","fr":"Rejoindre le mouvement"}
+{"_id":"translation.hero.learnMore","_type":"translation","namespace":"hero","key":"learnMore","en":"Learn More","fr":"En savoir plus"}
+{"_id":"translation.hero.presentationTitle","_type":"translation","namespace":"hero","key":"presentationTitle","en":"Join Our Next Presentation","fr":"Participez à notre prochaine présentation"}
+{"_id":"translation.hero.presentationDescription","_type":"translation","namespace":"hero","key":"presentationDescription","en":"Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home.","fr":"En savoir plus sur notre mission et comment vous pouvez contribuer à une planète plus propre tout en générant un revenu depuis chez vous."}

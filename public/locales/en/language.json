@@ -1,0 +1,13 @@
+{
+  "select": "Select Language",
+  "changeLanguage": "Change language",
+  "cursorpointerCurrentlanguagecodeLanguagecodeBgacce": "cursor-pointer ${currentLanguage.code === language.code ? 'bg-accent' : ''}",
+  "componentsuibutton": "@/components/ui/button",
+  "componentsuidropdownmenu": "@/components/ui/dropdown-menu",
+  "roundedfullW10H10P0": "rounded-full w-10 h-10 p-0",
+  "wfullTextleftPx4Py2TextsmCurrentlanguageLanguageco": "w-full text-left px-4 py-2 text-sm ${\n                  currentLanguage === language.code\n                    ? 'bg-gray-100 text-gray-900'\n                    : 'text-gray-700 hover:bg-gray-50'\n                }",
+  "hooksusetranslations": "@/hooks/use-translations",
+  "absoluteRight0Mt2W48RoundedmdShadowlgBgwhiteRing1R": "absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50",
+  "bggray100Textgray900": "bg-gray-100 text-gray-900",
+  "textgray700Hoverbggray50": "text-gray-700 hover:bg-gray-50"
+}

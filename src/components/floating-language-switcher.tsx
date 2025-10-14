@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
   ];
 
 export function FloatingLanguageSwitcher() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation('language');
   const [isVisible, setIsVisible] = useState(false);
   const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];
   const otherLanguages = languages.filter(l => l.code !== currentLanguage.code);
@@ -78,7 +78,7 @@ export function FloatingLanguageSwitcher() {
           <div className="absolute top-full right-0 mt-2 w-56 rounded-xl shadow-xl overflow-hidden border border-blue-100/40 backdrop-blur bg-white/95 dark:bg-slate-900/90 dark:border-slate-700/60">
             <div className="p-3 border-b border-gray-200/60 dark:border-slate-700/60">
               <p className="text-sm font-medium text-gray-900 dark:text-white">
-                {i18n.t('language.select')}
+                {t('select')}
               </p>
             </div>
             <div className="py-1">

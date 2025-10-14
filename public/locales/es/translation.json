@@ -1,78 +1,86 @@
 {
+  "auth": {
+    "error": {
+      "logout": "Error al cerrar sesión"
+    },
+    "success": {
+      "logout": "Cierre de sesión exitoso"
+    }
+  },
+  "crisis": {
+    "big": "ENORME",
+    "description": "Cada minuto, el equivalente a un camión de basura de plástico es vertido en nuestros océanos. El momento de actuar es AHORA.",
+    "is": "es",
+    "numbersTitle": "Los Números que Importan",
+    "source": "",
+    "stats": {
+      "annual": {
+        "label": "Bolsas de plástico usadas anualmente",
+        "value": "500B"
+      },
+      "bags": {
+        "label": "Tiempo promedio de uso de bolsas plásticas",
+        "value": "5min"
+      },
+      "fish": {
+        "label": "Año en que el plástico superará a los peces",
+        "value": "2050"
+      },
+      "marine": {
+        "label": "Mamíferos marinos afectados por plástico al año",
+        "value": "100K+"
+      },
+      "microplastics": {
+        "label": "Más microplásticos que estrellas en la galaxia",
+        "value": "500x"
+      },
+      "oceans": {
+        "label": "Toneladas que entran en los océanos anualmente",
+        "value": "14M"
+      },
+      "production": {
+        "label": "Toneladas de plástico producidas anualmente",
+        "value": "500M+"
+      },
+      "recycling": {
+        "label": "Plástico nunca reciclado",
+        "value": "91%"
+      },
+      "temperature": {
+        "label": "Aumento de temperatura por producción de plástico para 2050",
+        "value": "1.5°C"
+      }
+    },
+    "title": "La crisis Global del Plástico"
+  },
   "hero": {
-    "title": "Descontaminemos",
-    "minds": "Nuestras Mentes.",
     "bodies": "Nuestros Cuerpos.",
-    "planet": "Nuestro Planeta.",
-    "now": "¡AHORA!",
     "joinMovement": "Únete al Movimiento",
     "learnMore": "Más Información",
+    "minds": "Nuestras Mentes.",
+    "now": "¡AHORA!",
+    "planet": "Nuestro Planeta.",
+    "presentationDescription": "Conoce más sobre nuestra misión y cómo puedes contribuir a un planeta más limpio mientras generas ingresos desde tu hogar.",
     "presentationTitle": "Únete a nuestra próxima presentación",
-    "presentationDescription": "Conoce más sobre nuestra misión y cómo puedes contribuir a un planeta más limpio mientras generas ingresos desde tu hogar."
+    "title": "Descontaminemos"
+  },
+  "language": {
+    "select": "Seleccionar idioma"
   },
   "nav": {
     "about": "Acerca de",
     "community": "Comunidad",
-    "resources": "Recursos",
-    "packages": "Paquetes",
     "dashboard": "Panel",
+    "getStarted": "Comenzar",
+    "packages": "Paquetes",
+    "resources": "Recursos",
     "settings": "Configuración",
     "signIn": "Iniciar Sesión",
-    "signOut": "Cerrar Sesión",
-    "getStarted": "Comenzar"
-  },
-  "crisis": {
-    "title": "La crisis Global del Plástico",
-    "is": "es",
-    "big": "ENORME",
-    "description": "Cada minuto, el equivalente a un camión de basura de plástico es vertido en nuestros océanos. El momento de actuar es AHORA.",
-    "numbersTitle": "Los Números que Importan",
-    "stats": {
-      "production": {
-        "value": "500M+",
-        "label": "Toneladas de plástico producidas anualmente"
-      },
-      "recycling": {
-        "value": "91%",
-        "label": "Plástico nunca reciclado"
-      },
-      "oceans": {
-        "value": "14M",
-        "label": "Toneladas que entran en los océanos anualmente"
-      },
-      "fish": {
-        "value": "2050",
-        "label": "Año en que el plástico superará a los peces"
-      },
-      "microplastics": {
-        "value": "500x",
-        "label": "Más microplásticos que estrellas en la galaxia"
-      },
-      "bags": {
-        "value": "5min",
-        "label": "Tiempo promedio de uso de bolsas plásticas"
-      },
-      "annual": {
-        "value": "500B",
-        "label": "Bolsas de plástico usadas anualmente"
-      },
-      "marine": {
-        "value": "100K+",
-        "label": "Mamíferos marinos afectados por plástico al año"
-      },
-      "temperature": {
-        "value": "1.5°C",
-        "label": "Aumento de temperatura por producción de plástico para 2050"
-      }
-    },
-    "source": ""
+    "signOut": "Cerrar Sesión"
   },
   "treaty": {
-    "title": "Tratado Mundial sobre los Plásticos – Negociaciones en curso",
-    "subtitle": "Un instrumento jurídicamente vinculante sobre la contaminación plástica en Negociación (PNUMA, Resolución 5/14)",
     "description": "Desde 2022, los países negocian un tratado de la ONU que aborde todo el ciclo de vida de los plásticos — desde la extracción y producción hasta el diseño, uso, gestión de residuos y la contaminación (incluida la marina). A finales de 2025 no existe aún un acuerdo final.",
     "objectives": {
-      "title": "Áreas de enfoque de la negociación:",
       "list": [
         "Establecer normas mundiales y vinculantes a lo largo de todo el ciclo de vida",
         "Decidir si incluir límites/cupos a la producción de polímeros vírgenes",
@@ -80,42 +88,16 @@
         "Asegurar financiación, apoyo técnico y desarrollo de capacidades para la implementación",
         "Acordar reglas de toma de decisiones y mecanismos de cumplimiento"
       ],
-      "imminent": {
-        "title": "",
-        "description": "",
-        "callToAction": "",
-        "paragraphs": ""
-      }
-    },
-    "sources": {
-      "title": "Fuentes clave del proceso",
-      "unep": {
-        "title": "Programa de las Naciones Unidas para el Medio Ambiente (PNUMA)",
-        "description": "Mandato (Resolución UNEA 5/14), documentos de las sesiones del INC y actualizaciones del proceso"
-      },
-      "science": {
-        "title": "Literatura científica",
-        "description": "Tendencias de producción, impactos en salud y medio ambiente, evaluaciones de políticas"
-      },
-      "who": {
-        "title": "Organización Mundial de la Salud (OMS)",
-        "description": "Impactos en salud de los plásticos y químicos; orientaciones de salud pública"
-      }
+      "title": "Áreas de enfoque de la negociación:"
     },
     "quote": {
-      "text": "La inercia es alta pero la ambición está en disputa. La eficacia del tratado dependerá de si aborda producción, diseño y química — no solo la gestión de residuos aguas abajo.",
-      "author": "— Resumen de posiciones en INC-5.2 (Ginebra, 2025)"
-    }
-  },
-  "language": {
-    "select": "Seleccionar idioma"
-  },
-  "auth": {
-    "success": {
-      "logout": "Cierre de sesión exitoso"
+      "author": "— Resumen de posiciones en INC-5.2 (Ginebra, 2025)",
+      "text": "La inercia es alta pero la ambición está en disputa. La eficacia del tratado dependerá de si aborda producción, diseño y química — no solo la gestión de residuos aguas abajo."
     },
-    "error": {
-      "logout": "Error al cerrar sesión"
-    }
+    "sources": {
+      "title": "Fuentes clave del proceso"
+    },
+    "subtitle": "Un instrumento jurídicamente vinculante sobre la contaminación plástica en Negociación (PNUMA, Resolución 5/14)",
+    "title": "Tratado Mundial sobre los Plásticos – Negociaciones en curso"
   }
 }

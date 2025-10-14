@@ -1,0 +1,222 @@
+{
+  "title": "The Depollute Now Manifesto",
+  "intro": {
+    "part1": "While governments are still debating the UN Global Plastic Treaty, We",
+    "citizensTitle": "— Citizens, Entrepreneurs, Families, and Changemakers —",
+    "part2": "have decided not to wait."
+  },
+  "callToAction": {
+    "part1": "No, we don't need to wait for Nations to agree to start cleaning up our",
+    "planet": "Planet.",
+    "part2": "We can take it on Ourselves",
+    "now": "NOW",
+    "part3": "while we generate real",
+    "wealth": "Wealth",
+    "end": "."
+  },
+  "video": {
+    "heading": "We Can Be the Change the World Needs —",
+    "now": "Now!",
+    "mainHeadline": {
+      "we": "We can",
+      "cash": "cash out",
+      "trash": "on trash",
+      "now": "NOW!"
+    }
+  },
+  "joinSection": {
+    "text": "Join us in creating real change through collective action and innovation.",
+    "button": "Join the Movement"
+  },
+  "valueProposition": {
+    "title": "Why Join Depollute Now?",
+    "subtitle": "A New Model for Change",
+    "description": "Traditional approaches have failed. We're building something different: a community-powered movement that rewards environmental action with real economic value.",
+    "items": [
+      {
+        "title": "Earn While You Clean",
+        "description": "Transform plastic waste into cryptocurrency. Every piece of plastic you collect and verify earns you digital rewards."
+      },
+      {
+        "title": "Community Power",
+        "description": "Join thousands of changemakers worldwide. Together, we're proving that collective action can solve global crises."
+      },
+      {
+        "title": "Verified Impact",
+        "description": "Blockchain technology ensures every action is recorded and rewarded transparently. Your impact is measurable and permanent."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Collect Plastic",
+        "description": "Gather plastic waste from your community, beach, or neighborhood."
+      },
+      {
+        "number": "2",
+        "title": "Verify & Submit",
+        "description": "Document your collection with photos and submit through our app."
+      },
+      {
+        "number": "3",
+        "title": "Earn Rewards",
+        "description": "Receive cryptocurrency rewards based on the amount and type of plastic collected."
+      },
+      {
+        "number": "4",
+        "title": "Track Impact",
+        "description": "Watch your environmental impact grow as you contribute to global plastic reduction."
+      }
+    ]
+  },
+  "packages": {
+    "title": "Choose Your Path",
+    "subtitle": "Select the package that fits your commitment level",
+    "viewAll": "View All Packages"
+  },
+  "community": {
+    "stats": {
+      "members": "Active Members",
+      "plastic": "Plastic Collected (kg)",
+      "rewards": "Rewards Distributed ($)",
+      "countries": "Countries"
+    }
+  },
+  "civilSociety": {
+    "title": "Civil Society Can Act — Now!",
+    "intro": {
+      "part1": "At Depollute Now!, we believe",
+      "highlight1": "civil society has the power to act NOW.",
+      "part2": "Through our transparent, measurable, and profitable model, we've turned",
+      "highlight2": "plastic waste removal into an opportunity",
+      "part3": "that empowers everyone to not only",
+      "highlight3": "be part of the Solution",
+      "part4": "but to also",
+      "highlight4": "build real transgenerational Wealth",
+      "part5": "- all starting today with waste."
+    },
+    "features": {
+      "funding": "Each action, each Plastic Neutrality Package (PNP) purchased, directly funds real plastic waste removal from the environment.",
+      "blockchain": "Generates original CSR credits that prove impact — recorded on the Ethereum blockchain for full transparency, security, and accountability.",
+      "responsibility": "This is not charity. It's shared Responsibility.",
+      "prosperity": "And most importantly, it's shared Prosperity for all of Humanity."
+    }
+  },
+  "vision": {
+    "title": "We're building a world where:",
+    "points": [
+      "The concept of \"trash\" becomes obsolete.",
+      "Companies are held accountable through Corporate Societal Responsibility (CSR).",
+      "Every person can benefit by being part of the Solution."
+    ],
+    "action": {
+      "text": "We are no longer waiting for governments to act. We are organizing, innovating, and acting — Together — through Heart-centered Business.",
+      "tagline": "💚 We ARE the Solution."
+    }
+  },
+  "depolluteNowLogo": "Depollute Now Logo",
+  "civilSocietyInAction": "Civil Society in Action",
+  "growingTogether": "growing Together",
+  "componentsuibutton": "@/components/ui/button",
+  "relativePy12Bgwhite": "relative py-12 bg-white",
+  "absoluteInset0Pointereventsnone": "absolute inset-0 pointer-events-none",
+  "absoluteTop32Left12Translatex12H64W80RoundedfullBl": "absolute -top-32 left-1/2 -translate-x-1/2 h-64 w-[80%] rounded-full blur-3xl opacity-20 bg-green-300",
+  "relativeZ10Maxw7xlMxautoPx4Smpx6Lgpx8": "relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+  "flexJustifycenterMb6": "flex justify-center mb-6",
+  "imagesdepollutelogo512png": "/images/depollute-logo-512.png",
+  "text3xlMdtext5xlFontextraboldTrackingtightTextgray": "text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900",
+  "mt6TextlgMdtextxlTextgray600Maxw3xlMxauto": "mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto",
+  "mt6TextxlMdtext2xlTextgray800Maxw3xlMxauto": "mt-6 text-xl md:text-2xl text-gray-800 max-w-3xl mx-auto",
+  "textred500Fontbold": "text-red-500 font-bold",
+  "textemerald600Fontbold": "text-emerald-600 font-bold",
+  "textsky600Fontbold": "text-sky-600 font-bold",
+  "relativeWscreenMl50vwMr50vwLeft12Right12H70vhOverf": "relative w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2 h-[70vh] overflow-hidden mb-14",
+  "absoluteInset0WfullHfullZ0": "absolute inset-0 w-full h-full z-0",
+  "absoluteInset0WfullHfullObjectcoverZ0": "absolute inset-0 w-full h-full object-cover z-0",
+  "videostrashtocashvideomp4": "/videos/trash-to-cash-video.mp4",
+  "absoluteTop0Left0WfullH15Z10Pointereventsnone": "absolute top-0 left-0 w-full h-[15%] z-10 pointer-events-none",
+  "fffVartwgradientfromposition0": "#fff var(--tw-gradient-from-position, 0%)",
+  "rgb2552552550Vartwgradienttoposition100": "rgb(255 255 255 / 0) var(--tw-gradient-to-position, 100%)",
+  "lineargradienttoBottomVartwgradientstops": "linear-gradient(to bottom, var(--tw-gradient-stops))",
+  "absoluteBottom0Left0WfullH10BggradienttotFromwhite": "absolute bottom-0 left-0 w-full h-[10%] bg-gradient-to-t from-white from-0% via-white/80 via-60% to-transparent to-100% z-10 pointer-events-none",
+  "relativeZ20HfullFlexFlexcolItemscenterJustifystart": "relative z-20 h-full flex flex-col items-center justify-start px-4 pt-8 pb-4",
+  "relativeOverflowvisible": "relative overflow-visible",
+  "text3xlMdtext4xlFontboldTextyellow400": "text-3xl md:text-4xl font-bold text-yellow-400",
+  "0010pxRgba71174253080030pxRgba2532247106005pxRgba0": "0 0 10px rgba(71, 174, 253, 0.8), 0 0 30px rgba(253, 224, 71, 0.6), 0 0 5px rgba(0,0,0,0.5)",
+  "dropshadow001pxcivilRgba2532247108": "drop-shadow(0 0 1pxCivil rgba(253, 224, 71, 0.8))",
+  "0015pxRgba255255255090030pxRgba25525525508": "0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.8)",
+  "dropshadow005pxRgba25525525505": "drop-shadow(0 0 5px rgba(255, 255, 255, 0.5))",
+  "absoluteLeft0Right0Top70Overflowhidden": "absolute left-0 right-0 top-[70%] overflow-hidden",
+  "scaley12Translatey1px": "scaleY(-1.2) translateY(-1px)",
+  "text3xlMdtext4xlFontboldTextyellow40060Textcenter": "text-3xl md:text-4xl font-bold text-yellow-400/60 text-center",
+  "0010pxRgba2532247106": "0 0 10px rgba(253, 224, 71, 0.6)",
+  "scaley06Translatey10px": "scaleY(0.6) translateY(10px)",
+  "lineargradienttoBottomRgba000070Rgba000080": "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 80%)",
+  "text4xlMdtext6xlFontboldTextwhiteMb8TextcenterMt12": "text-4xl md:text-6xl font-bold text-white mb-8 text-center mt-12",
+  "blockText6xlTextgreen400TextshadowlgGlowgreen": "block text-6xl text-green-400 text-shadow-lg glow-green",
+  "0030pxRgba74222128090060pxRgba742221280615px15px3p": "0 0 30px rgba(74, 222, 128, 0.9), 0 0 60px rgba(74, 222, 128, 0.6), 1.5px 1.5px 3px rgba(0,0,0,0.6), -0.75px -0.75px 0 rgba(0,0,0,0.3), 0.75px -0.75px 0 rgba(0,0,0,0.3), -0.75px 0.75px 0 rgba(0,0,0,0.3), 0.75px 0.75px 0 rgba(0,0,0,0.3)",
+  "videomainheadlinewe": "video.mainHeadline.we",
+  "blockText7xlMt4Textyellow400Glowyellow": "block text-7xl mt-4 text-yellow-400 glow-yellow",
+  "0030pxRgba25020421090060pxRgba250204210615px15px3p": "0 0 30px rgba(250, 204, 21, 0.9), 0 0 60px rgba(250, 204, 21, 0.6), 1.5px 1.5px 3px rgba(0,0,0,0.6), -0.75px -0.75px 0 rgba(0,0,0,0.3), 0.75px -0.75px 0 rgba(0,0,0,0.3), -0.75px 0.75px 0 rgba(0,0,0,0.3), 0.75px 0.75px 0 rgba(0,0,0,0.3)",
+  "videomainheadlinecash": "video.mainHeadline.cash",
+  "blockText8xlMt2Textblue400Glowblue": "block text-8xl mt-2 text-blue-400 glow-blue",
+  "0030pxRgba96165250090060pxRgba961652500615px15px3p": "0 0 30px rgba(96, 165, 250, 0.9), 0 0 60px rgba(96, 165, 250, 0.6), 1.5px 1.5px 3px rgba(0,0,0,0.6), -0.5px -0.5px 0 rgba(0,0,0,0.3), 0.5px -0.5px 0 rgba(0,0,0,0.3), -0.5px 0.5px 0 rgba(0,0,0,0.3), 0px 0.5px 0 rgba(0,0,0,0.3)",
+  "videomainheadlinetrash": "video.mainHeadline.trash",
+  "blockMt4NowtextLeadingnoneTrackingtightWhitespacen": "block mt-4 now-text leading-none tracking-tight whitespace-nowrap text-[clamp(5rem,10vw,11rem)] md:text-[clamp(7rem,12vw,13rem)] text-yellow-400 glow-yellow",
+  "0040pxRgba2502042110080pxRgba250204210700120pxRgba": "0 0 40px rgba(250, 204, 21, 1), 0 0 80px rgba(250, 204, 21, 0.7), 0 0 120px rgba(250, 204, 21, 0.4), 2px 2px 4px rgba(0,0,0,0.7), -1px -1px 0 rgba(0,0,0,0.4), 0.5px -1px 0 rgba(0,0,0,0.4), -1px 1px 0 rgba(0,0,0,0.4), 0px 1px 0 rgba(0,0,0,0.4)",
+  "videomainheadlinenow": "video.mainHeadline.now",
+  "wfullHpxBggradienttorFromtransparentViagray300Totr": "w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent my-12",
+  "flexFlexcolMdflexrowItemscenterJustifycenterGap8Ma": "flex flex-col md:flex-row items-center justify-center gap-8 max-w-5xl mx-auto px-4",
+  "text2xlMdtext3xlTextblack70TextcenterMdtextleftFle": "text-2xl md:text-3xl text-black/70 text-center md:text-left flex-1",
+  "minw200pxBggreen600Hoverbggreen700TextwhiteTransit": "min-w-[200px] bg-green-600 hover:bg-green-700 text-white transition-colors",
+  "pt16GridGridcols1Lggridcols12Gap8Itemsstretch": "pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch",
+  "lgcolspan7BgwhiteRounded2xlShadowxlP6Mdp8BorderBor": "lg:col-span-7 bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100",
+  "imagescivilsocietyjpg": "/images/civil-society.jpg",
+  "wfullHautoRoundedxlShadowmdObjectcoverMaxh64": "w-full h-auto rounded-xl shadow-md object-cover max-h-64",
+  "text2xlMdtext3xlFontboldTextgray900Textcenter": "text-2xl md:text-3xl font-bold text-gray-900 text-center",
+  "mt4Textgray700Leadingrelaxed": "mt-4 text-gray-700 leading-relaxed",
+  "civilsocietyintropart1": "civilSociety.intro.part1",
+  "civilsocietyintrohighlight1": "civilSociety.intro.highlight1",
+  "civilsocietyintropart2": "civilSociety.intro.part2",
+  "civilsocietyintrohighlight2": "civilSociety.intro.highlight2",
+  "civilsocietyintropart3": "civilSociety.intro.part3",
+  "civilsocietyintrohighlight3": "civilSociety.intro.highlight3",
+  "civilsocietyintropart4": "civilSociety.intro.part4",
+  "civilsocietyintrohighlight4": "civilSociety.intro.highlight4",
+  "civilsocietyintropart5": "civilSociety.intro.part5",
+  "mt6GridGridcols1Smgridcols2Gap6": "mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6",
+  "rounded2xlBorderBorderemerald20060Bgemerald50P6Tex": "rounded-2xl border border-emerald-200/60 bg-emerald-50 p-6 text-center",
+  "flexJustifycenterMb4": "flex justify-center mb-4",
+  "roundedfullBgemerald100P3": "rounded-full bg-emerald-100 p-3",
+  "h10W10Textemerald600": "h-10 w-10 text-emerald-600",
+  "textemerald700Fontmedium": "text-emerald-700 font-medium",
+  "civilsocietyfeaturesfunding": "civilSociety.features.funding",
+  "rounded2xlBorderBordersky20060Bgsky50P6Textcenter": "rounded-2xl border border-sky-200/60 bg-sky-50 p-6 text-center",
+  "roundedfullBgsky100P3": "rounded-full bg-sky-100 p-3",
+  "h10W10Textsky600": "h-10 w-10 text-sky-600",
+  "textsky700Fontmedium": "text-sky-700 font-medium",
+  "civilsocietyfeaturesblockchain": "civilSociety.features.blockchain",
+  "rounded2xlBorderBorderamber20060Bgamber50P6Textcen": "rounded-2xl border border-amber-200/60 bg-amber-50 p-6 text-center",
+  "roundedfullBgamber100P3": "rounded-full bg-amber-100 p-3",
+  "h10W10Textamber600": "h-10 w-10 text-amber-600",
+  "textamber700Fontmedium": "text-amber-700 font-medium",
+  "civilsocietyfeaturesresponsibility": "civilSociety.features.responsibility",
+  "rounded2xlBorderBorderindigo20060Bgindigo50P6Textc": "rounded-2xl border border-indigo-200/60 bg-indigo-50 p-6 text-center",
+  "roundedfullBgindigo100P3": "rounded-full bg-indigo-100 p-3",
+  "h10W10Textindigo600": "h-10 w-10 text-indigo-600",
+  "textindigo700Fontmedium": "text-indigo-700 font-medium",
+  "civilsocietyfeaturesprosperity": "civilSociety.features.prosperity",
+  "lgcolspan5BggradienttobrFromgreen900Viagreen800Tog": "lg:col-span-5 bg-gradient-to-br from-green-900 via-green-800 to-green-900 rounded-2xl p-6 md:p-8 shadow-2xl",
+  "w40H40RoundedfullOverflowhiddenBorder4Borderwhite2": "w-40 h-40 rounded-full overflow-hidden border-4 border-white/20 shadow-lg",
+  "imagesgrowtogetherjpg": "/images/grow-together.jpg",
+  "wfullHfullObjectcover": "w-full h-full object-cover",
+  "textxlFontsemiboldTextwhite90Textcenter": "text-xl font-semibold text-white/90 text-center",
+  "flexItemsstartGap3": "flex items-start gap-3",
+  "mt1InlineflexH6W6ItemscenterJustifycenterRoundedfu": "mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white text-sm font-bold",
+  "mt8RoundedxlBorderBorderwhite10Bgwhite5P5Textwhite": "mt-8 rounded-xl border border-white/10 bg-white/5 p-5 text-white/90",
+  "mt3Textemerald300FontsemiboldTextcenter": "mt-3 text-emerald-300 font-semibold text-center",
+  "visionactiontagline": "vision.action.tagline"
+}

@@ -1,0 +1,120 @@
+{
+  "title": "Le Manifeste Depollute Now",
+  "intro": {
+    "part1": "Alors que les gouvernements débattent encore du Traité mondial sur le plastique des Nations Unies, Nous",
+    "citizensTitle": "— Citoyens, Entrepreneurs, Familles et Acteurs du changement —",
+    "part2": "avons décidé de ne pas attendre."
+  },
+  "callToAction": {
+    "part1": "Non, nous n'avons pas besoin d'attendre que les nations s'accordent pour commencer à nettoyer notre",
+    "planet": "Planète.",
+    "part2": "Nous pouvons le faire nous-mêmes",
+    "now": "MAINTENANT",
+    "part3": "tout en générant une véritable",
+    "wealth": "Richesse",
+    "end": "."
+  },
+  "video": {
+    "heading": "Nous pouvons être le changement dont le monde a besoin —",
+    "now": "Maintenant !",
+    "mainHeadline": {
+      "we": "Nous pouvons",
+      "cash": "gagner de l'argent",
+      "trash": "avec les déchets",
+      "now": "MAINTENANT !"
+    }
+  },
+  "joinSection": {
+    "text": "Rejoignez-nous pour créer un changement réel grâce à l'action collective et à l'innovation.",
+    "button": "Rejoignez le Mouvement"
+  },
+  "valueProposition": {
+    "title": "Pourquoi rejoindre Depollute Now ?",
+    "subtitle": "Un nouveau modèle de changement",
+    "description": "Les approches traditionnelles ont échoué. Nous construisons quelque chose de différent : un mouvement communautaire qui récompense l'action environnementale avec une valeur économique réelle.",
+    "items": [
+      {
+        "title": "Gagnez en nettoyant",
+        "description": "Transformez les déchets plastiques en cryptomonnaie. Chaque morceau de plastique que vous collectez et vérifiez vous rapporte des récompenses numériques."
+      },
+      {
+        "title": "La puissance de la communauté",
+        "description": "Rejoignez des milliers d'acteurs du changement dans le monde entier. Ensemble, nous prouvons que l'action collective peut résoudre les crises mondiales."
+      },
+      {
+        "title": "Impact vérifié",
+        "description": "La technologie blockchain garantit que chaque action est enregistrée et récompensée de manière transparente. Votre impact est mesurable et permanent."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Comment ça marche",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Collectez du plastique",
+        "description": "Ramassez des déchets plastiques dans votre communauté, sur la plage ou dans votre quartier."
+      },
+      {
+        "number": "2",
+        "title": "Vérifiez et soumettez",
+        "description": "Documentez votre collecte avec des photos et soumettez via notre application."
+      },
+      {
+        "number": "3",
+        "title": "Gagnez des récompenses",
+        "description": "Recevez des récompenses en cryptomonnaie en fonction de la quantité et du type de plastique collecté."
+      },
+      {
+        "number": "4",
+        "title": "Suivez votre impact",
+        "description": "Regardez votre impact environnemental grandir en contribuant à la réduction mondiale du plastique."
+      }
+    ]
+  },
+  "packages": {
+    "title": "Choisissez votre voie",
+    "subtitle": "Sélectionnez le forfait qui correspond à votre niveau d'engagement",
+    "viewAll": "Voir tous les forfaits"
+  },
+  "community": {
+    "stats": {
+      "members": "Membres actifs",
+      "plastic": "Plastique collecté (kg)",
+      "rewards": "Récompenses distribuées ($)",
+      "countries": "Pays"
+    }
+  },
+  "civilSociety": {
+    "title": "La société civile peut agir — Maintenant !",
+    "intro": {
+      "part1": "Chez Depollute Now!, nous croyons que",
+      "highlight1": "la société civile a le pouvoir d'agir MAINTENANT.",
+      "part2": "Grâce à notre modèle transparent, mesurable et rentable, nous avons transformé",
+      "highlight2": "l'élimination des déchets plastiques en une opportunité",
+      "part3": "qui permet à chacun non seulement de",
+      "highlight3": "faire partie de la Solution",
+      "part4": "mais aussi de",
+      "highlight4": "construire une véritable Richesse transgénérationnelle",
+      "part5": "- tout commence aujourd'hui avec les déchets."
+    },
+    "features": {
+      "funding": "Chaque action, chaque forfait de neutralité plastique (PNP) acheté, finance directement l'élimination réelle des déchets plastiques de l'environnement.",
+      "blockchain": "Génère des crédits RSE originaux qui prouvent l'impact — enregistrés sur la blockchain Ethereum pour une transparence, une sécurité et une responsabilité totales.",
+      "responsibility": "Ce n'est pas de la charité. C'est une Responsabilité partagée.",
+      "prosperity": "Et surtout, c'est une Prospérité partagée pour toute l'Humanité."
+    }
+  },
+  "vision": {
+    "title": "Nous construisons un monde où :",
+    "points": [
+      "Le concept de \"déchet\" devient obsolète.",
+      "Les entreprises sont tenues responsables par la Responsabilité Sociétale des Entreprises (RSE).",
+      "Chaque personne peut bénéficier en faisant partie de la Solution."
+    ],
+    "action": {
+      "text": "Nous n'attendons plus que les gouvernements agissent. Nous nous organisons, innovons et agissons — Ensemble — à travers des Entreprises centrées sur le Cœur.",
+      "tagline": "💚 Nous SOMMES la Solution."
+    }
+  }
+}

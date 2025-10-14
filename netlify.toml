@@ -1,13 +1,14 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  environment = { NODE_VERSION = "18" }
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
+# Enable Netlify Identity and Git Gateway
 [build.environment]
+  # Enable Netlify Identity
+  NODE_VERSION = "18"
+  
+  # Firebase Environment Variables
   VITE_FIREBASE_API_KEY = "AIzaSyDLPuSxXJgq2dc4XoUFlHgHnUO_2_I85vc"
   VITE_FIREBASE_AUTH_DOMAIN = "depollute-now.firebaseapp.com"
   VITE_FIREBASE_PROJECT_ID = "depollute-now"
@@ -15,3 +16,44 @@
   VITE_FIREBASE_MESSAGING_SENDER_ID = "821613191290"
   VITE_FIREBASE_APP_ID = "1:821613191290:web:874d70280b1726cbe71bc3"
   VITE_FIREBASE_MEASUREMENT_ID = "G-SPV57BGLTR"
+
+# Required for Netlify CMS
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
+
+# Required for Netlify CMS
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Enable Identity and Git Gateway
+[context.production.environment]
+  NODE_VERSION = "18"
+
+[context.deploy-preview.environment]
+  NODE_VERSION = "18"
+
+[context.branch-deploy.environment]
+  NODE_VERSION = "18"
+
+# Enable the Netlify CMS proxy for local development
+[[proxy]]
+  from = "/.netlify/functions"
+  to = "http://localhost:9000"
+  status = 200
+
+# Enable Identity and Git Gateway
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+
+[[plugins]]
+  package = "@netlify/plugin-sitemap"
+  
+  [plugins.inputs]
+    # The URL of your site
+    site_url = "https://your-site.netlify.app"
+    # The file to output the sitemap to
+    output = "/sitemap.xml"

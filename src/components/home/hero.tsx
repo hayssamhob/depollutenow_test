@@ -7,7 +7,8 @@ import { WeAreSolutionSection } from "./we-are-solution";
 import { useTranslation } from "react-i18next";
 
 export function Hero() {
-  const { t } = useTranslation();
+  // Use the 'hero' namespace so keys resolve from that bundle (Sanity-backed)
+  const { t } = useTranslation('hero');
   return (
     <>
       <div className="relative min-h-screen overflow-hidden bg-black">
@@ -59,7 +60,7 @@ export function Hero() {
             className="text-4xl md:text-6xl font-bold text-white mb-8"
           >
             <span className="block text-white text-shadow-lg glow-white">
-              {t('hero.title')}
+              {t('title')}
             </span>
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
@@ -67,7 +68,7 @@ export function Hero() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="block text-3xl md:text-4xl mt-4 text-green-400 glow-green"
             >
-              {t('hero.minds')}
+              {t('minds')}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
@@ -75,7 +76,7 @@ export function Hero() {
               transition={{ delay: 0.6, duration: 0.5 }}
               className="block text-4xl md:text-5xl mt-2 text-blue-400 glow-blue"
             >
-              {t('hero.bodies')}
+              {t('bodies')}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
@@ -83,7 +84,7 @@ export function Hero() {
               transition={{ delay: 0.9, duration: 0.5 }}
               className="block text-5xl md:text-6xl mt-2 text-yellow-400 glow-yellow"
             >
-              {t('hero.planet')}
+              {t('planet')}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, scale: 0.5 }}
@@ -91,7 +92,7 @@ export function Hero() {
               transition={{ delay: 1.2, duration: 0.8, type: "spring" }}
               className="block mt-4 now-text leading-none tracking-tight whitespace-nowrap text-[clamp(5rem,10vw,11rem)] md:text-[clamp(7rem,12vw,13rem)]"
             >
-              {t('hero.now')}
+              {t('now')}
             </motion.span>
           </motion.h1>
 
@@ -106,7 +107,7 @@ export function Hero() {
                 size="lg"
                 className="min-w-[200px] bg-green-600 hover:bg-green-700 text-white"
               >
-                {t('hero.joinMovement')}
+                {t('joinMovement')}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
@@ -116,7 +117,7 @@ export function Hero() {
                 size="lg"
                 className="min-w-[200px] border-2 border-white text-white bg-transparent hover:bg-white hover:text-gray-900 transition-all duration-200"
               >
-                {t('hero.learnMore')}
+                {t('learnMore')}
               </Button>
             </a>
           </motion.div>
@@ -126,10 +127,10 @@ export function Hero() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              {t('hero.presentationTitle')}
+              {t('presentationTitle')}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              {t('hero.presentationDescription')}
+              {t('presentationDescription')}
             </p>
           </div>
 

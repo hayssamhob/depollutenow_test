@@ -1,121 +1,97 @@
 {
-  "hero": {
-    "title": "Dépolluons",
-    "minds": "Nos Esprits.",
-    "bodies": "Nos Corps.",
-    "planet": "Notre Planète.",
-    "now": "MAINTENANT !",
-    "joinMovement": "Rejoignez le Mouvement",
-    "learnMore": "En Savoir Plus",
-    "presentationTitle": "Participez à notre prochaine présentation",
-    "presentationDescription": "Découvrez notre mission et comment vous pouvez contribuer à une planète plus propre tout en générant un revenu depuis chez vous."
-  },
-  "nav": {
-    "about": "À Propos",
-    "community": "Communauté",
-    "resources": "Ressources",
-    "packages": "Formules",
-    "dashboard": "Tableau de bord",
-    "settings": "Paramètres",
-    "signIn": "Se Connecter",
-    "signOut": "Se Déconnecter",
-    "getStarted": "Commencer"
+  "auth": {
+    "error": {
+      "logout": "Échec de la déconnexion"
+    },
+    "success": {
+      "logout": "Déconnexion réussie"
+    }
   },
   "crisis": {
-    "title": "La Crise Mondiale du Plastique",
-    "is": "est",
     "big": "ÉNORME",
     "description": "Chaque minute, l'équivalent d'un camion poubelle de plastique est déversé dans nos océans. Le moment d'agir est MAINTENANT.",
+    "is": "est",
     "numbersTitle": "Les Chiffres qui Comptent",
     "source": "Source",
     "stats": {
-      "production": {
-        "value": "500M+",
-        "label": "Tonnes de plastique produites annuellement"
-      },
-      "recycling": {
-        "value": "91%",
-        "label": "Plastique jamais recyclé"
-      },
-      "oceans": {
-        "value": "14M",
-        "label": "Tonnes entrant dans les océans chaque année"
-      },
-      "fish": {
-        "value": "2050",
-        "label": "Année où le plastique dépassera les poissons"
-      },
-      "microplastics": {
-        "value": "500x",
-        "label": "Plus de microplastiques que d'étoiles dans la galaxie"
+      "annual": {
+        "label": "Sacs plastiques utilisés annuellement",
+        "value": "500B"
       },
       "bags": {
-        "value": "5min",
-        "label": "Durée moyenne d'utilisation des sacs plastiques"
+        "label": "Durée moyenne d'utilisation des sacs plastiques",
+        "value": "5min"
       },
-      "annual": {
-        "value": "500B",
-        "label": "Sacs plastiques utilisés annuellement"
+      "fish": {
+        "label": "Année où le plastique dépassera les poissons",
+        "value": "2050"
       },
       "marine": {
-        "value": "100K+",
-        "label": "Mammifères marins affectés par le plastique par an"
+        "label": "Mammifères marins affectés par le plastique par an",
+        "value": "100K+"
+      },
+      "microplastics": {
+        "label": "Plus de microplastiques que d'étoiles dans la galaxie",
+        "value": "500x"
+      },
+      "oceans": {
+        "label": "Tonnes entrant dans les océans chaque année",
+        "value": "14M"
+      },
+      "production": {
+        "label": "Tonnes de plastique produites annuellement",
+        "value": "500M+"
+      },
+      "recycling": {
+        "label": "Plastique jamais recyclé",
+        "value": "91%"
       },
       "temperature": {
-        "value": "1.5°C",
-        "label": "Augmentation de température due à la production de plastique d'ici 2050"
+        "label": "Augmentation de température due à la production de plastique d'ici 2050",
+        "value": "1.5°C"
       }
-    }
+    },
+    "title": "La Crise Mondiale du Plastique"
   },
-  "treaty": {
-    "title": "Traité mondial sur les plastiques – Négociations en cours",
-    "subtitle": "Un instrument juridiquement contraignant contre la pollution plastique en cours de négociation (PNUE, Résolution 5/14)",
-    "description": "Depuis 2022, les pays négocient un traité onusien couvrant l’ensemble du cycle de vie des plastiques — de l’extraction et la production à la conception, l’usage, la gestion des déchets et la pollution (y compris marine). À la fin 2025, aucun accord final n’a été conclu.",
-    "objectives": {
-      "title": "Axes de négociation :",
-      "list": [
-        "Établir des règles mondiales et contraignantes sur tout le cycle de vie",
-        "Décider d’inclure ou non des plafonds/limites sur la production de polymères vierges",
-        "Traiter les substances préoccupantes et additifs toxiques",
-        "Assurer le financement, le soutien technique et le renforcement des capacités",
-        "Arrêter les modalités de décision et les mécanismes d’application"
-      ],
-      "imminent": {
-        "title": "",
-        "description": "",
-        "callToAction": "",
-        "paragraphs": ""
-      }
-    },
-    "sources": {
-      "title": "Sources clés du processus",
-      "unep": {
-        "title": "Programme des Nations Unies pour l’Environnement (PNUE)",
-        "description": "Mandat (Résolution UNEA 5/14), documents des sessions INC et mises à jour"
-      },
-      "science": {
-        "title": "Littérature scientifique",
-        "description": "Tendances de production, impacts sanitaires et environnementaux, évaluations de politiques"
-      },
-      "who": {
-        "title": "Organisation mondiale de la Santé (OMS)",
-        "description": "Impacts sanitaires des plastiques et des substances chimiques ; recommandations de santé publique"
-      }
-    },
-    "quote": {
-      "text": "La dynamique est forte mais l’ambition fait débat. L’efficacité du traité dépendra de sa capacité à agir en amont — production, conception, chimie — et pas seulement en aval sur les déchets.",
-      "author": "— Synthèse des positions à l’INC‑5.2 (Genève, 2025)"
-    }
+  "hero": {
+    "bodies": "Nos Corps.",
+    "joinMovement": "Rejoignez le Mouvement",
+    "learnMore": "En Savoir Plus",
+    "minds": "Nos Esprits.",
+    "now": "MAINTENANT !",
+    "planet": "Notre Planète.",
+    "presentationDescription": "Découvrez notre mission et comment vous pouvez contribuer à une planète plus propre tout en générant un revenu depuis chez vous.",
+    "presentationTitle": "Participez à notre prochaine présentation",
+    "title": "Dépolluons"
   },
   "language": {
     "select": "Choisir la langue"
   },
-  "auth": {
-    "success": {
-      "logout": "Déconnexion réussie"
+  "nav": {
+    "about": "À Propos",
+    "community": "Communauté",
+    "dashboard": "Tableau de bord",
+    "getStarted": "Commencer",
+    "packages": "Formules",
+    "resources": "Ressources",
+    "settings": "Paramètres",
+    "signIn": "Se Connecter",
+    "signOut": "Se Déconnecter"
+  },
+  "treaty": {
+    "description": "Depuis 2022, les pays négocient un traité onusien couvrant l’ensemble du cycle de vie des plastiques — de l’extraction et la production à la conception, l’usage, la gestion des déchets et la pollution (y compris marine). À la fin 2025, aucun accord final n’a été conclu.",
+    "objectives": {
+      "list": "Établir des règles mondiales et contraignantes sur tout le cycle de vie,Décider d’inclure ou non des plafonds/limites sur la production de polymères vierges,Traiter les substances préoccupantes et additifs toxiques,Assurer le financement, le soutien technique et le renforcement des capacités,Arrêter les modalités de décision et les mécanismes d’application",
+      "title": "Axes de négociation :"
     },
-    "error": {
-      "logout": "Échec de la déconnexion"
-    }
+    "quote": {
+      "author": "— Synthèse des positions à l’INC‑5.2 (Genève, 2025)",
+      "text": "La dynamique est forte mais l’ambition fait débat. L’efficacité du traité dépendra de sa capacité à agir en amont — production, conception, chimie — et pas seulement en aval sur les déchets."
+    },
+    "sources": {
+      "title": "Sources clés du processus"
+    },
+    "subtitle": "Un instrument juridiquement contraignant contre la pollution plastique en cours de négociation (PNUE, Résolution 5/14)",
+    "title": "Traité mondial sur les plastiques – Négociations en cours"
   }
 }

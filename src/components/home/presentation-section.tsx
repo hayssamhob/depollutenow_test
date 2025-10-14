@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
 export function PresentationSection() {
-  const { t } = useTranslation();
+  // Use the 'hero' namespace to keep hero-related copy consistent
+  const { t } = useTranslation('hero');
   return (
     <section id="presentation" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -14,10 +15,10 @@ export function PresentationSection() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            {t('hero.presentationTitle')}
+            {t('presentationTitle')}
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            {t('hero.presentationDescription')}
+            {t('presentationDescription')}
           </p>
         </motion.div>
 
