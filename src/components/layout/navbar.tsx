@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { Menu, X, Bell, Settings, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,7 @@ import { signOut } from '@/lib/firebase/auth';
 import { toast } from 'sonner';
 
 export function Navbar() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { user } = useAuth();
@@ -16,9 +18,9 @@ export function Navbar() {
     try {
       await signOut();
       navigate('/');
-      toast.success('Signed out successfully');
+      toast.success(t('auth.success.logout'));
     } catch (error) {
-      toast.error('Failed to sign out');
+      toast.error(t('auth.error.logout'));
     }
   };
 
@@ -43,13 +45,13 @@ export function Navbar() {
                 to="/about"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
-                About
+                {t('nav.about')}
               </Link>
               <Link
                 to="/plan/packages"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
-                Packages
+                {t('nav.packages')}
               </Link>
             
             </div>
@@ -95,7 +97,7 @@ export function Navbar() {
                           role="menuitem"
                           onClick={() => setShowUserMenu(false)}
                         >
-                          Dashboard
+                          {t('nav.dashboard')}
                         </Link>
                         <Link
                           to="/dashboard/settings"
@@ -104,7 +106,7 @@ export function Navbar() {
                           onClick={() => setShowUserMenu(false)}
                         >
                           <Settings className="h-4 w-4 inline-block mr-2" />
-                          Settings
+                          {t('nav.settings')}
                         </Link>
                         <button
                           onClick={handleLogout}
@@ -112,7 +114,7 @@ export function Navbar() {
                           role="menuitem"
                         >
                           <LogOut className="h-4 w-4 inline-block mr-2" />
-                          Sign Out
+                          {t('nav.signOut')}
                         </button>
                       </div>
                     </div>
@@ -123,12 +125,12 @@ export function Navbar() {
               <>
                 <Link to="/auth">
                   <Button variant="ghost" className="text-gray-900 hover:text-green-600">
-                    Login
+                    {t('nav.signIn')}
                   </Button>
                 </Link>
                 <Link to="/auth?mode=register">
                   <Button className="bg-green-600 hover:bg-green-700 text-white">
-                    Get Started
+                    {t('nav.getStarted')}
                   </Button>
                 </Link>
               </>
@@ -153,25 +155,25 @@ export function Navbar() {
               to="/about"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
-              About
+              {t('nav.about')}
             </Link>
             <Link
               to="/plan/packages"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
-              Packages
+              {t('nav.packages')}
             </Link>
             <Link
               to="/community"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
-              Community
+              {t('nav.community')}
             </Link>
             <Link
               to="/resources"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
-              Resources
+              {t('nav.resources')}
             </Link>
           </div>
           <div className="pt-4 pb-3 border-t border-gray-200">
@@ -181,25 +183,25 @@ export function Navbar() {
                   to="/dashboard"
                   className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
                 >
-                  Dashboard
+                  {t('nav.dashboard')}
                 </Link>
                 <button
                   onClick={handleLogout}
                   className="block w-full text-left pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
                 >
-                  Sign Out
+                  {t('nav.signOut')}
                 </button>
               </div>
             ) : (
               <div className="space-y-1 px-3">
                 <Link to="/auth">
                   <Button variant="ghost" className="w-full justify-center text-gray-900">
-                    Login
+                    {t('nav.signIn')}
                   </Button>
                 </Link>
                 <Link to="/auth?mode=register">
                   <Button className="w-full justify-center bg-green-600 hover:bg-green-700 text-white">
-                    Get Started
+                    {t('nav.getStarted')}
                   </Button>
                 </Link>
               </div>

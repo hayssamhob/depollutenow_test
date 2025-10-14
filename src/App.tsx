@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { Navbar } from '@/components/layout/navbar';
 import { Hero } from '@/components/home/hero';
 import { AuthForm } from '@/components/auth/auth-form';
 import { DashboardPage } from '@/pages/dashboard';
@@ -14,7 +13,7 @@ import { CommunityPage } from '@/pages/community';
 import { ResourcesPage } from '@/pages/resources';
 import { CheckoutPage } from '@/pages/payment/checkout';
 import { PaymentSuccessPage } from '@/pages/payment/success';
-import { RequireAuth } from '@/components/auth/require-auth';
+import { FloatingLanguageSwitcher } from '@/components/floating-language-switcher';
 
 export default function App() {
   return (
@@ -22,8 +21,7 @@ export default function App() {
       <Router>
         <AuthProvider>
           <div className="min-h-screen bg-gray-50">
-            <Navbar />
-            <main className="pt-20">
+            <main className="">
               <Routes>
                 <Route path="/" element={<Hero />} />
                 <Route path="/auth" element={
@@ -47,6 +45,7 @@ export default function App() {
             </main>
             <Toaster position="top-center" />
             <VoiceFlowChat />
+            <FloatingLanguageSwitcher />
           </div>
         </AuthProvider>
       </Router>

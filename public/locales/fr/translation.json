@@ -6,12 +6,17 @@
     "planet": "Notre Planète.",
     "now": "MAINTENANT !",
     "joinMovement": "Rejoignez le Mouvement",
-    "learnMore": "En Savoir Plus"
+    "learnMore": "En Savoir Plus",
+    "presentationTitle": "Participez à notre prochaine présentation",
+    "presentationDescription": "Découvrez notre mission et comment vous pouvez contribuer à une planète plus propre tout en générant un revenu depuis chez vous."
   },
   "nav": {
     "about": "À Propos",
     "community": "Communauté",
     "resources": "Ressources",
+    "packages": "Formules",
+    "dashboard": "Tableau de bord",
+    "settings": "Paramètres",
     "signIn": "Se Connecter",
     "signOut": "Se Déconnecter",
     "getStarted": "Commencer"
@@ -25,7 +30,7 @@
     "source": "Source",
     "stats": {
       "production": {
-        "value": "400M+",
+        "value": "500M+",
         "label": "Tonnes de plastique produites annuellement"
       },
       "recycling": {
@@ -63,36 +68,54 @@
     }
   },
   "treaty": {
-    "title": "Traité Historique de l'ONU sur les Plastiques 2024",
-    "subtitle": "Un accord historique pour mettre fin à la pollution plastique dans le monde entier",
-    "description": "L'Assemblée des Nations Unies pour l'environnement a fait l'histoire avec un accord juridiquement contraignant pour traiter l'ensemble du cycle de vie du plastique, de la production à l'élimination. Ce traité novateur marque un tournant crucial dans notre lutte contre la pollution plastique.",
+    "title": "Traité mondial sur les plastiques – Négociations en cours",
+    "subtitle": "Un instrument juridiquement contraignant contre la pollution plastique en cours de négociation (PNUE, Résolution 5/14)",
+    "description": "Depuis 2022, les pays négocient un traité onusien couvrant l’ensemble du cycle de vie des plastiques — de l’extraction et la production à la conception, l’usage, la gestion des déchets et la pollution (y compris marine). À la fin 2025, aucun accord final n’a été conclu.",
     "objectives": {
-      "title": "Objectifs Clés pour 2025 :",
+      "title": "Axes de négociation :",
       "list": [
-        "Réduire la production de plastique de 40% au niveau mondial",
-        "Éliminer les plastiques à usage unique dans les applications non essentielles",
-        "Établir des objectifs de recyclage obligatoires pour tous les États membres",
-        "Créer un fonds mondial pour l'atténuation de la pollution plastique"
-      ]
+        "Établir des règles mondiales et contraignantes sur tout le cycle de vie",
+        "Décider d’inclure ou non des plafonds/limites sur la production de polymères vierges",
+        "Traiter les substances préoccupantes et additifs toxiques",
+        "Assurer le financement, le soutien technique et le renforcement des capacités",
+        "Arrêter les modalités de décision et les mécanismes d’application"
+      ],
+      "imminent": {
+        "title": "",
+        "description": "",
+        "callToAction": "",
+        "paragraphs": ""
+      }
     },
     "sources": {
-      "title": "Sources Faisant Autorité",
+      "title": "Sources clés du processus",
       "unep": {
-        "title": "Programme des Nations Unies pour l'Environnement",
-        "description": "Détails officiels de la résolution et cadre de mise en œuvre"
+        "title": "Programme des Nations Unies pour l’Environnement (PNUE)",
+        "description": "Mandat (Résolution UNEA 5/14), documents des sessions INC et mises à jour"
       },
       "science": {
-        "title": "Revue Science",
-        "description": "Analyse scientifique des impacts du traité et des défis de mise en œuvre"
+        "title": "Littérature scientifique",
+        "description": "Tendances de production, impacts sanitaires et environnementaux, évaluations de politiques"
       },
       "who": {
-        "title": "Organisation Mondiale de la Santé",
-        "description": "Implications pour la santé et recommandations de santé publique"
+        "title": "Organisation mondiale de la Santé (OMS)",
+        "description": "Impacts sanitaires des plastiques et des substances chimiques ; recommandations de santé publique"
       }
     },
     "quote": {
-      "text": "Cet accord est l'accord environnemental multilatéral le plus important depuis l'accord de Paris. C'est une police d'assurance pour cette génération et les suivantes, afin qu'elles puissent vivre avec le plastique et non en être condamnées.",
-      "author": "- Inger Andersen, Directrice Exécutive, PNUE"
+      "text": "La dynamique est forte mais l’ambition fait débat. L’efficacité du traité dépendra de sa capacité à agir en amont — production, conception, chimie — et pas seulement en aval sur les déchets.",
+      "author": "— Synthèse des positions à l’INC‑5.2 (Genève, 2025)"
+    }
+  },
+  "language": {
+    "select": "Choisir la langue"
+  },
+  "auth": {
+    "success": {
+      "logout": "Déconnexion réussie"
+    },
+    "error": {
+      "logout": "Échec de la déconnexion"
     }
   }
 }
