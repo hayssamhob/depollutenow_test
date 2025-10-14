@@ -12,7 +12,10 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { buildI18nBundles } from '../src/lib/translations.js';
+import { createClient } from '@sanity/client';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,6 +24,70 @@ const localesPath = path.join(__dirname, '../public/locales');
 // Ensure locales directory exists
 if (!fs.existsSync(localesPath)) {
   fs.mkdirSync(localesPath, { recursive: true });
+}
+
+// Create Sanity client
+const sanityClient = createClient({
+  projectId: 'zlmud7gz',
+  dataset: 'production',
+  apiVersion: '2025-01-01',
+  useCdn: true,
+});
+
+// Fetch all translation records from Sanity
+async function fetchAllTranslations() {
+  const query = `*[_type == "translation"]{ _id, namespace, key, en, fr, es, ar }`;
+  return sanityClient.fetch(query);
+}
+
+// Build i18next resource bundles by language and namespace
+async function buildI18nBundles() {
+  const docs = await fetchAllTranslations();
+  const bundles = {};
+
+  for (const doc of docs) {
+    let { namespace, key, en, fr, es, ar } = doc;
+    if (!namespace || !key) continue;
+
+    // Normalize legacy 'translation' namespace by splitting 'ns.key'
+    if (namespace === 'translation' && key.includes('.')) {
+      const [nsHead, ...rest] = key.split('.');
+      if (nsHead && rest.length) {
+        namespace = nsHead;
+        key = rest.join('.');
+      }
+    }
+
+    // English
+    if (en) {
+      bundles['en'] ||= {};
+      bundles['en'][namespace] ||= {};
+      bundles['en'][namespace][key] = en;
+    }
+
+    // French
+    if (fr) {
+      bundles['fr'] ||= {};
+      bundles['fr'][namespace] ||= {};
+      bundles['fr'][namespace][key] = fr;
+    }
+
+    // Spanish
+    if (es) {
+      bundles['es'] ||= {};
+      bundles['es'][namespace] ||= {};
+      bundles['es'][namespace][key] = es;
+    }
+
+    // Arabic
+    if (ar) {
+      bundles['ar'] ||= {};
+      bundles['ar'][namespace] ||= {};
+      bundles['ar'][namespace][key] = ar;
+    }
+  }
+
+  return bundles;
 }
 
 /**
@@ -51,16 +118,29 @@ async function syncFromSanity() {
       
       for (const [namespace, translations] of Object.entries(namespaces)) {
         const filePath = path.join(langDir, `${namespace}.json`);
+        
+        // Read existing file if it exists
+        let existingTranslations = {};
+        if (fs.existsSync(filePath)) {
+          try {
+            existingTranslations = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+          } catch (error) {
+            console.warn(`⚠️  Could not parse existing ${language}/${namespace}.json, will overwrite`);
+          }
+        }
+        
+        // Merge: Sanity translations override existing ones
+        const mergedTranslations = { ...existingTranslations, ...translations };
         const keyCount = Object.keys(translations).length;
         
         // Write translation file with pretty formatting
         fs.writeFileSync(
           filePath,
-          JSON.stringify(translations, null, 2) + '\n',
+          JSON.stringify(mergedTranslations, null, 2) + '\n',
           'utf8'
         );
         
-        console.log(`✅ Wrote ${keyCount} keys to ${language}/${namespace}.json`);
+        console.log(`✅ Wrote ${keyCount} keys to ${language}/${namespace}.json (merged with existing)`);
         totalFiles++;
         totalKeys += keyCount;
       }

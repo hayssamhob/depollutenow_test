@@ -8,5 +8,13 @@
   "planet": "Nuestro Planeta.",
   "presentationDescription": "Conoce más sobre nuestra misión y cómo puedes contribuir a un planeta más limpio mientras generas ingresos desde tu hogar.",
   "presentationTitle": "Únete a nuestra próxima presentación",
-  "title": "Descontaminemos"
+  "title": "Descontaminemos",
+  "whatsapp": {
+    "title": "¿No puedes asistir a una presentación en vivo?",
+    "description": "¡Chatea con nosotros por WhatsApp para comenzar!",
+    "button": "Envíanos un mensaje"
+  },
+  "whatsapp.title": "¿No puedes asistir a una presentación en vivo?",
+  "whatsapp.description": "¡Chatea con nosotros por WhatsApp para comenzar!",
+  "whatsapp.button": "Envíanos un mensaje"
 }

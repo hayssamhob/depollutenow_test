@@ -78,6 +78,18 @@
     "signIn": "Sign In",
     "signOut": "Sign Out"
   },
+  "events": {
+    "whatsapp": {
+      "title": "Can't make it to a live presentation?",
+      "subtitle": "No worries — if you can't attend or you're too excited to wait, just reach out to us on WhatsApp. We'll be so happy to chat and get you started!",
+      "button": "Message us on WhatsApp"
+    }
+  },
+  "presentation": {
+    "title": "Join Our Next Presentation",
+    "description": "Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home.",
+    "viewAll": "View all events"
+  },
   "treaty": {
     "description": "Since 2022, countries have been negotiating a UN treaty that addresses the full life cycle of plastics — from raw material extraction and production to design, use, waste management and pollution (including marine). As of late 2025, no final agreement has been reached.",
     "objectives": {

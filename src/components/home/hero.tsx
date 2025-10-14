@@ -134,7 +134,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="flex justify-center">
+          <div className="flex justify-center mb-12">
             <iframe
               src="https://luma.com/embed/calendar/cal-Lvm6i0MtX7U73m1/events?lt=light"
               width="100%"
@@ -151,6 +151,38 @@ export function Hero() {
               title="Depollute Now Presentation Calendar"
               className="w-full max-w-4xl mx-auto"
             />
+          </div>
+
+          {/* WhatsApp CTA Section - Compact Horizontal */}
+          <div className="w-full py-8 bg-white">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-200 rounded-2xl p-6 shadow-md">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex-shrink-0 bg-white p-3 rounded-full border-2 border-green-100 shadow-sm">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 text-green-600">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-gray-900">{t('whatsapp.title')}</h3>
+                      <p className="text-gray-700">{t('whatsapp.description')}</p>
+                    </div>
+                  </div>
+                  <a 
+                    href="https://wa.me/212605625519?text=Hi%20Depollute%20Now!%20I%20am%20interested%20and%20would%20love%20to%20chat%20about%20the%20project." 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-lg shadow-sm hover:shadow transform transition-all hover:-translate-y-0.5"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 h-5 w-5">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    {t('whatsapp.button')}
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

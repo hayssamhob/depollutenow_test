@@ -78,6 +78,13 @@
     "signIn": "Iniciar Sesión",
     "signOut": "Cerrar Sesión"
   },
+  "events": {
+    "whatsapp": {
+      "title": "¿No puedes asistir a una presentación en vivo?",
+      "subtitle": "No hay problema — si no puedes asistir o estás demasiado emocionado para esperar, escríbenos por WhatsApp. ¡Estaremos encantados de hablar y ayudarte a comenzar!",
+      "button": "Escríbenos por WhatsApp"
+    }
+  },
   "treaty": {
     "description": "Desde 2022, los países negocian un tratado de la ONU que aborde todo el ciclo de vida de los plásticos — desde la extracción y producción hasta el diseño, uso, gestión de residuos y la contaminación (incluida la marina). A finales de 2025 no existe aún un acuerdo final.",
     "objectives": {

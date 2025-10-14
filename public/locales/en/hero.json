@@ -9,6 +9,11 @@
   "presentationDescription": "Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home.",
   "presentationTitle": "Join Our Next Presentation",
   "title": "Let's Depollute",
+  "whatsapp": {
+    "title": "Can't make it to a live presentation?",
+    "description": "Chat with us on WhatsApp to get started!",
+    "button": "Message Us"
+  },
   "depolluteNowLogo": "Depollute Now Logo",
   "depolluteNowPresentationCalendar": "Depollute Now Presentation Calendar",
   "componentsuibutton": "@/components/ui/button",
@@ -48,5 +53,8 @@
   "blockTextsmFontmediumTextgray700": "block text-sm font-medium text-gray-700",
   "mt1BlockWfullRoundedmdBordergray300ShadowsmFocusbo": "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500",
   "relativeH400pxOverflowhiddenRoundedlgMt4": "relative h-[400px] overflow-hidden rounded-lg mt-4",
-  "text4xlFontboldTextcenterMb4": "text-4xl font-bold text-center mb-4"
+  "text4xlFontboldTextcenterMb4": "text-4xl font-bold text-center mb-4",
+  "whatsapp.title": "Can't make it to a live presentation?",
+  "whatsapp.description": "Chat with us on WhatsApp to get started!",
+  "whatsapp.button": "Message Us"
 }

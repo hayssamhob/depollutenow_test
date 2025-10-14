@@ -19,7 +19,8 @@
     "auto-extract": "node scripts/auto-extract-all-strings.js",
     "auto-translate": "node scripts/auto-translate-languages.js",
     "sync-to-sanity": "node scripts/sync-all-to-sanity.js",
-    "translate-all": "node scripts/complete-translation-workflow.js"
+    "translate-all": "node scripts/complete-translation-workflow.js",
+    "add-whatsapp-translations": "node scripts/add-whatsapp-cta-translations.js"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, Recycle, Users, DollarSign } from 'lucide-react';
+import { ArrowRight, Leaf, Recycle, Users, DollarSign, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
 
@@ -178,7 +178,7 @@ export function HomePage() {
       </section>
 
       {/* Upcoming Events Section */}
-      <section className="py-16 bg-white">
+      <section id="presentation" className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -188,19 +188,19 @@ export function HomePage() {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Upcoming Events
+              {t('presentation.title')}
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Join our community events and make a difference together
+              {t('presentation.description')}
             </p>
           </motion.div>
-
+          
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-white rounded-xl shadow-lg overflow-hidden"
+            className="bg-white rounded-xl shadow-lg overflow-hidden mb-12"
           >
             <div className="p-2 flex justify-center">
               <iframe
@@ -212,6 +212,8 @@ export function HomePage() {
                 allowFullScreen
                 aria-hidden="false"
                 tabIndex={0}
+                title="Depollute Now Event Calendar"
+                className="w-full max-w-4xl mx-auto"
               />
             </div>
             <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
@@ -221,24 +223,55 @@ export function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-green-600 hover:text-green-700 font-medium"
               >
-                View all events
+                {t('presentation.viewAll')}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </div>
           </motion.div>
+
+          {/* WhatsApp CTA Section - Enhanced Visibility */}
+          <div className="w-full py-12 bg-white">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300 rounded-2xl p-8 shadow-lg relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-green-100 rounded-full -mr-20 -mt-20 opacity-30"></div>
+                <div className="relative z-10">
+                  <div className="text-center">
+                    <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white border-4 border-green-100 mb-6 shadow-md">
+                      <MessageCircle className="h-12 w-12 text-green-600" />
+                    </div>
+                    <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                      {t('events.whatsapp.title')}
+                    </h3>
+                    <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed">
+                      {t('events.whatsapp.subtitle')}
+                    </p>
+                    <Button
+                      size="lg"
+                      className="bg-green-600 hover:bg-green-700 text-white text-lg px-10 py-7 rounded-full inline-flex items-center shadow-lg hover:shadow-xl transform transition-all hover:-translate-y-1 hover:scale-105"
+                      onClick={() => window.open('https://wa.me/212605625519?text=Hi%20Depollute%20Now!%20I%20am%20interested%20and%20would%20love%20to%20chat%20about%20the%20project.', '_blank')}
+                    >
+                      <MessageCircle className="mr-3 h-6 w-6" />
+                      <span className="text-lg font-semibold">{t('events.whatsapp.button')}</span>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="mt-12 text-center"
+            className="text-center"
           >
             <h3 className="text-xl font-semibold text-gray-900 mb-4">
               Want to host your own event?
             </h3>
             <Button 
               variant="outline" 
+              size="lg"
               className="border-2 border-green-600 text-green-600 hover:bg-green-50 text-lg px-8 py-6 rounded-full transition-all duration-300 hover:shadow-md"
               onClick={() => window.open('mailto:events@depollutenow.org?subject=Event Hosting Inquiry')}
             >
