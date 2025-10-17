@@ -25,7 +25,7 @@ export function TreatySection() {
             viewport={{ once: true }}
             className="text-4xl font-bold text-gray-900 mb-4"
           >
-            {t("title")}
+            {t("title", { defaultValue: "Global Plastics Treaty" })}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -34,7 +34,7 @@ export function TreatySection() {
             transition={{ delay: 0.2 }}
             className="text-xl text-gray-600 max-w-3xl mx-auto"
           >
-            {t("subtitle")}
+            {t("subtitle", { defaultValue: "A binding UN agreement to end plastic pollution" })}
           </motion.p>
         </div>
 
@@ -45,10 +45,10 @@ export function TreatySection() {
             className={"prose max-w-none " + (isRTL ? "text-right" : "")}
           >
             <h3 className="text-2xl font-bold mt-8 mb-4">
-              {t("objectives.title")}
+              {t("objectives.title", { defaultValue: "Objectives" })}
             </h3>
             <p className="text-green-700 mb-4">
-              {t("objectives.imminent.paragraphs")}
+              {t("objectives.imminent.paragraphs", { defaultValue: "" })}
             </p>
             <ul className={"space-y-2 " + (isRTL ? "flex-row-reverse" : "")}>
               {(() => {
@@ -107,7 +107,7 @@ export function TreatySection() {
           >
             <div className="bg-white p-6 rounded-lg shadow-lg">
               <h3 className="text-xl font-bold mb-4">
-                {t("sources.title")}
+                {t("sources.title", { defaultValue: "Sources" })}
               </h3>
               <div className="space-y-4">
                 <a
@@ -124,10 +124,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        {t('sources.links.corporateAccountability.title')}
+                        {t('sources.links.corporateAccountability.title', { defaultValue: 'Corporate Accountability: Black Box Report' })}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        {t('sources.links.corporateAccountability.description')}
+                        {t('sources.links.corporateAccountability.description', { defaultValue: 'Report highlighting corporate responsibility in plastics' })}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -147,10 +147,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        {t('sources.links.seiMinderoo.title')}
+                        {t('sources.links.seiMinderoo.title', { defaultValue: 'SEI & Minderoo: Single-use plastic waste' })}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        {t('sources.links.seiMinderoo.description')}
+                        {t('sources.links.seiMinderoo.description', { defaultValue: 'Analysis of top contributors to single‑use plastic waste' })}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -170,10 +170,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        {t('sources.links.asYouSow.title')}
+                        {t('sources.links.asYouSow.title', { defaultValue: 'As You Sow: Plastic Promises Scorecard' })}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        {t('sources.links.asYouSow.description')}
+                        {t('sources.links.asYouSow.description', { defaultValue: 'Corporate accountability scorecard on plastic commitments' })}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -193,10 +193,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        {t('sources.links.civilSocietyCoalition.title')}
+                        {t('sources.links.civilSocietyCoalition.title', { defaultValue: 'Civil Society Coalition for the Plastics Treaty' })}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        {t('sources.links.civilSocietyCoalition.description')}
+                        {t('sources.links.civilSocietyCoalition.description', { defaultValue: 'Coalition resources and updates on the treaty process' })}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -216,10 +216,10 @@ export function TreatySection() {
                   >
                     <div>
                       <h4 className="font-medium text-gray-900">
-                        {t('sources.links.wwf.title')}
+                        {t('sources.links.wwf.title', { defaultValue: 'WWF: Global Plastics Treaty' })}
                       </h4>
                       <p className="text-sm text-gray-500">
-                        {t('sources.links.wwf.description')}
+                        {t('sources.links.wwf.description', { defaultValue: 'WWF overview and advocacy for a strong treaty' })}
                       </p>
                     </div>
                     <ExternalLink className="h-5 w-5 text-gray-400" />
@@ -237,10 +237,10 @@ export function TreatySection() {
           className="relative max-w-3xl mx-auto text-center"
         >
           <p className="text-xl italic text-gray-900 mb-4">
-            {t("quote.text")}
+            {t("quote.text", { defaultValue: "We only have one planet. It’s time for a binding global agreement to end plastic pollution." })}
           </p>
           <cite className="block text-gray-600">
-            {t("quote.author")}
+            {t("quote.author", { defaultValue: "— United Nations" })}
           </cite>
         </motion.blockquote>
       </div>
