@@ -20,7 +20,10 @@
     "auto-translate": "node scripts/auto-translate-languages.js",
     "sync-to-sanity": "node scripts/sync-all-to-sanity.js",
     "translate-all": "node scripts/complete-translation-workflow.js",
-    "add-whatsapp-translations": "node scripts/add-whatsapp-cta-translations.js"
+    "add-whatsapp-translations": "node scripts/add-whatsapp-cta-translations.js",
+    "i18n:auto": "node scripts/auto-i18n.js",
+    "i18n:sync-to-sanity": "node scripts/sync-to-sanity.js",
+    "i18n:sync-from-sanity": "node scripts/sync-from-sanity.js"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",
@@ -55,6 +58,10 @@
     "zustand": "^4.5.2"
   },
   "devDependencies": {
+    "@babel/generator": "^7.28.3",
+    "@babel/parser": "^7.28.4",
+    "@babel/traverse": "^7.28.4",
+    "@babel/types": "^7.28.4",
     "@sanity/cli": "^4.3.0",
     "@types/node": "^20.11.24",
     "@types/react": "^18.2.56",

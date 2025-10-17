@@ -15,6 +15,7 @@ import { CheckoutPage } from '@/pages/payment/checkout';
 import { PaymentSuccessPage } from '@/pages/payment/success';
 import { FloatingLanguageSwitcher } from '@/components/floating-language-switcher';
 import { RequireAuth } from '@/components/auth/require-auth';
+import { TranslationManagerButton } from '@/components/admin/TranslationManagerButton';
 
 export default function App() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
             <Toaster position="top-center" />
             <VoiceFlowChat />
             <FloatingLanguageSwitcher />
+            <TranslationManagerButton />
           </div>
         </AuthProvider>
       </Router>
