@@ -2,7 +2,6 @@ import { defineConfig } from 'sanity'
 import { deskTool } from 'sanity/desk'
 import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemaTypes'
-import {documentInternationalization} from '@sanity/document-internationalization'
 
 export default defineConfig({
   name: 'depollute-cms',
@@ -42,13 +41,6 @@ export default defineConfig({
           ]),
     }),
     visionTool(),
-    documentInternationalization({
-      supportedLanguages: [
-        {id: 'en', title: 'English'},
-        {id: 'fr', title: 'Français'},
-      ],
-      schemaTypes: ['page','heroSection','presentationSection','treatySection'],
-    }),
   ],
   schema: {
     types: schemaTypes,
