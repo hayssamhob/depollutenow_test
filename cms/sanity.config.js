@@ -3,6 +3,73 @@ import { deskTool } from 'sanity/desk'
 import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemaTypes'
 
+/**
+ * Custom desk structure for better organization
+ * Following Sanity best practices for content management
+ */
+const deskStructure = (S) =>
+  S.list()
+    .title('Content Management')
+    .items([
+      // Homepage Sections (Singletons)
+      S.listItem()
+        .title('🏠 Homepage')
+        .child(
+          S.list()
+            .title('Homepage Sections')
+            .items([
+              S.listItem()
+                .title('Hero Section')
+                .icon(() => '🎯')
+                .child(
+                  S.document()
+                    .schemaType('heroSection')
+                    .documentId('heroSection')
+                ),
+              S.listItem()
+                .title('Crisis Section')
+                .icon(() => '🌍')
+                .child(
+                  S.document()
+                    .schemaType('crisisSection')
+                    .documentId('crisisSection')
+                ),
+              S.listItem()
+                .title('Treaty Section')
+                .icon(() => '📜')
+                .child(
+                  S.document()
+                    .schemaType('treatySection')
+                    .documentId('treatySection')
+                ),
+            ])
+        ),
+
+      S.divider(),
+
+      // Site Settings (Singleton)
+      S.listItem()
+        .title('⚙️ Site Settings')
+        .icon(() => '⚙️')
+        .child(
+          S.document()
+            .schemaType('siteSettings')
+            .documentId('siteSettings')
+        ),
+
+      S.divider(),
+
+      // Legacy Translations (during migration)
+      S.listItem()
+        .title('🔧 Legacy Translations')
+        .icon(() => '🔧')
+        .child(
+          S.documentList()
+            .title('Legacy Translations')
+            .filter('_type == "translation"')
+        ),
+    ])
+
 export default defineConfig({
   name: 'depollute-cms',
   title: 'Depollute Now CMS',
@@ -10,35 +77,7 @@ export default defineConfig({
   dataset: 'production',
   plugins: [
     deskTool({
-      structure: (S) =>
-        S.list()
-          .title('Content')
-          .items([
-            // Add a visual divider
-            S.divider(),
-            
-            // Translations
-            S.listItem()
-              .title('Translations')
-              .child(
-                S.documentList()
-                  .title('Translations')
-                  .filter('_type == "translation"')
-                  .child((documentId) =>
-                    S.document()
-                      .documentId(documentId)
-                      .schemaType('translation')
-                  )
-              ),
-              
-            // Add a divider
-            S.divider(),
-            
-            // All other document types
-            ...S.documentTypeListItems().filter(
-              (listItem) => !['translation'].includes(listItem.getId() || '')
-            ),
-          ]),
+      structure: deskStructure
     }),
     visionTool(),
   ],
