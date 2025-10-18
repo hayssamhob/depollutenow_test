@@ -98,7 +98,10 @@ export function EditableTranslation({
 
   return (
     <span
-      onClick={handleClick}
+      onClick={(e) => {
+        e.stopPropagation(); // Prevent button click when editing
+        handleClick();
+      }}
       className="inline-flex items-center gap-1 cursor-pointer hover:bg-blue-50 hover:outline hover:outline-2 hover:outline-blue-300 rounded px-1 transition-all group"
       title="Click to edit"
     >

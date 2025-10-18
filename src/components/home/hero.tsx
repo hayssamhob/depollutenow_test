@@ -118,9 +118,7 @@ export function Hero() {
                 size="lg"
                 className="min-w-[200px] bg-green-600 hover:bg-green-700 text-white"
               >
-                <EditableTranslation translationKey="joinMovement" namespace="hero">
-                  {t('joinMovement')}
-                </EditableTranslation>
+                {t('joinMovement')}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
@@ -130,9 +128,7 @@ export function Hero() {
                 size="lg"
                 className="min-w-[200px] border-2 border-white text-white bg-transparent hover:bg-white hover:text-gray-900 transition-all duration-200"
               >
-                <EditableTranslation translationKey="learnMore" namespace="hero">
-                  {t('learnMore')}
-                </EditableTranslation>
+                {t('learnMore')}
               </Button>
             </a>
           </motion.div>
@@ -142,10 +138,14 @@ export function Hero() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              {t('presentationTitle')}
+              <EditableTranslation translationKey="presentationTitle" namespace="hero">
+                {t('presentationTitle')}
+              </EditableTranslation>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              {t('presentationDescription')}
+              <EditableTranslation translationKey="presentationDescription" namespace="hero">
+                {t('presentationDescription')}
+              </EditableTranslation>
             </p>
           </div>
 

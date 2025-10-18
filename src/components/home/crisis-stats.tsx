@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { EditableTranslation } from '@/components/i18n/EditableTranslation';
 import { 
   Factory,
   Recycle,
@@ -128,7 +129,9 @@ export function CrisisStats() {
             transition={{ duration: 0.8 }}
             className="text-3xl md:text-4xl font-bold text-white mb-2"
           >
-            {t('title')}
+            <EditableTranslation translationKey="title" namespace="crisis">
+              {t('title')}
+            </EditableTranslation>
           </motion.h2>
           <motion.div
             initial={{ opacity: 0 }}
@@ -137,7 +140,9 @@ export function CrisisStats() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-2xl md:text-3xl text-white/60 -mb-4"
           >
-            {t('is')}
+            <EditableTranslation translationKey="is" namespace="crisis">
+              {t('is')}
+            </EditableTranslation>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
@@ -146,7 +151,9 @@ export function CrisisStats() {
             transition={{ duration: 1, delay: 0.3, type: "spring", bounce: 0.4 }}
             className="font-black text-[8rem] md:text-[12rem] leading-none tracking-tighter text-white opacity-10"
           >
-            {t('big')}
+            <EditableTranslation translationKey="big" namespace="crisis">
+              {t('big')}
+            </EditableTranslation>
           </motion.div>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
