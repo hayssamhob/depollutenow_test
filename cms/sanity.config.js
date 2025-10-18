@@ -35,12 +35,36 @@ const deskStructure = (S) =>
                     .documentId('crisisSection')
                 ),
               S.listItem()
+                .title('Crisis Statistics')
+                .icon(() => '📊')
+                .child(
+                  S.document()
+                    .schemaType('crisisStatsSection')
+                    .documentId('crisisStatsSection')
+                ),
+              S.listItem()
+                .title('Manifesto ("We Are Solution")')
+                .icon(() => '💪')
+                .child(
+                  S.document()
+                    .schemaType('manifestoSection')
+                    .documentId('manifestoSection')
+                ),
+              S.listItem()
                 .title('Treaty Section')
                 .icon(() => '📜')
                 .child(
                   S.document()
                     .schemaType('treatySection')
                     .documentId('treatySection')
+                ),
+              S.listItem()
+                .title('Presentation & Events')
+                .icon(() => '📅')
+                .child(
+                  S.document()
+                    .schemaType('presentationSection')
+                    .documentId('presentationSection')
                 ),
             ])
         ),
