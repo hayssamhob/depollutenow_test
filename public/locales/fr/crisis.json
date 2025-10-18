@@ -42,5 +42,23 @@
       "value": "1.5°C"
     }
   },
-  "title": "La Crise Mondiale du Plastique"
+  "title": "La Crise Mondiale du Plastique",
+  "stats.production.value": "500M+",
+  "stats.production.label": "Tonnes de plastique produites annuellement",
+  "stats.recycling.value": "91%",
+  "stats.recycling.label": "Plastique jamais recyclé",
+  "stats.oceans.value": "14M",
+  "stats.oceans.label": "Tonnes entrant dans les océans chaque année",
+  "stats.fish.value": "2050",
+  "stats.fish.label": "Année où le plastique dépassera les poissons",
+  "stats.microplastics.value": "500x",
+  "stats.microplastics.label": "Plus de microplastiques que d'étoiles dans la galaxie",
+  "stats.bags.value": "5min",
+  "stats.bags.label": "Durée moyenne d'utilisation des sacs plastiques",
+  "stats.annual.value": "500B",
+  "stats.annual.label": "Sacs plastiques utilisés annuellement",
+  "stats.marine.value": "100K+",
+  "stats.marine.label": "Mammifères marins affectés par le plastique par an",
+  "stats.temperature.value": "1.5°C",
+  "stats.temperature.label": "Augmentation de température due à la production de plastique d'ici 2050"
 }

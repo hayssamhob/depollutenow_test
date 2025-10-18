@@ -42,5 +42,23 @@
       "value": "1.5°C"
     }
   },
-  "title": "أزمة البلاستيك العالمية"
+  "title": "أزمة البلاستيك العالمية",
+  "stats.production.value": "500M+",
+  "stats.production.label": "طن من البلاستيك يُنتج سنوياً",
+  "stats.recycling.value": "91%",
+  "stats.recycling.label": "من البلاستيك لم يُعد تدويره مطلقاً",
+  "stats.oceans.value": "14M",
+  "stats.oceans.label": "طن يدخل المحيطات سنوياً",
+  "stats.fish.value": "2050",
+  "stats.fish.label": "العام الذي سيتجاوز فيه البلاستيك وزن الأسماك",
+  "stats.microplastics.value": "500x",
+  "stats.microplastics.label": "ميكروبلاستيك أكثر من النجوم في المجرّة",
+  "stats.bags.value": "5min",
+  "stats.bags.label": "متوسط زمن استخدام الأكياس البلاستيكية",
+  "stats.annual.value": "500B",
+  "stats.annual.label": "كيس بلاستيكي يُستخدم سنوياً",
+  "stats.marine.value": "100K+",
+  "stats.marine.label": "حيوان بحري يتأثر بالبلاستيك سنوياً",
+  "stats.temperature.value": "1.5°C",
+  "stats.temperature.label": "ارتفاع الحرارة من إنتاج البلاستيك بحلول 2050"
 }
