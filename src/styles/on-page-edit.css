@@ -1,0 +1,39 @@
+/* On-Page Edit Mode Styles */
+body.on-page-edit-mode {
+  cursor: help;
+}
+
+body.on-page-edit-mode::before {
+  content: '✏️ ON-PAGE EDITING MODE - Click any text to edit';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  color: white;
+  padding: 8px 16px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+body.on-page-edit-mode main {
+  margin-top: 40px;
+}
+
+/* Make edit mode visually obvious */
+body.on-page-edit-mode * {
+  outline-offset: -2px;
+}

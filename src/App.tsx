@@ -16,12 +16,14 @@ import { PaymentSuccessPage } from '@/pages/payment/success';
 import { FloatingLanguageSwitcher } from '@/components/floating-language-switcher';
 import { RequireAuth } from '@/components/auth/require-auth';
 import { TranslationManagerButton } from '@/components/admin/TranslationManagerButton';
+import { OnPageEditProvider } from '@/contexts/OnPageEditContext';
 
 export default function App() {
   return (
     <TranslationProvider>
-      <Router>
-        <AuthProvider>
+      <OnPageEditProvider>
+        <Router>
+          <AuthProvider>
           <div className="min-h-screen bg-gray-50">
             <main className="">
               <Routes>
@@ -52,6 +54,7 @@ export default function App() {
           </div>
         </AuthProvider>
       </Router>
+      </OnPageEditProvider>
     </TranslationProvider>
   );
 }

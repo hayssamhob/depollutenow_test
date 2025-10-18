@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search, Save, RefreshCw, Download, Upload, Check, X, Edit2, Globe } from 'lucide-react';
+import { Search, Save, RefreshCw, Download, Upload, Check, X, Edit2, Globe, AlertCircle, Sparkles, Wand2, MousePointerClick } from 'lucide-react';
+import { useOnPageEdit } from '@/contexts/OnPageEditContext';
 
 interface Translation {
   key: string;
@@ -17,6 +18,7 @@ interface TranslationManagerProps {
 
 export function TranslationManager({ onClose }: TranslationManagerProps) {
   const { i18n } = useTranslation();
+  const { isEditMode, setEditMode } = useOnPageEdit();
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [filteredTranslations, setFilteredTranslations] = useState<Translation[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -26,6 +28,9 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
   const [editValue, setEditValue] = useState('');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [namespaces, setNamespaces] = useState<string[]>([]);
+  const [showMissingOnly, setShowMissingOnly] = useState(false);
+  const [translationStats, setTranslationStats] = useState({ total: 0, missing: 0, complete: 0 });
+  const [isTranslating, setIsTranslating] = useState(false);
 
   const languages = [
     { code: 'en', name: 'English', flag: '🇬🇧' },
@@ -40,7 +45,8 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
 
   useEffect(() => {
     filterTranslations();
-  }, [searchTerm, selectedNamespace, translations]);
+    calculateStats();
+  }, [searchTerm, selectedNamespace, translations, showMissingOnly]);
 
   const loadTranslations = async () => {
     try {
@@ -134,7 +140,35 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
       );
     }
 
+    if (showMissingOnly) {
+      filtered = filtered.filter(t => !t.en || !t.fr || !t.es || !t.ar);
+    }
+
     setFilteredTranslations(filtered);
+  };
+
+  const calculateStats = () => {
+    const total = translations.length * 4; // 4 languages
+    let complete = 0;
+    translations.forEach(t => {
+      if (t.en) complete++;
+      if (t.fr) complete++;
+      if (t.es) complete++;
+      if (t.ar) complete++;
+    });
+    const missing = total - complete;
+    setTranslationStats({ total, missing, complete });
+  };
+
+  const isMissing = (value: string) => !value || value.trim() === '';
+
+  const getMissingCount = (translation: Translation) => {
+    let count = 0;
+    if (isMissing(translation.en)) count++;
+    if (isMissing(translation.fr)) count++;
+    if (isMissing(translation.es)) count++;
+    if (isMissing(translation.ar)) count++;
+    return count;
   };
 
   const handleEdit = (translation: Translation, lang: string) => {
@@ -229,6 +263,79 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
     link.click();
   };
 
+  const handleAutoTranslate = async () => {
+    setIsTranslating(true);
+    setSaveStatus('saving');
+    
+    try {
+      const missingTranslations: Array<{
+        namespace: string;
+        key: string;
+        lang: string;
+        sourceText: string;
+      }> = [];
+
+      // Collect all missing translations
+      translations.forEach(t => {
+        const sourceText = t.en || t.fr || t.es || t.ar || '';
+        if (!sourceText) return;
+
+        if (isMissing(t.fr)) missingTranslations.push({ namespace: t.namespace, key: t.key, lang: 'fr', sourceText });
+        if (isMissing(t.es)) missingTranslations.push({ namespace: t.namespace, key: t.key, lang: 'es', sourceText });
+        if (isMissing(t.ar)) missingTranslations.push({ namespace: t.namespace, key: t.key, lang: 'ar', sourceText });
+      });
+
+      if (missingTranslations.length === 0) {
+        alert('All translations are complete!');
+        setIsTranslating(false);
+        setSaveStatus('idle');
+        return;
+      }
+
+      // Batch translate (process in chunks of 10)
+      const chunkSize = 10;
+      for (let i = 0; i < missingTranslations.length; i += chunkSize) {
+        const chunk = missingTranslations.slice(i, i + chunkSize);
+        
+        const response = await fetch('/api/translations/auto-translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ translations: chunk })
+        });
+
+        if (!response.ok) {
+          throw new Error('Translation failed');
+        }
+
+        const result = await response.json();
+        
+        // Update local state with translated content
+        setTranslations(prev => {
+          const updated = [...prev];
+          result.translated.forEach((trans: any) => {
+            const index = updated.findIndex(t => t.namespace === trans.namespace && t.key === trans.key);
+            if (index !== -1) {
+              updated[index] = { ...updated[index], [trans.lang]: trans.translation };
+            }
+          });
+          return updated;
+        });
+      }
+
+      // Sync to Sanity
+      await handleSyncToSanity();
+      
+      setSaveStatus('saved');
+      setTimeout(() => setSaveStatus('idle'), 2000);
+    } catch (error) {
+      console.error('Error auto-translating:', error);
+      setSaveStatus('error');
+      setTimeout(() => setSaveStatus('idle'), 3000);
+    } finally {
+      setIsTranslating(false);
+    }
+  };
+
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-2xl w-full max-w-7xl max-h-[90vh] flex flex-col">
@@ -246,6 +353,45 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
           >
             <X className="h-6 w-6" />
           </button>
+        </div>
+
+        {/* Translation Stats */}
+        <div className="px-6 pt-6 pb-4 bg-gradient-to-r from-blue-50 to-purple-50 border-b border-gray-200">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                <span className="text-sm font-medium text-gray-700">
+                  Complete: {translationStats.complete}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                <span className="text-sm font-medium text-gray-700">
+                  Missing: {translationStats.missing}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                <span className="text-sm font-medium text-gray-700">
+                  Total: {translationStats.total}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-700">
+                Progress: {translationStats.total > 0 
+                  ? Math.round((translationStats.complete / translationStats.total) * 100) 
+                  : 0}%
+              </span>
+              <div className="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-green-500 to-blue-500 transition-all duration-500"
+                  style={{ width: `${translationStats.total > 0 ? (translationStats.complete / translationStats.total) * 100 : 0}%` }}
+                ></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="p-6 border-b border-gray-200 space-y-4">
@@ -312,6 +458,51 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
               <Download className="h-4 w-4" />
               Export JSON
             </button>
+            <button
+              onClick={handleAutoTranslate}
+              disabled={isTranslating || saveStatus === 'saving' || translationStats.missing === 0}
+              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 disabled:from-gray-400 disabled:to-gray-400 transition-colors"
+            >
+              {isTranslating ? (
+                <>
+                  <RefreshCw className="h-4 w-4 animate-spin" />
+                  Translating...
+                </>
+              ) : (
+                <>
+                  <Wand2 className="h-4 w-4" />
+                  AI Auto-Translate ({translationStats.missing})
+                </>
+              )}
+            </button>
+            <label className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={showMissingOnly}
+                onChange={(e) => setShowMissingOnly(e.target.checked)}
+                className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
+              />
+              <AlertCircle className="h-4 w-4 text-orange-500" />
+              <span className="text-sm font-medium">Show Missing Only</span>
+            </label>
+            <button
+              onClick={() => {
+                setEditMode(!isEditMode);
+                if (!isEditMode) {
+                  onClose?.();
+                }
+              }}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+                isEditMode
+                  ? 'bg-orange-600 text-white hover:bg-orange-700'
+                  : 'bg-white border border-gray-300 hover:bg-gray-50'
+              }`}
+            >
+              <MousePointerClick className="h-4 w-4" />
+              <span className="text-sm font-medium">
+                {isEditMode ? 'Disable' : 'Enable'} On-Page Editing
+              </span>
+            </button>
             {saveStatus === 'saved' && (
               <div className="flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-lg">
                 <Check className="h-4 w-4" />
@@ -360,8 +551,9 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
                       const isEditing = editingKey === `${translation.namespace}.${translation.key}.${lang.code}`;
                       const value = translation[lang.code as keyof Translation] as string;
 
+                      const missing = isMissing(value);
                       return (
-                        <td key={lang.code} className="px-4 py-3 text-sm">
+                        <td key={lang.code} className={`px-4 py-3 text-sm ${missing ? 'bg-red-50' : ''}`}>
                           {isEditing ? (
                             <div className="flex gap-2">
                               <input
@@ -387,7 +579,8 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
                             </div>
                           ) : (
                             <div className="flex items-center gap-2 group">
-                              <span className={`flex-1 ${!value && 'text-gray-400 italic'}`} dir={lang.code === 'ar' ? 'rtl' : 'ltr'}>
+                              {missing && <AlertCircle className="h-4 w-4 text-red-500 flex-shrink-0" />}
+                              <span className={`flex-1 ${missing ? 'text-red-600 font-medium' : ''}`} dir={lang.code === 'ar' ? 'rtl' : 'ltr'}>
                                 {value || 'Not translated'}
                               </span>
                               <button
