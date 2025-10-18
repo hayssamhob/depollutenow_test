@@ -5,6 +5,7 @@ import { CrisisStats } from "./crisis-stats";
 import { TreatySection } from "./treaty-section";
 import { WeAreSolutionSection } from "./we-are-solution";
 import { useTranslation } from "react-i18next";
+import { EditableTranslation } from "@/components/i18n/EditableTranslation";
 
 export function Hero() {
   // Use the 'hero' namespace so keys resolve from that bundle (Sanity-backed)
@@ -60,7 +61,9 @@ export function Hero() {
             className="text-4xl md:text-6xl font-bold text-white mb-8"
           >
             <span className="block text-white text-shadow-lg glow-white">
-              {t('title')}
+              <EditableTranslation translationKey="title" namespace="hero">
+                {t('title')}
+              </EditableTranslation>
             </span>
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
@@ -68,7 +71,9 @@ export function Hero() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="block text-3xl md:text-4xl mt-4 text-green-400 glow-green"
             >
-              {t('minds')}
+              <EditableTranslation translationKey="minds" namespace="hero">
+                {t('minds')}
+              </EditableTranslation>
             </motion.span>
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
@@ -76,7 +81,9 @@ export function Hero() {
               transition={{ delay: 0.6, duration: 0.5 }}
               className="block text-4xl md:text-5xl mt-2 text-blue-400 glow-blue"
             >
-              {t('bodies')}
+              <EditableTranslation translationKey="bodies" namespace="hero">
+                {t('bodies')}
+              </EditableTranslation>
             </motion.span>
             <motion.span
               initial={{ opacity: 0, scale: 0.9 }}
@@ -84,7 +91,9 @@ export function Hero() {
               transition={{ delay: 0.9, duration: 0.5 }}
               className="block text-5xl md:text-6xl mt-2 text-yellow-400 glow-yellow"
             >
-              {t('planet')}
+              <EditableTranslation translationKey="planet" namespace="hero">
+                {t('planet')}
+              </EditableTranslation>
             </motion.span>
             <motion.span
               initial={{ opacity: 0, scale: 0.5 }}
@@ -92,7 +101,9 @@ export function Hero() {
               transition={{ delay: 1.2, duration: 0.8, type: "spring" }}
               className="block mt-4 now-text leading-none tracking-tight whitespace-nowrap text-[clamp(5rem,10vw,11rem)] md:text-[clamp(7rem,12vw,13rem)]"
             >
-              {t('now')}
+              <EditableTranslation translationKey="now" namespace="hero">
+                {t('now')}
+              </EditableTranslation>
             </motion.span>
           </motion.h1>
 
@@ -107,7 +118,9 @@ export function Hero() {
                 size="lg"
                 className="min-w-[200px] bg-green-600 hover:bg-green-700 text-white"
               >
-                {t('joinMovement')}
+                <EditableTranslation translationKey="joinMovement" namespace="hero">
+                  {t('joinMovement')}
+                </EditableTranslation>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
@@ -117,7 +130,9 @@ export function Hero() {
                 size="lg"
                 className="min-w-[200px] border-2 border-white text-white bg-transparent hover:bg-white hover:text-gray-900 transition-all duration-200"
               >
-                {t('learnMore')}
+                <EditableTranslation translationKey="learnMore" namespace="hero">
+                  {t('learnMore')}
+                </EditableTranslation>
               </Button>
             </a>
           </motion.div>

@@ -16,6 +16,31 @@ function extractTextFromJSX(node) {
   return text;
 }
 
+function shouldSkipText(text) {
+  // Skip if text is empty or too short
+  if (!text || text.length < 3) return true;
+  
+  // Skip if it's a file path
+  if (text.includes('/') || text.includes('\\')) return true;
+  
+  // Skip if it's a component import path
+  if (text.startsWith('@/') || text.startsWith('./') || text.startsWith('../')) return true;
+  
+  // Skip if it's all lowercase with no spaces (likely a CSS class or technical key)
+  if (text === text.toLowerCase() && !text.includes(' ')) return true;
+  
+  // Skip if it contains special characters suggesting it's code
+  if (text.includes('::') || text.includes('->') || text.includes('=>')) return true;
+  
+  // Skip if it's just numbers or symbols
+  if (/^[\d\s\-_]+$/.test(text)) return true;
+  
+  // Skip if it looks like a CSS selector or technical identifier
+  if (/^[a-z]+[A-Z]/.test(text)) return true; // camelCase
+  
+  return false;
+}
+
 function generateKeyFromText(text, componentName, index) {
   const sanitized = text
     .toLowerCase()
@@ -83,7 +108,7 @@ function processComponent(filePath) {
   traverse(ast, {
     JSXText(path) {
       const text = path.node.value.trim();
-      if (text && text.length > 1 && !/^[{}<>]+$/.test(text)) {
+      if (text && text.length > 1 && !/^[{}<>]+$/.test(text) && !shouldSkipText(text)) {
         const key = generateKeyFromText(text, componentName, textNodeIndex++);
         
         const tCall = t.jSXExpressionContainer(
