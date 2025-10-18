@@ -68,29 +68,29 @@ export function EditableTranslation({
 
   if (isEditing) {
     return (
-      <span className="inline-flex items-center gap-2 bg-blue-50 border-2 border-blue-300 rounded px-2 py-1">
+      <span className="inline-flex items-center gap-2 bg-blue-100 border-2 border-blue-500 rounded px-3 py-2 shadow-lg">
         <input
           ref={inputRef}
           type="text"
           value={editValue}
           onChange={(e) => setEditValue(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="bg-white border border-blue-300 rounded px-2 py-1 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          style={{ minWidth: '200px' }}
+          className="bg-white border-2 border-blue-400 rounded px-3 py-2 text-base font-medium text-gray-900 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
+          style={{ minWidth: '300px', color: '#111827' }}
         />
         <button
           onClick={handleSave}
-          className="p-1 text-green-600 hover:bg-green-100 rounded transition-colors"
+          className="p-2 text-white bg-green-600 hover:bg-green-700 rounded transition-colors shadow-md"
           title="Save (Enter)"
         >
-          <Check className="h-4 w-4" />
+          <Check className="h-5 w-5" />
         </button>
         <button
           onClick={handleCancel}
-          className="p-1 text-red-600 hover:bg-red-100 rounded transition-colors"
+          className="p-2 text-white bg-red-600 hover:bg-red-700 rounded transition-colors shadow-md"
           title="Cancel (Esc)"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" />
         </button>
       </span>
     );

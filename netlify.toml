@@ -16,6 +16,13 @@
   VITE_FIREBASE_APP_ID = "1:821613191290:web:874d70280b1726cbe71bc3"
   VITE_FIREBASE_MEASUREMENT_ID = "G-SPV57BGLTR"
 
+# API redirects for translation functions
+[[redirects]]
+  from = "/api/translations/*"
+  to = "/.netlify/functions/translations-:splat"
+  status = 200
+  force = true
+
 # Required for Netlify CMS
 [[redirects]]
   from = "/admin/*"

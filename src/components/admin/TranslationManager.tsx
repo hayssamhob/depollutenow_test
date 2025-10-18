@@ -202,7 +202,7 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
   };
 
   const saveToBackend = async (namespace: string, key: string, lang: string, value: string) => {
-    const response = await fetch('/api/translations/update', {
+    const response = await fetch('/.netlify/functions/translations-update', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ namespace, key, lang, value })
@@ -221,7 +221,7 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
   const handleSyncToSanity = async () => {
     setSaveStatus('saving');
     try {
-      const response = await fetch('/api/translations/sync-to-sanity', { method: 'POST' });
+      const response = await fetch('/.netlify/functions/sync-to-sanity', { method: 'POST' });
       if (response.ok) {
         setSaveStatus('saved');
         setTimeout(() => setSaveStatus('idle'), 2000);
@@ -238,7 +238,7 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
   const handleSyncFromSanity = async () => {
     setSaveStatus('saving');
     try {
-      const response = await fetch('/api/translations/sync-from-sanity', { method: 'POST' });
+      const response = await fetch('/.netlify/functions/sync-from-sanity', { method: 'POST' });
       if (response.ok) {
         await loadTranslations();
         setSaveStatus('saved');
@@ -297,7 +297,7 @@ export function TranslationManager({ onClose }: TranslationManagerProps) {
       for (let i = 0; i < missingTranslations.length; i += chunkSize) {
         const chunk = missingTranslations.slice(i, i + chunkSize);
         
-        const response = await fetch('/api/translations/auto-translate', {
+        const response = await fetch('/.netlify/functions/auto-translate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ translations: chunk })

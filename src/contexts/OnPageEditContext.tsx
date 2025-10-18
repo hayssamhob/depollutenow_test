@@ -23,24 +23,33 @@ export function OnPageEditProvider({ children }: { children: ReactNode }) {
   const handleTextEdit = async (namespace: string, key: string, lang: string, value: string) => {
     try {
       // Update local JSON
-      const response = await fetch('/api/translations/update', {
+      const response = await fetch('/.netlify/functions/translations-update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ namespace, key, lang, value })
       });
 
       if (!response.ok) {
-        throw new Error('Failed to update translation');
+        const errorText = await response.text();
+        console.error('Update failed:', errorText);
+        throw new Error(`Failed to update translation: ${response.status}`);
       }
 
       // Sync to Sanity
-      await fetch('/api/translations/sync-to-sanity', { method: 'POST' });
+      const syncResponse = await fetch('/.netlify/functions/sync-to-sanity', { method: 'POST' });
+      
+      if (!syncResponse.ok) {
+        console.warn('Sanity sync failed, but local update succeeded');
+      }
+
+      // Show success message
+      alert('✅ Translation updated successfully!');
 
       // Trigger i18n reload
       window.location.reload();
     } catch (error) {
       console.error('Error updating translation:', error);
-      alert('Failed to update translation. Please try again.');
+      alert(`❌ Failed to update translation.\n\n${error instanceof Error ? error.message : 'Unknown error'}\n\nCheck console for details.`);
     }
   };
 
