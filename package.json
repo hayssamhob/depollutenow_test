@@ -27,6 +27,7 @@
     "i18n:cleanup": "node scripts/cleanup-technical-keys.js",
     "sanity:migrate": "node scripts/migrate-to-new-sanity-structure.js",
     "sanity:sync": "node scripts/sync-structured-content.js",
+    "extract:sanity": "node scripts/extract-and-add-to-sanity.js",
     "prebuild": "npm run sanity:sync"
   },
   "dependencies": {

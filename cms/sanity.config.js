@@ -1,6 +1,7 @@
 import { defineConfig } from 'sanity'
 import { deskTool } from 'sanity/desk'
 import { visionTool } from '@sanity/vision'
+import { presentationTool } from '@sanity/presentation'
 import { schemaTypes } from './schemaTypes'
 
 /**
@@ -66,6 +67,22 @@ const deskStructure = (S) =>
                     .schemaType('presentationSection')
                     .documentId('presentationSection')
                 ),
+              S.listItem()
+                .title('Features Section')
+                .icon(() => '⭐')
+                .child(
+                  S.document()
+                    .schemaType('featuresSection')
+                    .documentId('featuresSection')
+                ),
+              S.listItem()
+                .title('CTA Section')
+                .icon(() => '🎯')
+                .child(
+                  S.document()
+                    .schemaType('ctaSection')
+                    .documentId('ctaSection')
+                ),
             ])
         ),
 
@@ -102,6 +119,47 @@ export default defineConfig({
   plugins: [
     deskTool({
       structure: deskStructure
+    }),
+    presentationTool({
+      previewUrl: {
+        origin: typeof window !== 'undefined' && window.location.hostname === 'localhost' 
+          ? 'http://localhost:5173' 
+          : 'https://depollute.now',
+        draftMode: {
+          enable: '/api/draft',
+        },
+      },
+      locate: (params, context) => {
+        // Map Sanity documents to website URLs for visual editing
+        const { documentType, documentId } = params;
+        
+        // All homepage sections go to the homepage
+        if (['heroSection', 'crisisSection', 'crisisStatsSection', 'manifestoSection', 
+             'treatySection', 'presentationSection', 'featuresSection', 'ctaSection'].includes(documentType)) {
+          return {
+            locations: [
+              {
+                title: 'Homepage',
+                href: '/',
+              },
+            ],
+          };
+        }
+        
+        // Site settings can be edited on any page
+        if (documentType === 'siteSettings') {
+          return {
+            locations: [
+              {
+                title: 'Site Settings (visible everywhere)',
+                href: '/',
+              },
+            ],
+          };
+        }
+        
+        return null;
+      },
     }),
     visionTool(),
   ],

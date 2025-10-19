@@ -141,6 +141,44 @@ async function fetchNavTranslations() {
   return flattenObject(data);
 }
 
+// Fetch and flatten features section
+async function fetchFeaturesTranslations() {
+  const data = await sanityClient.fetch(`
+    *[_type == "featuresSection" && _id == "featuresSection"][0]{
+      title,
+      subtitle,
+      features
+    }
+  `);
+  
+  const flattened = {
+    title: data?.title,
+    subtitle: data?.subtitle
+  };
+  
+  // Add features
+  if (data?.features) {
+    data.features.forEach((feature, index) => {
+      flattened[`features.${index}.title`] = feature.title;
+      flattened[`features.${index}.description`] = feature.description;
+    });
+  }
+  
+  return flattened;
+}
+
+// Fetch and flatten CTA section
+async function fetchCTATranslations() {
+  const data = await sanityClient.fetch(`
+    *[_type == "ctaSection" && _id == "ctaSection"][0]{
+      title,
+      buttonText
+    }
+  `);
+  
+  return flattenObject(data);
+}
+
 // Write translations to JSON files
 function writeTranslations(namespace, translations) {
   const byLanguage = {};
@@ -210,6 +248,14 @@ async function main() {
     console.log('\n📥 Fetching navigation...');
     const nav = await fetchNavTranslations();
     writeTranslations('nav', nav);
+    
+    console.log('\n📥 Fetching features section...');
+    const features = await fetchFeaturesTranslations();
+    writeTranslations('features', features);
+    
+    console.log('\n📥 Fetching CTA section...');
+    const cta = await fetchCTATranslations();
+    writeTranslations('cta', cta);
     
     console.log('\n✨ Sync completed successfully!');
     console.log('\n📋 All i18n files updated with latest Sanity content');

@@ -13,6 +13,8 @@ import crisisStatsSection from './documents/crisisStatsSection'
 import treatySection from './documents/treatySection'
 import presentationSection from './documents/presentationSection'
 import manifestoSection from './documents/manifestoSection'
+import featuresSection from './documents/featuresSection'
+import ctaSection from './documents/ctaSection'
 import siteSettings from './documents/siteSettings'
 
 export const schemaTypes = [
@@ -28,6 +30,8 @@ export const schemaTypes = [
   treatySection,
   presentationSection,
   manifestoSection,
+  featuresSection,
+  ctaSection,
   siteSettings,
   
   // Legacy (keeping for now during migration)
