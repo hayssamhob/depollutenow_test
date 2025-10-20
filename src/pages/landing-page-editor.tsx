@@ -1,5 +1,7 @@
+'use client';
+
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
 import { PageBuilder } from '@/components/cms/page-builder';
 import { TemplatePicker } from '@/components/cms/template-picker';
 import { Button } from '@/components/ui/button';

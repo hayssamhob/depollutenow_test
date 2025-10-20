@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'next/navigation';
 import { DashboardHeader } from './components/header';
 import { DashboardSidebar } from './components/sidebar';
 import { SettingsPage } from './settings';

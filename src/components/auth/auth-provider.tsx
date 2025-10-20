@@ -1,6 +1,8 @@
+'use client';
+
 import { createContext, useContext, useEffect, useState } from 'react';
 import { User } from 'firebase/auth';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { onAuthStateChange } from '@/lib/firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
@@ -18,7 +20,7 @@ const AuthContext = createContext<AuthContextType>({
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChange(async (user) => {
@@ -31,10 +33,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const isOnboarded = userSnap.exists() ? userSnap.data()?.isOnboarded : false;
 
         // Redirect based on onboarding status
-        if (!isOnboarded && window.location.pathname !== '/onboarding') {
-          navigate('/onboarding');
-        } else if (window.location.pathname === '/auth') {
-          navigate('/');
+        if (!isOnboarded && window.pathname !== '/onboarding') {
+          router.push('/onboarding');
+        } else if (window.pathname === '/auth') {
+          router.push('/');
         }
       }
 

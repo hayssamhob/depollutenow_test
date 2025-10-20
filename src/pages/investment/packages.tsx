@@ -1,9 +1,11 @@
+'use client';
+
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Recycle, Users } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { Package } from '@/types/impact';
 import { PackageCard } from '@/components/packages/package-card';
 
@@ -362,12 +364,12 @@ export const PACKAGES: Package[] = [
 ];
 
 export function PackagesPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
 
   const handlePackageSelect = (pkg: Package) => {
     setSelectedPackage(pkg);
-    navigate(`/payment/checkout?package=${pkg.id}`);
+    router.push(`/payment/checkout?package=${pkg.id}`);
   };
 
   return (

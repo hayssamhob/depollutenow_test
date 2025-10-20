@@ -1,4 +1,6 @@
-import { Routes, Route, useNavigate } from 'react-router-dom';
+'use client';
+
+import { Routes, Route, useNavigate } from 'next/navigation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProfileSettings } from './profile-settings';
 import { AccountSettings } from './account-settings';
@@ -8,15 +10,15 @@ import { SecuritySettings } from './security-settings';
 import { useEffect } from 'react';
 
 export function SettingsPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleTabChange = (value: string) => {
-    navigate(`/dashboard/settings/${value}`);
+    router.push(`/dashboard/settings/${value}`);
   };
 
   // Set default tab to profile
   useEffect(() => {
-    navigate('/dashboard/settings/profile', { replace: true });
+    router.push('/dashboard/settings/profile', { replace: true });
   }, []);
 
   return (

@@ -1,6 +1,8 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'next/navigation';
 import { Menu, X, Bell, Settings, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth/auth-provider';
@@ -12,12 +14,12 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleLogout = async () => {
     try {
       await signOut();
-      navigate('/');
+      router.push('/');
       toast.success(t('auth.success.logout'));
     } catch (error) {
       toast.error(t('auth.error.logout'));
@@ -33,7 +35,7 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           <div className="flex">
-            <Link to="/" className="flex-shrink-0 flex items-center">
+            <Link href="/" className="flex-shrink-0 flex items-center">
               <img 
                 src="https://www.hayssamhoballah.com/depollute/depollute-logo.png"
                 alt="Depollute Now Logo" 
@@ -134,12 +136,12 @@ export function Navbar() {
               </div>
             ) : (
               <>
-                <Link to="/auth">
+                <Link href="/auth">
                   <Button variant="ghost" className="text-gray-900 hover:text-green-600">
                     {t('nav.signIn')}
                   </Button>
                 </Link>
-                <Link to="/auth?mode=register">
+                <Link href="/auth?mode=register">
                   <Button className="bg-green-600 hover:bg-green-700 text-white">
                     {t('nav.getStarted')}
                   </Button>
@@ -205,12 +207,12 @@ export function Navbar() {
               </div>
             ) : (
               <div className="space-y-1 px-3">
-                <Link to="/auth">
+                <Link href="/auth">
                   <Button variant="ghost" className="w-full justify-center text-gray-900">
                     {t('nav.signIn')}
                   </Button>
                 </Link>
-                <Link to="/auth?mode=register">
+                <Link href="/auth?mode=register">
                   <Button className="w-full justify-center bg-green-600 hover:bg-green-700 text-white">
                     {t('nav.getStarted')}
                   </Button>

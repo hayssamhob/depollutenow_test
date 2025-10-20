@@ -1,10 +1,10 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'next/navigation';
 import { Home, Users, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function DashboardSidebar() {
-  const location = useLocation();
-  const currentPath = location.pathname;
+  const pathname = usePathname();
+  const currentPath = pathname;
 
   const menuItems = [
     { id: 'overview', label: 'Overview', icon: Home, path: '/dashboard' },

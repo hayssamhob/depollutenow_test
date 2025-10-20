@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/navigation';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Button } from '@/components/ui/button';
 import { Edit, Share2, Users } from 'lucide-react';
@@ -29,7 +29,7 @@ export function Overview() {
             </h1>
             <p className="text-gray-500">{user?.email}</p>
           </div>
-          <Link to="/dashboard/settings/profile" className="ml-auto">
+          <Link href="/dashboard/settings/profile" className="ml-auto">
             <Button variant="outline">
               <Edit className="h-4 w-4 mr-2" />
               Edit Profile
@@ -42,7 +42,7 @@ export function Overview() {
         <div className="bg-white shadow-sm rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-gray-900">My Landing Page</h2>
-            <Link to="/dashboard/landing">
+            <Link href="/dashboard/landing">
               <Button variant="outline" size="sm">
                 <Edit className="h-4 w-4 mr-2" />
                 Edit
@@ -68,7 +68,7 @@ export function Overview() {
         <div className="bg-white shadow-sm rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-gray-900">Community</h2>
-            <Link to="/dashboard/community">
+            <Link href="/dashboard/community">
               <Button variant="outline" size="sm">
                 <Users className="h-4 w-4 mr-2" />
                 View All

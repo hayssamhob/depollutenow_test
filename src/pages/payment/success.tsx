@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,13 +9,13 @@ import { useAuth } from '@/lib/firebase/auth';
 
 export function PaymentSuccessPage() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user } = useAuth();
   const orderId = searchParams.get('orderId');
 
   useEffect(() => {
     if (!orderId) {
-      navigate('/investment/packages');
+      router.push('/investment/packages');
     }
   }, [orderId, navigate]);
 
@@ -49,12 +51,12 @@ export function PaymentSuccessPage() {
         <div className="space-x-4">
           <Button
             variant="secondary"
-            onClick={() => navigate('/dashboard')}
+            onClick={() => router.push('/dashboard')}
           >
             Go to Dashboard
           </Button>
           <Button
-            onClick={() => navigate('/investment/packages')}
+            onClick={() => router.push('/investment/packages')}
           >
             View More Packages
           </Button>

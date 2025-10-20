@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/lib/firebase/auth';
 import { Button } from '@/components/ui/button';
 import { Package } from '@/types/impact';
@@ -11,7 +13,7 @@ import { ExtendedUser } from '@/types/user';
 
 export function CheckoutPage() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [package_, setPackage] = useState<Package | null>(null);
@@ -24,13 +26,13 @@ export function CheckoutPage() {
   useEffect(() => {
     const packageId = searchParams.get('package');
     if (!packageId) {
-      navigate('/investment/packages');
+      router.push('/investment/packages');
       return;
     }
 
     const selectedPackage = PACKAGES.find(p => p.id === packageId);
     if (!selectedPackage) {
-      navigate('/investment/packages');
+      router.push('/investment/packages');
       return;
     }
 

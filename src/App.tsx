@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'next/navigation';
 import { Toaster } from 'sonner';
 import { Hero } from '@/components/home/hero';
 import { AuthForm } from '@/components/auth/auth-form';

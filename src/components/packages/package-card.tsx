@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { Recycle, Trees, Users, Leaf } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 interface PackageCardProps {
   package: Package;
@@ -11,13 +11,13 @@ interface PackageCardProps {
 }
 
 export function PackageCard({ package: pkg, onSelect }: PackageCardProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleBuyPackage = () => {
     if (onSelect) {
       onSelect();
     } else {
-      navigate(`/payment/checkout?package=${pkg.id}`);
+      router.push(`/payment/checkout?package=${pkg.id}`);
     }
   };
 

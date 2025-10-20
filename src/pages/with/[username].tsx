@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { getReferralLink, trackReferralClick } from '@/lib/firebase/referral';
 import { ReferralLink } from '@/types/referral';
@@ -9,7 +11,7 @@ import { toast } from 'sonner';
 
 export function ReferralPage() {
   const { username } = useParams();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [referralLink, setReferralLink] = useState<ReferralLink | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -54,7 +56,7 @@ export function ReferralPage() {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">Page Not Found</h1>
           <p className="text-gray-600 mb-8">This referral link is not valid.</p>
-          <Button onClick={() => navigate('/')}>Go Home</Button>
+          <Button onClick={() => router.push('/')}>Go Home</Button>
         </div>
       </div>
     );
@@ -125,7 +127,7 @@ export function ReferralPage() {
           <div className="space-y-4">
             <Button
               size="lg"
-              onClick={() => navigate('/auth?mode=register&ref=' + referralLink.username)}
+              onClick={() => router.push('/auth?mode=register&ref=' + referralLink.username)}
               className="w-full sm:w-auto"
             >
               Get Started Now

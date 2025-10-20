@@ -1,5 +1,7 @@
+'use client';
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/navigation';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Button } from '@/components/ui/button';
 import { signOut } from '@/lib/firebase/auth';
@@ -28,7 +30,7 @@ export function DashboardHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
-            <Link to="/dashboard">
+            <Link href="/dashboard">
               <img 
                 src="https://www.hayssamhoballah.com/depollute/depollute-logo.png"
                 alt="Depollute Now Logo"

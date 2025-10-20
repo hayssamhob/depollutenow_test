@@ -1,5 +1,7 @@
+'use client';
+
 import { useState, useEffect } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from 'next/navigation';
 import { OnboardingLayout } from '@/components/onboarding/onboarding-layout';
 import { WelcomeStep } from '@/components/onboarding/steps/welcome';
 import { ProfileStep } from '@/components/onboarding/steps/profile';

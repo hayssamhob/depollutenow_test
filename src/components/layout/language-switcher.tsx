@@ -1,3 +1,5 @@
+'use client';
+
 import { useTranslations } from '@/hooks/use-translations';
 import { Button } from '@/components/ui/button';
 import { Globe } from 'lucide-react';

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,7 +33,7 @@ export function AuthForm() {
   const authSchema = createAuthSchema(isRegister);
 
   const [showPassword, setShowPassword] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     handleRedirectResult().catch(() => {
@@ -74,7 +76,7 @@ export function AuthForm() {
       }
 
       // Déplacer la navigation avant la requête webhook
-      navigate("/dashboard");
+      router.push("/dashboard");
 
       // Envoyer les données au webhook après la navigation
       try {
