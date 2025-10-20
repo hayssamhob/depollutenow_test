@@ -1,3 +1,5 @@
+'use client';
+
 import { Hero } from '@/components/home/hero';
 import { Navbar } from '@/components/layout/navbar';
 

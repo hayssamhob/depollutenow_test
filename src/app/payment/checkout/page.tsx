@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckoutPage } from '@/pages/payment/checkout';
+import { CheckoutPage } from '@/page-components/payment/checkout';
 
 export default function Checkout() {
   return <CheckoutPage />;

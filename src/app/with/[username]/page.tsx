@@ -1,6 +1,6 @@
 'use client';
 
-import { ReferralPage } from '@/pages/with/[username]';
+import { ReferralPage } from '@/page-components/with/[username]';
 
 export default function With() {
   return <ReferralPage />;

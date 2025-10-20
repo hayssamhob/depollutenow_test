@@ -33,9 +33,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const isOnboarded = userSnap.exists() ? userSnap.data()?.isOnboarded : false;
 
         // Redirect based on onboarding status
-        if (!isOnboarded && window.pathname !== '/onboarding') {
+        if (!isOnboarded && window.location.pathname !== '/onboarding') {
           router.push('/onboarding');
-        } else if (window.pathname === '/auth') {
+        } else if (window.location.pathname === '/auth') {
           router.push('/');
         }
       }
@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
 
     return () => unsubscribe();
-  }, [navigate]);
+  }, [router]);
 
   return (
     <AuthContext.Provider value={{ user, loading }}>

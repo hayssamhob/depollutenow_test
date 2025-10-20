@@ -1,6 +1,6 @@
 'use client';
 
-import { ResourcesPage } from '@/pages/resources';
+import { ResourcesPage } from '@/page-components/resources';
 
 export default function Resources() {
   return <ResourcesPage />;

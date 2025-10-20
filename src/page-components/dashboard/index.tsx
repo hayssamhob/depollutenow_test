@@ -4,7 +4,7 @@ import { DashboardSidebar } from './components/sidebar';
 import { SettingsPage } from './settings';
 import { CommunityFeed } from './community';
 import { Overview } from './overview';
-import { LandingPageEditor } from '@/pages/landing-page-editor';
+import { LandingPageEditor } from '@/page-components/landing-page-editor';
 
 export function DashboardPage() {
   return (

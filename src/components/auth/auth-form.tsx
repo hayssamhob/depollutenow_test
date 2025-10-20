@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import { useSearchParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { signIn, signUp, handleRedirectResult } from "@/lib/firebase/auth";
 import { toast } from "sonner";
@@ -27,8 +28,8 @@ const createAuthSchema = (isRegister: boolean) => z.object({
 type AuthFormData = z.infer<ReturnType<typeof createAuthSchema>>;
 
 export function AuthForm() {
-  const [searchParams] = useSearchParams();
-  const isRegister = searchParams.get("mode") === "register";
+  const searchParams = useSearchParams();
+  const isRegister = searchParams?.get("mode") === "register";
 
   const authSchema = createAuthSchema(isRegister);
 
@@ -114,7 +115,7 @@ export function AuthForm() {
         <p className="mt-2 text-sm text-gray-600">
           {isRegister ? "Already have an account? " : "Don't have an account? "}
           <Link
-            to={isRegister ? "/auth" : "/auth?mode=register"}
+            href={isRegister ? "/auth" : "/auth?mode=register"}
             className="font-medium text-green-600 hover:text-green-500"
           >
             {isRegister ? "Sign in" : "Sign up"}

@@ -1,6 +1,6 @@
 'use client';
 
-import { CommunityPage } from '@/pages/community';
+import { CommunityPage } from '@/page-components/community';
 
 export default function Community() {
   return <CommunityPage />;

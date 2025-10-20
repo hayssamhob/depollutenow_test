@@ -1,6 +1,6 @@
 'use client';
 
-import { PackagesPage } from '@/pages/investment/packages';
+import { PackagesPage } from '@/page-components/investment/packages';
 
 export default function Packages() {
   return <PackagesPage />;

@@ -8,7 +8,7 @@ import { Package } from '@/types/impact';
 import { formatCurrency } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { Mail } from 'lucide-react';
-import { PACKAGES } from '@/pages/investment/packages';
+import { PACKAGES } from '@/page-components/investment/packages';
 import { ExtendedUser } from '@/types/user';
 
 export function CheckoutPage() {
