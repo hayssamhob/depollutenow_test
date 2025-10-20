@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'next/navigation';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Menu, X, Bell, Settings, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth/auth-provider';
@@ -44,25 +45,25 @@ export function Navbar() {
             </Link>
             <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
               <Link
-                to="/about"
+                href="/about"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
                 {t('nav.about')}
               </Link>
               <Link
-                to="/investment/packages"
+                href="/investment/packages"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
                 {t('nav.packages')}
               </Link>
               <Link
-                to="/community"
+                href="/community"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
                 {t('nav.community')}
               </Link>
               <Link
-                to="/resources"
+                href="/resources"
                 className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-green-600"
               >
                 {t('nav.resources')}
@@ -105,7 +106,7 @@ export function Navbar() {
                     <div className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
                       <div className="py-1" role="menu">
                         <Link
-                          to="/dashboard"
+                          href="/dashboard"
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                           role="menuitem"
                           onClick={() => setShowUserMenu(false)}
@@ -113,7 +114,7 @@ export function Navbar() {
                           {t('nav.dashboard')}
                         </Link>
                         <Link
-                          to="/dashboard/settings"
+                          href="/dashboard/settings"
                           className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                           role="menuitem"
                           onClick={() => setShowUserMenu(false)}
@@ -165,25 +166,25 @@ export function Navbar() {
         <div className="sm:hidden">
           <div className="pt-2 pb-3 space-y-1">
             <Link
-              to="/about"
+              href="/about"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               {t('nav.about')}
             </Link>
             <Link
-              to="/investment/packages"
+              href="/investment/packages"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               {t('nav.packages')}
             </Link>
             <Link
-              to="/community"
+              href="/community"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               {t('nav.community')}
             </Link>
             <Link
-              to="/resources"
+              href="/resources"
               className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
             >
               {t('nav.resources')}
@@ -193,7 +194,7 @@ export function Navbar() {
             {user ? (
               <div className="space-y-1">
                 <Link
-                  to="/dashboard"
+                  href="/dashboard"
                   className="block pl-3 pr-4 py-2 text-base font-medium text-gray-900 hover:bg-gray-50"
                 >
                   {t('nav.dashboard')}

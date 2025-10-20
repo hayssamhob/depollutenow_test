@@ -1,4 +1,7 @@
-import { Link, useLocation } from 'next/navigation';
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Home, Users, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +22,7 @@ export function DashboardSidebar() {
           {menuItems.map(({ id, label, icon: Icon, path }) => (
             <li key={id}>
               <Link
-                to={path}
+                href={path}
                 className={cn(
                   'w-full flex items-center space-x-3 px-4 py-2 text-sm rounded-md',
                   currentPath === path

@@ -1,4 +1,4 @@
-import Link from 'next/navigation';
+import Link from 'next/link';
 import { useAuth } from '@/components/auth/auth-provider';
 import { Button } from '@/components/ui/button';
 import { Edit, Share2, Users } from 'lucide-react';

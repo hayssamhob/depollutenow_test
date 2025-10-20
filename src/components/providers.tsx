@@ -1,6 +1,8 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { AuthProvider } from '@/components/auth/auth-provider';
+import { TranslationProvider } from '@/components/i18n/translation-provider';
 import { Toaster } from 'sonner';
 
 interface ProvidersProps {
@@ -9,9 +11,11 @@ interface ProvidersProps {
 
 export function Providers({ children }: ProvidersProps) {
   return (
-    <>
-      {children}
-      <Toaster position="top-right" richColors />
-    </>
+    <TranslationProvider>
+      <AuthProvider>
+        {children}
+        <Toaster position="top-right" richColors />
+      </AuthProvider>
+    </TranslationProvider>
   );
 }
