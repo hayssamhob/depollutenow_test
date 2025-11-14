@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar, MessageCircle } from "lucide-react";
 import { CrisisStats } from "./crisis-stats";
 import { TreatySection } from "./treaty-section";
 import { WeAreSolutionSection } from "./we-are-solution";
+import { GoogleCalendarSchedulingButton } from "./google-calendar-scheduling-button";
 import { useTranslation } from "react-i18next";
 
 export function Hero() {
@@ -153,6 +154,53 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      <section className="py-16 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <h3 className="text-2xl font-semibold text-gray-900">
+              {t('hero.whatsapp.title')}
+            </h3>
+          </div>
+
+          <div className="max-w-5xl mx-auto grid gap-6 md:grid-cols-2">
+            <div className="bg-gray-50 rounded-xl p-6 shadow-lg flex flex-col items-center text-center h-full space-y-4">
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-green-600/10 text-green-600">
+                <MessageCircle className="h-6 w-6" />
+              </div>
+              <h4 className="text-xl font-semibold text-gray-900">
+                {t('hero.whatsapp.heading')}
+              </h4>
+              <p className="text-gray-600">
+                {t('hero.whatsapp.description')}
+              </p>
+              <a
+                href="https://wa.me/212605625519"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-md bg-green-600 px-6 py-3 text-white font-medium hover:bg-green-700 transition-colors"
+              >
+                {t('hero.whatsapp.button')}
+              </a>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-6 shadow-lg flex flex-col items-center text-center h-full space-y-4">
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-600/10 text-blue-600">
+                <Calendar className="h-6 w-6" />
+              </div>
+              <h4 className="text-xl font-semibold text-gray-900">
+                {t('hero.appointment.title')}
+              </h4>
+              <p className="text-gray-600">
+                {t('hero.appointment.description')}
+              </p>
+              <div className="w-full flex justify-center">
+                <GoogleCalendarSchedulingButton />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <CrisisStats />
       <TreatySection />

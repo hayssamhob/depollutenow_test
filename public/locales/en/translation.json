@@ -8,7 +8,17 @@
     "joinMovement": "Join the Movement",
     "learnMore": "Learn More",
     "presentationTitle": "Join Our Next Presentation",
-    "presentationDescription": "Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home."
+    "presentationDescription": "Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home.",
+    "whatsapp": {
+      "title": "Can't make it to a live presentation?",
+      "heading": "Chat with Us",
+      "description": "Message us on WhatsApp and we’ll help you get started in minutes.",
+      "button": "Chat with us on WhatsApp"
+    },
+    "appointment": {
+      "title": "Book an appointment",
+      "description": "Pick a time that works for you and we’ll guide you through the process."
+    }
   },
   "nav": {
     "about": "About",
