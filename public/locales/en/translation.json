@@ -8,7 +8,17 @@
     "joinMovement": "Join the Movement",
     "learnMore": "Learn More",
     "presentationTitle": "Join Our Next Presentation",
-    "presentationDescription": "Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home."
+    "presentationDescription": "Learn more about our mission and how you can contribute to a cleaner planet while generating an income from the comfort of your home.",
+    "whatsapp": {
+      "title": "Can't make it to a live presentation?",
+      "heading": "Chat with Us",
+      "description": "Message us on WhatsApp and we’ll help you get started in minutes.",
+      "button": "Chat with us on WhatsApp"
+    },
+    "appointment": {
+      "title": "Book an appointment",
+      "description": "Pick a time that works for you and we’ll guide you through the process."
+    }
   },
   "nav": {
     "about": "About",
@@ -82,12 +92,7 @@
       ],
       "imminent": {
         "title": "Inevitable Global Mandate",
-        "paragraphs": [
-          "The international community is rapidly moving towards a legally-binding United Nations agreement on plastic waste management.",
-          "With 185+ countries participating in negotiations, it's not a matter of if, but when this treaty will come into force.",
-          "This agreement will require nations to implement comprehensive plastic waste management systems, with strict recycling targets and accountability measures.",
-          "Businesses and individuals who act now to support plastic waste removal and recycling will be ahead of the curve when these regulations take effect."
-        ],
+        "paragraphs": "The international community is rapidly moving towards a legally-binding United Nations agreement on plastic waste management.\n\nWith 185+ countries participating in negotiations, it's not a matter of if, but when this treaty will come into force.\n\nThis agreement will require nations to implement comprehensive plastic waste management systems, with strict recycling targets and accountability measures.\n\nBusinesses and individuals who act now to support plastic waste removal and recycling will be ahead of the curve when these regulations take effect.",
         "callToAction": "Join us in being part of the solution before it becomes mandatory."
       }
     },

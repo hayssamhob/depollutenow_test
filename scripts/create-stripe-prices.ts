@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { PACKAGES } from '../src/pages/investment/packages';
+import { PACKAGES } from '../src/pages/plan/packages';
 import * as dotenv from 'dotenv';
 
 // Charger les variables d'environnement

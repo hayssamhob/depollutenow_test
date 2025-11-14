@@ -8,7 +8,7 @@ import { VoiceFlowChat } from '@/components/voiceflow/chat-widget';
 import { AuthProvider } from '@/components/auth/auth-provider';
 import { TranslationProvider } from '@/components/i18n/translation-provider';
 import { OnboardingPage } from '@/pages/onboarding';
-import { PackagesPage } from '@/pages/investment/packages';
+import { PackagesPage } from '@/pages/plan/packages';
 import { CommunityPage } from '@/pages/community';
 import { ResourcesPage } from '@/pages/resources';
 import { CheckoutPage } from '@/pages/payment/checkout';
@@ -32,10 +32,14 @@ export default function App() {
                 <Route path="/onboarding" element={<OnboardingPage />} />
                 <Route path="/dashboard/*" element={<DashboardPage />} />
                 <Route path="/with/:username" element={<ReferralPage />} />
-                <Route path="/investment/packages" element={<PackagesPage />} />
+                <Route path="/plan/packages" element={<PackagesPage />} />
                 <Route path="/community" element={<CommunityPage />} />
                 <Route path="/resources" element={<ResourcesPage />} />
-                <Route path="/payment/checkout" element={<CheckoutPage />} />
+                <Route path="/payment/checkout" element={
+                  <RequireAuth>
+                    <CheckoutPage />
+                  </RequireAuth>
+                } />
                 <Route path="/payment/success" element={<PaymentSuccessPage />} />
               </Routes>
             </main>

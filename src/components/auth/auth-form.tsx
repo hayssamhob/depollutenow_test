@@ -73,8 +73,23 @@ export function AuthForm() {
         console.log('Sign in successful');
       }
 
-      // Déplacer la navigation avant la requête webhook
-      navigate("/dashboard");
+      // Get redirect URL from query params or default to dashboard
+      const redirectParam = searchParams.get('redirect');
+      let redirect = '/dashboard';
+      
+      if (redirectParam) {
+        // Decode the URL and extract the actual redirect path
+        const decodedUrl = decodeURIComponent(redirectParam);
+        // If the decoded URL is itself a redirect to auth, extract its redirect parameter
+        if (decodedUrl.startsWith('/auth?redirect=')) {
+          redirect = decodeURIComponent(new URLSearchParams(decodedUrl.split('?')[1]).get('redirect') || '');
+        } else {
+          redirect = decodedUrl;
+        }
+      }
+
+      console.log('Navigating to:', redirect);
+      navigate(redirect);
 
       // Envoyer les données au webhook après la navigation
       try {

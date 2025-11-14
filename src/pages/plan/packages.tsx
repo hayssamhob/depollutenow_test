@@ -361,6 +361,15 @@ export const PACKAGES: Package[] = [
   }
 ];
 
+/**
+ * The page that displays all packages to the user and allows them to
+ * select one to purchase.
+ *
+ * It renders a grid of `PackageCard`s, each of which displays the details
+ * of a package and allows the user to select it. When a package is selected,
+ * the user is navigated to the payment checkout page with the selected package
+ * as a query parameter.
+ */
 export function PackagesPage() {
   const navigate = useNavigate();
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);

@@ -8,7 +8,17 @@
     "joinMovement": "Rejoignez le Mouvement",
     "learnMore": "En Savoir Plus",
     "presentationTitle": "Participez à notre prochaine présentation",
-    "presentationDescription": "Découvrez notre mission et comment vous pouvez contribuer à une planète plus propre tout en générant un revenu depuis chez vous."
+    "presentationDescription": "Découvrez notre mission et comment vous pouvez contribuer à une planète plus propre tout en générant un revenu depuis chez vous.",
+    "whatsapp": {
+      "title": "Vous ne pouvez pas assister à une présentation en direct ?",
+      "heading": "Discutez avec nous",
+      "description": "Contactez-nous sur WhatsApp et nous vous aiderons à démarrer en quelques minutes.",
+      "button": "Discuter avec nous sur WhatsApp"
+    },
+    "appointment": {
+      "title": "Réservez un rendez-vous",
+      "description": "Choisissez l’horaire qui vous convient et nous vous guiderons étape par étape."
+    }
   },
   "nav": {
     "about": "À Propos",
