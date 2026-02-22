@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signIn, signUp, handleRedirectResult } from "@/lib/firebase/auth";
 import { toast } from "sonner";
@@ -28,14 +29,16 @@ export function AuthForm() {
   const [searchParams] = useSearchParams();
   const isRegister = searchParams.get("mode") === "register";
 
-  const authSchema = createAuthSchema(isRegister);
+  // Memoize schema to avoid recreation on every render
+  const authSchema = useMemo(() => createAuthSchema(isRegister), [isRegister]);
 
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    handleRedirectResult().catch(() => {
-      // Error is already handled in the function
+    handleRedirectResult().catch((error) => {
+      // Log redirect errors for debugging but don't block
+      console.error("Redirect result error:", error);
     });
   }, []);
 
@@ -55,43 +58,51 @@ export function AuthForm() {
   });
 
   const onSubmit = async (data: AuthFormData) => {
-    console.log('Form submitted', { data, isRegister });
+    console.log('Form submitted', { isRegister });
     try {
       if (isRegister) {
         const displayName = `${data.firstName || ""} ${data.lastName || ""}`.trim();
-        const additionalInfo = {
+        // Store additional profile info in localStorage for post-registration
+        const profileData = {
           username: data.username,
           dateOfBirth: data.dateOfBirth,
           gender: data.gender,
         };
-        console.log('Registering with:', { displayName, additionalInfo });
+        localStorage.setItem('pendingProfileData', JSON.stringify(profileData));
+        
         await signUp(data.email, data.password, displayName);
         console.log('Registration successful');
       } else {
-        console.log('Signing in with:', { email: data.email, rememberMe: data.rememberMe });
         await signIn(data.email, data.password, data.rememberMe);
         console.log('Sign in successful');
       }
 
-      // Déplacer la navigation avant la requête webhook
+      // Navigate to dashboard after successful auth
       navigate("/dashboard");
 
-      // Envoyer les données au webhook après la navigation
-      try {
-        await fetch(
-          "https://webhook.latenode.com/17307/prod/sing_up_form",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-          }
-        );
-        console.log("Data sent to webhook successfully");
-      } catch (webhookError) {
-        console.error("Error sending data to webhook:", webhookError);
-        // Ne pas bloquer la navigation si le webhook échoue
+      // Optional: Send non-sensitive data to webhook asynchronously
+      // Only send registration event without sensitive credentials
+      if (isRegister) {
+        try {
+          await fetch(
+            "https://webhook.latenode.com/17307/prod/sing_up_form",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              // Only send non-sensitive registration event
+              body: JSON.stringify({
+                event: "signup_completed",
+                timestamp: new Date().toISOString(),
+              }),
+            }
+          );
+          console.log("Registration event sent to webhook");
+        } catch (webhookError) {
+          console.error("Error sending webhook:", webhookError);
+          // Don't block auth flow if webhook fails
+        }
       }
     } catch (error: any) {
       console.error("Authentication error:", error);
@@ -99,8 +110,8 @@ export function AuthForm() {
     }
   };
 
-  const onError = (errors: any) => {
-    console.error('Form validation errors:', errors);
+  const onError = (fieldErrors: Record<string, any>) => {
+    console.error('Form validation errors:', fieldErrors);
   };
 
   return (
@@ -130,11 +141,14 @@ export function AuthForm() {
                 </label>
                 <input
                   {...register("firstName")}
+                  id="firstName"
                   type="text"
                   className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                  aria-invalid={errors.firstName ? "true" : "false"}
+                  aria-describedby={errors.firstName ? "firstName-error" : undefined}
                 />
                 {errors.firstName && (
-                  <p className="mt-1 text-sm text-red-600">{errors.firstName.message}</p>
+                  <p id="firstName-error" className="mt-1 text-sm text-red-600">{errors.firstName.message}</p>
                 )}
               </div>
               <div>
@@ -143,11 +157,14 @@ export function AuthForm() {
                 </label>
                 <input
                   {...register("lastName")}
+                  id="lastName"
                   type="text"
                   className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                  aria-invalid={errors.lastName ? "true" : "false"}
+                  aria-describedby={errors.lastName ? "lastName-error" : undefined}
                 />
                 {errors.lastName && (
-                  <p className="mt-1 text-sm text-red-600">{errors.lastName.message}</p>
+                  <p id="lastName-error" className="mt-1 text-sm text-red-600">{errors.lastName.message}</p>
                 )}
               </div>
             </div>
@@ -158,11 +175,14 @@ export function AuthForm() {
               </label>
               <input
                 {...register("username")}
+                id="username"
                 type="text"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                aria-invalid={errors.username ? "true" : "false"}
+                aria-describedby={errors.username ? "username-error" : undefined}
               />
               {errors.username && (
-                <p className="mt-1 text-sm text-red-600">{errors.username.message}</p>
+                <p id="username-error" className="mt-1 text-sm text-red-600">{errors.username.message}</p>
               )}
             </div>
 
@@ -172,11 +192,14 @@ export function AuthForm() {
               </label>
               <input
                 {...register("dateOfBirth")}
+                id="dateOfBirth"
                 type="date"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                aria-invalid={errors.dateOfBirth ? "true" : "false"}
+                aria-describedby={errors.dateOfBirth ? "dateOfBirth-error" : undefined}
               />
               {errors.dateOfBirth && (
-                <p className="mt-1 text-sm text-red-600">{errors.dateOfBirth.message}</p>
+                <p id="dateOfBirth-error" className="mt-1 text-sm text-red-600">{errors.dateOfBirth.message}</p>
               )}
             </div>
 
@@ -186,14 +209,17 @@ export function AuthForm() {
               </label>
               <select
                 {...register("gender")}
+                id="gender"
                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+                aria-invalid={errors.gender ? "true" : "false"}
+                aria-describedby={errors.gender ? "gender-error" : undefined}
               >
                 <option value="">Select Gender</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
               {errors.gender && (
-                <p className="mt-1 text-sm text-red-600">{errors.gender.message}</p>
+                <p id="gender-error" className="mt-1 text-sm text-red-600">{errors.gender.message}</p>
               )}
             </div>
           </>
@@ -205,11 +231,15 @@ export function AuthForm() {
           </label>
           <input
             {...register("email")}
+            id="email"
             type="email"
+            autoComplete={isRegister ? "email" : "email"}
             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+            aria-invalid={errors.email ? "true" : "false"}
+            aria-describedby={errors.email ? "email-error" : undefined}
           />
           {errors.email && (
-            <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+            <p id="email-error" className="mt-1 text-sm text-red-600">{errors.email.message}</p>
           )}
         </div>
 
@@ -217,13 +247,28 @@ export function AuthForm() {
           <label htmlFor="password" className="block text-sm font-medium text-gray-700">
             Password
           </label>
-          <input
-            {...register("password")}
-            type="password"
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
-          />
+          <div className="relative">
+            <input
+              {...register("password")}
+              id="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete={isRegister ? "new-password" : "current-password"}
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 pr-10 shadow-sm focus:border-green-500 focus:outline-none focus:ring-green-500"
+              aria-invalid={errors.password ? "true" : "false"}
+              aria-describedby={errors.password ? "password-error" : undefined}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
           {errors.password && (
-            <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+            <p id="password-error" className="mt-1 text-sm text-red-600">{errors.password.message}</p>
           )}
         </div>
 
